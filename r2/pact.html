@@ -4,95 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juju · Pact</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script>
 <style>
-/* The Pact: one film, its length, the most it may cost and its wait. Contract: runs/app/API.md.
-   Layout only; every colour is a kit token. Every number comes from GET /api/pacts/{id} and /api/make. */
+/* The Pact in the 0.5 look (mockups/v5/pact.html, states in flow/rooms/pact.json): the receipt on the ledger's own paper, a bone seal
+   for its clasp (jade once sealed), the price as a coin beside Make, and the coin opening What it costs.
+   Every value comes from GET /api/pacts/{id} and GET /api/make (runs/app/API.md): title, minutes, sealed, run, the look's name, the
+   most a length may cost and its wait. Nothing from v5's examples is shown: no Uses row, no played cards, no look still (the API gives
+   none), and What it costs has one row, the film's hold, until the Door quotes each step (PORT-NEEDS.md). Every drawn thing is Art5's. */
 body{--focus-x:68%;--focus-y:36%}
-.cat{animation:none} .chip.tank{white-space:nowrap}
-.pact{flex:1;display:grid;grid-template-columns:minmax(0,720px);justify-content:center;gap:40px;align-items:start;align-content:center;padding-top:16px}
-.pact .scroll{max-width:none;margin:0 30px 72px}
-.pact .scroll .paper{padding:32px 32px 48px}
-.paper h4{padding-right:0!important;margin-bottom:16px!important;font-size:24px!important;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.scroll .ln{min-height:48px;align-items:center;padding:0}
-.scroll .ln .fill{transform:none}
-.scroll button.ln{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:1.35}
-.scroll button.ln:disabled{cursor:default}
-.scroll .ln .v{display:inline-flex;align-items:center;gap:8px;font-weight:700}
-.scroll .ln .v .glyph{width:16px;height:16px;opacity:.7} .scroll button.ln:disabled .glyph{display:none}
-.paper .rule{color:color-mix(in oklab,var(--paper-ink) 40%,var(--paper));margin:8px 0}
-.price{display:grid;gap:16px}
-.price .fig{font-size:56px}
-.price .top{display:grid;gap:16px}
-.price .three{display:grid;gap:0}
-.price .p{display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:16px;border-top:2px solid var(--line)}
-.price .p b{font:600 18px/1.15 "Spectral SC",serif}
-.empty .paper>*,.empty .price{visibility:hidden} .empty .paper{min-height:320px}
-.sheet .rows{margin-top:16px}
-.sheet .row{min-height:64px} .sheet div.row{cursor:default} .sheet div.row:hover{transform:none}
-.lens{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:16px}
-.lens button{min-height:64px;border:0;cursor:pointer;color:var(--ash);background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);font:600 22px/1 "Spectral SC",serif;font-variant-numeric:lining-nums tabular-nums}
-.lens button[aria-checked=true]{color:var(--on-act);background:linear-gradient(180deg,var(--act-hi) -60%,var(--act) 60%,var(--act-lo));box-shadow:none}
-@media (max-width:760px){
-  .main{min-height:calc(100dvh - 74px - env(safe-area-inset-bottom))}
-  .pact{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:8px;align-content:start}
-  .pact .scroll{margin:0 22px 32px}
-  .pact .scroll .paper{padding:16px 16px 24px}
-  .paper h4{font-size:20px!important;margin-bottom:8px!important;-webkit-line-clamp:3}
-  .scroll .ln{min-height:32px} .scroll button.ln{min-height:44px}
-  .paper .rule{margin:0}
-  .pact .scroll .wax{width:72px;height:72px;bottom:-48px}
-  .price{gap:8px} .price .fig{font-size:32px}
-  .price .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-  .price .p{min-height:40px}
-}
+.pact{display:grid;gap:var(--sp4);align-items:start;align-content:start;min-width:0;padding-top:var(--sp5)}
+@media (min-width:761px){.pact{grid-template-columns:520px;justify-content:start;gap:var(--sp6)}.pact.open{grid-template-columns:520px 440px}}
+@media (max-width:760px){.pact{min-height:calc(100dvh - 196px - env(safe-area-inset-bottom));align-content:end;padding:var(--sp6) var(--sp4) var(--sp4)}}
+
+/* the receipt: the ledger's own paper (kit2's .scroll is the old rolled scroll, so this is .rcpt) */
+.rcpt{position:relative;display:grid;gap:0;padding:var(--sp6) var(--sp5) var(--sp5);border-radius:10px;color:var(--a5-ink);
+  background:radial-gradient(120% 80% at 20% 0%,#FFF9EA 0%,var(--a5-paper) 45%,var(--a5-paper-lo) 100%);
+  box-shadow:inset 0 0 0 1px rgba(80,60,30,.25),inset 0 -14px 24px -18px rgba(70,50,20,.5),0 18px 30px -16px rgba(0,0,0,.7)}
+@media (max-width:760px){.rcpt{padding:var(--sp6) var(--sp4) var(--sp4)}}
+.rcpt .clasp{position:absolute;left:50%;top:-22px;margin-left:-22px;width:44px;height:44px}
+.rcpt .clasp svg{width:44px;height:44px}
+.rcpt .x{position:absolute;right:var(--sp2);top:var(--sp2);width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%;color:var(--a5-ink);text-decoration:none}
+.rcpt .x:hover{background:rgba(60,45,20,.08)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp3);align-items:center;padding:var(--sp3) 0;border-bottom:1px dashed rgba(60,45,20,.3)}
+.r .k{font:700 var(--f1)/1.2 var(--word);letter-spacing:.03em;color:var(--a5-ink-soft)}
+.rcpt .k{color:var(--a5-ink)} /* the labels on the paper stay above 4.5:1 (screen-checks) */
+.r .v{font:400 var(--f2)/1.35 var(--word);color:var(--a5-ink)}
+.r .vv{display:grid;gap:var(--sp1);min-width:0}
+.r .vv.in{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--sp3)}
+.r.t{padding-top:0;padding-right:var(--sp7);border-bottom:1px dashed rgba(60,45,20,.3)}
+.ftitle{font:600 var(--f3)/1.2 var(--name);letter-spacing:.015em;color:var(--a5-ink);overflow-wrap:anywhere}
+.rcpt .quiet{color:var(--a5-ink);border-color:rgba(60,45,20,.38)}
+.rcpt .quiet:hover{background:rgba(60,45,20,.06);border-color:rgba(60,45,20,.6)}
+.rcpt .quiet:disabled{opacity:.45;cursor:default}
+.make{display:flex;align-items:center;gap:var(--sp3);padding-top:var(--sp4)}
+.make .primary{flex:1;min-width:0}
+.make .a5-coin[hidden]{display:none}
+/* working: the title waits, the price turns */
+.ghostrow{display:grid;gap:var(--sp2);padding:var(--sp3) 0;border-bottom:1px dashed rgba(60,45,20,.2)}
+.ghost{display:block;height:16px;border-radius:4px;background:rgba(60,45,20,.12)}
+.pricing{display:flex;align-items:center;justify-content:center;gap:var(--sp2);min-height:64px;margin-top:var(--sp4);border-radius:12px;border:1.5px dashed rgba(60,45,20,.4);font:700 var(--f2)/1 var(--word);color:var(--a5-ink-soft)}
+/* plain words in place of the rows: nothing waiting, could not open, a length not offered */
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp3);align-items:center;padding:var(--sp3) 0}
+.say.bare{grid-template-columns:minmax(0,1fr)}
+.say p{font:400 var(--f2)/1.4 var(--word);color:var(--a5-ink)}
+.say .mark svg{width:56px;height:auto;display:block}
+#said:empty{display:none}
+#said .juju-say{display:flex;align-items:center;gap:var(--sp2);padding-top:var(--sp3);font:400 var(--f1)/1.35 var(--word);color:var(--a5-ink)}
+/* the states (body classes): no order, opening, could not open */
+body.noid .row-chose,body.noid .row-sound,body.noid .row-wait,body.noid .r.t,body.noid .wip,body.noid .rcpt .x,
+body.loading .row-chose,body.loading .row-sound,body.loading .row-wait,body.loading .make,body.loading .rcpt .x,
+body.cut .row-chose,body.cut .row-sound,body.cut .row-wait,body.cut .wip,body.ok .wip,body.noid .wip{display:none}
+body.loading #r-title:empty{display:block;width:70%;height:22px;border-radius:4px;background:rgba(60,45,20,.12)}
+/* What it costs: a column beside the receipt on the desk, a sheet on the phone */
+.costs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp4);justify-items:start;padding-top:var(--sp3)}
+.costs .a5-ledger{width:100%;max-width:440px;animation:up5 240ms var(--ease) both}
+@keyframes up5{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}
+.pact:not(.open)>#costs-col{display:none}
+@media (max-width:760px){#costs-col{display:none!important}}
+#sh-costs .costs{justify-items:stretch;padding-top:var(--sp4)}
+#sh-costs .costs .a5-ledger{max-width:none}
+#sh-costs .pgroup{display:flex;width:100%} #sh-costs .pgroup .primary{flex:1}
+/* the length and sound choices */
+.sheet .lens{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--sp2);margin-top:var(--sp4)}
+.lens button{min-height:64px;border:0;border-radius:12px;cursor:pointer;color:var(--ash);background:var(--a-well);box-shadow:inset 0 0 0 1.5px var(--line);font:600 22px/1 "Spectral SC",serif;font-variant-numeric:lining-nums tabular-nums}
+.lens button[aria-checked=true]{color:var(--on-act);background:linear-gradient(180deg,var(--act-hi) -60%,var(--act) 60%,var(--act-lo));box-shadow:0 0 18px -6px var(--act-glow)}
+.lens .p{display:block;margin-top:var(--sp1);font:600 var(--f1)/1 var(--word)}
 </style>
 </head>
-<body data-skin="nocturne" data-room="pact" data-title="Pact" data-channel="Library of Tehuti" data-back="altar.html" data-back-label="Altar" data-tank="ok" data-who="A" class="empty">
-<main>
- <div class="pact">
-  <div class="scroll" id="receipt"><div class="rod"></div><div class="paper">
-   <h4 id="r-title" data-d></h4>
-   <button class="ln" id="r-length" data-open="sh-length"><span class="k">Length</span><span class="fill"></span><span class="v"><span id="v-length" data-d></span><span data-art="glyph" data-name="go"></span></span></button>
-   <div class="rule"><i></i></div>
-   <button class="ln" id="r-sound" data-open="sh-sound" hidden><span class="k">Sound</span><span class="fill"></span><span class="v"><span id="v-sound" data-d></span><span data-art="glyph" data-name="go"></span></span></button>
-   <div class="ln"><span class="k">At most</span><span class="fill"></span><span class="v num" id="v-most" data-d></span></div>
-   <div class="ln"><span class="k">Wait</span><span class="fill"></span><span class="v num" id="v-wall" data-d></span></div>
-   <span class="wax" id="wax"></span>
-  </div><div class="rod"></div></div>
-
+<body data-skin="nocturne" data-room="pact" data-title="The Pact" data-channel="Library of Tehuti" data-back="altar.html" data-back-label="Altar" data-tank="ok" data-who="A" class="loading">
+<main class="v5">
+ <div class="pact" id="pact">
+  <article class="rcpt" id="receipt" data-part="receipt">
+   <span class="clasp" id="wax"></span>
+   <a class="x" id="close" href="altar.html" aria-label="Close"><i data-ic="close"></i></a>
+   <div class="r t"><h2 class="ftitle" id="r-title" data-d></h2></div>
+   <div class="wip"><div class="ghostrow"><i class="ghost" style="width:70%"></i><i class="ghost" style="width:45%"></i></div><div class="pricing" role="status">Pricing it</div></div>
+   <div class="r row-chose"><div class="vv"><span class="k">Juju chose</span><span class="v" data-d><span id="v-look"></span> · <span id="v-length"></span> · <span id="v-sound"></span></span></div><button class="quiet" id="r-length" data-open="sh-length">Change</button></div>
+   <div class="r row-sound" hidden><div class="vv"><span class="k">Voice</span><span class="v" id="v-sound2" data-d></span></div><button class="quiet" id="r-sound" data-open="sh-sound">Change</button></div>
+   <div class="r row-wait"><div class="vv in"><span class="k">Ready in</span><span class="v" data-d>about <span id="v-wall"></span></span></div></div>
+   <div class="say" id="note" hidden><span class="mark" id="note-mark"></span><p id="note-words"></p></div>
+   <div id="said"></div>
+   <div class="make pgroup"><button class="primary" id="incant" disabled><span class="lbl">Make</span></button><span id="coin-slot"></span></div>
+  </article>
+  <div class="right" id="costs-col"><div class="costs"><span id="ledger"></span><button class="quiet" id="costs-close"><i data-ic="close"></i>Close</button></div></div>
  </div>
 </main>
-<footer class="deck"><div class="aside" id="aside"></div><button class="primary" id="incant" disabled>Make a silent film</button></footer>
 <section class="sheet" id="sh-length" hidden><h3>Length</h3>
  <div class="lens" role="radiogroup" aria-label="Length"></div></section>
-<section class="sheet" id="sh-sound" hidden><h3>Sound</h3>
- <div class="lens" id="snd" role="radiogroup" aria-label="Sound"><button role="radio" data-sound="silent">Silent</button><button role="radio" data-sound="voice">Voice</button></div></section>
+<section class="sheet" id="sh-sound" hidden><h3>Voice</h3>
+ <div class="lens" id="snd" role="radiogroup" aria-label="Voice"><button role="radio" data-sound="silent">Words on screen</button><button role="radio" data-sound="voice">Voiced</button></div></section>
+<section class="sheet" id="sh-costs" hidden><div class="v5 costs"><span id="ledger2"></span>
+ <div class="pgroup"><button class="primary" id="incant2"><span class="lbl">Make</span></button></div>
+ <button class="quiet" data-close><i data-ic="close"></i>Close</button></div></section>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),go=$('#incant'),id=JUJU.param('pact'),esc=JUJU.esc,at='/api/pacts/'+encodeURIComponent(id);
 const from=JUJU.param('from')||(/crossroads\.html/.test(document.referrer)?'crossroads':/cauldron\.html/.test(document.referrer)?'cauldron':'');
 if(from==='crossroads'||from==='cauldron'){const b=document.body.dataset;b.door=from;b.back=from+'.html';b.backLabel=from==='cauldron'?'Cauldron':'Crossroads'}
-let P=null,M=null,sound='silent',cut=false,gone=false,other=null;
-const usd=v=>'$'+v.toFixed(2),clock=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+$('#close').href=document.body.dataset.back;
+let P=null,M=null,sound='silent',cut=false,gone=false,other=null,said='';
+const usd=v=>'$'+Number(v).toFixed(2),phone=()=>innerWidth<761;
+const A5=()=>window.Art5;
+const seal=st=>{const w=$('#wax');if(w.dataset.is===st||!A5())return;w.dataset.is=st;w.innerHTML=A5().seal({state:st,size:44})};
+/* the coin is the price's own button (v5 A1): a fresh slot each time the price changes, Kit.place turns it into the coin */
+const coin=p=>{const s=$('#coin-slot');if(s.dataset.is===String(p))return;s.dataset.is=String(p);
+ s.innerHTML=p==null?'':`<span data-a5="coin" id="v-most" data-price="${esc(usd(p))}" data-size="48"></span>`};
+const ledger=(el,x,p)=>{const k=x?`${p}|${x.wait_min}`:'';if(el.dataset.is===k)return;el.dataset.is=k;
+ el.innerHTML=x?`<span data-a5="ledger" data-rows='${esc(JSON.stringify([['This film, at most',usd(p),x.wait_min+' min']]))}' data-total="${esc(usd(p))}" data-cap="${esc(usd(p))}"></span>`:''};
 
 function draw(){
- document.body.classList.toggle('empty',!P||!M);
- if(P&&M){const L=M.lengths,x=L.find(l=>l.minutes===P.minutes);if(!M.voice)sound='silent';
+ const B=document.body.classList,ready=!!(P&&M),x=ready?M.lengths.find(l=>l.minutes===P.minutes):null;
+ if(ready&&!M.voice)sound='silent';
+ const price=x?(sound==='voice'?x.voice_usd:x.silent_usd):null;
+ B.toggle('noid',!id);B.toggle('loading',!!id&&!ready&&!cut);B.toggle('cut',!!id&&!ready&&cut);B.toggle('ok',ready);
+ /* words in place of the rows */
+ let words='',mark='';
+ if(!id){words='No film is waiting here. Pick an idea first.';mark=''}
+ else if(!ready&&cut){words=said||'Juju could not open this film.';mark='red'}
+ else if(ready&&!x&&!P.run&&!other){words='This length is not offered now. Pick another.';mark=''}
+ $('#note').hidden=!words;$('#note-words').textContent=words;$('#note').classList.toggle('bare',!mark);
+ $('#note-mark').innerHTML=mark&&A5()?A5().seal({state:mark,size:56}):'';
+ if(ready){
   $('#r-title').textContent=P.title;$('#v-length').textContent=P.minutes+' min';
-  $('#v-most').textContent=x?usd(sound==='voice'?x.voice_usd:x.silent_usd):'';$('#v-wall').textContent=x?x.wait_min+' min':'';$('#r-sound').hidden=!M.voice;$('#v-sound').textContent=sound==='voice'?'Voice':'Silent';
-  const h=L.map(l=>`<button role="radio" data-min="${l.minutes}"><span data-d>${l.minutes} min</span></button>`).join('');if($('.lens').dataset.is!==h){$('.lens').dataset.is=h;$('.lens').innerHTML=h}
+  $('#v-look').textContent=(M.looks&&M.looks[0]&&M.looks[0].name)||'';
+  $('#v-sound').textContent=sound==='voice'?'Voiced':'Words on screen';$('#v-sound2').textContent=$('#v-sound').textContent;
+  $('.row-sound').hidden=!M.voice;
+  $('#v-wall').textContent=x?x.wait_min+' min':'';$('.row-wait').hidden=!x;
+  const h=M.lengths.map(l=>`<button role="radio" data-min="${l.minutes}"><span data-d>${l.minutes} min</span><span class="p" data-d>${usd(sound==='voice'&&l.voice_usd!=null?l.voice_usd:l.silent_usd)}</span></button>`).join('');
+  if($('.lens').dataset.is!==h){$('.lens').dataset.is=h;$('.lens').innerHTML=h}
   document.querySelectorAll('[data-sound]').forEach(b=>b.setAttribute('aria-checked',b.dataset.sound===sound));
   document.querySelectorAll('[data-min]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.min===P.minutes));
-  $('#r-length').disabled=!!P.sealed;
-  if($('#wax').dataset.is!==String(!!P.sealed)){$('#wax').dataset.is=!!P.sealed;$('#wax').innerHTML=Art.seal({state:P.sealed?'live':'blank',emblem:P.sealed?'pact':undefined})}}
- go.textContent=!id||gone?'Open Altar':P&&P.run||other?'Open Conjuring':!P&&cut?'Try again':sound==='voice'?'Make a voiced film':'Make a silent film';
- go.disabled=!!id&&!cut&&(!P||!M||!P.run&&!other&&!M.lengths.some(l=>l.minutes===P.minutes))}
+  $('#r-length').disabled=!!P.sealed;$('#r-sound').disabled=!!P.sealed;
+  seal(P.sealed?'jade':'bone')}
+ else if(id&&!cut){$('#r-title').textContent='';seal('bone')}
+ else seal(cut?'red':'bone');
+ if(!id)$('#wax').innerHTML='',$('#wax').dataset.is='';
+ const run=P&&P.run||other;
+ coin(ready&&!run?price:null);
+ ledger($('#ledger'),ready&&!run?x:null,price);ledger($('#ledger2'),ready&&!run?x:null,price);
+ if(!ready||run||price==null){$('#pact').classList.remove('open');if(!$('#sh-costs').hidden)Kit.sheet('sh-costs').close()}
+ const c=document.querySelector('.a5-coin');if(c)c.setAttribute('aria-expanded',String($('#pact').classList.contains('open')));
+ go.querySelector('.lbl').textContent=!id||gone?'Open Altar':run?'Open Conjuring':!P&&cut?'Try again':sound==='voice'?'Make a voiced film':'Make';
+ go.disabled=!!id&&!cut&&(!ready||!run&&!x);
+ const g2=$('#incant2');g2.querySelector('.lbl').textContent=go.querySelector('.lbl').textContent;g2.disabled=go.disabled}
 
 async function load(){
- try{[P,M]=await Promise.all([JUJU.get(at),JUJU.get('/api/make')]);cut=gone=false;other=null;JUJU.unsay(go)}
- catch(e){if(P)return;cut=true;gone=e.status===404;if(go.dataset.sending)throw e;JUJU.say(go,e.say)}
- finally{draw()}}
+ try{[P,M]=await Promise.all([JUJU.get(at),JUJU.get('/api/make')]);cut=gone=false;said='';other=null;JUJU.unsay($('#said'))}
+ catch(e){if(P&&M)return;P=null;cut=true;gone=e.status===404;said=e.say||'';if(go.dataset.sending)throw e}
+ finally{draw();if(P&&window.JUJU&&JUJU.face)JUJU.face({name:document.body.dataset.channel,slug:P.vessel})}}
 
 $('.lens').addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(!b||!P)return;Kit.press(b);
  if(+b.dataset.min===P.minutes){Kit.sheet('sh-length').close();return}
@@ -100,17 +159,23 @@ $('.lens').addEventListener('click',e=>{const b=e.target.closest('[data-min]');i
   {at:$('.lens'),done:x=>{if(x.error==='sealed'){load().then(()=>Kit.sheet('sh-length').close());return true}}})});
 
 $('#snd').addEventListener('click',e=>{const b=e.target.closest('[data-sound]');if(!b)return;sound=b.dataset.sound;Kit.press(b);draw();Kit.sheet('sh-sound').close()});
+/* the coin opens What it costs: beside the receipt on the desk, a sheet on the phone */
+document.addEventListener('click',e=>{const c=e.target.closest('#receipt .a5-coin');if(!c)return;
+ if(phone()){Kit.sheet('sh-costs').open();return}
+ $('#pact').classList.toggle('open');draw()});
+$('#costs-close').addEventListener('click',()=>{$('#pact').classList.remove('open');draw()});
+$('#incant2').addEventListener('click',()=>{Kit.sheet('sh-costs').close();go.click()});
 go.addEventListener('click',()=>{
  if(!id||gone){JUJU.go('altar.html');return}
  if(other||P&&P.run){JUJU.go(JUJU.to.run(P&&P.run||other));return}
  JUJU.once(go,async()=>{
   if(!P)return load();
   const d=await JUJU.post('/api/runs',{pact:id,sound});
-  Kit.seal($('#wax'),'live',{emblem:'pact'});await new Promise(r=>setTimeout(r,420));JUJU.go(JUJU.to.run(d.run))},
- {done:e=>{if(e.error==='busy'&&e.run){other=e.run;draw();JUJU.say(go,e.say,'need');return true}}})});
+  seal('jade');await new Promise(r=>setTimeout(r,420));JUJU.go(JUJU.to.run(d.run))},
+ {at:$('#said'),done:e=>{if(e.error==='busy'&&e.run){other=e.run;draw();JUJU.say($('#said'),e.say,'need');return true}}})});
 addEventListener('online',load);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P)load()});
-draw();if(id)load();
+JUJU.ready(()=>{draw();if(id)load()});
 })();
 </script>
 </body></html>

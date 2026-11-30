@@ -84,11 +84,21 @@
   color-scheme:light;
 }
 
+/* ---------- 0.5 (kit5): three faces, five sizes, one ease. From mockups/v5/kit5.css at 56c8ac1d (29 Nov), its ease replaced: kit5's
+   cubic-bezier(.2,.9,.25,1.15) overshoots (powers/bakeoff/taste/verdict.json); arrivals use (.16,1,.3,1). Nothing to be read under 12 px. ---------- */
+:root{--f1:14px;--f2:16px;--f3:19px;--f4:24px;--f5:32px;
+  --name:"Spectral SC",Georgia,serif;--word:"Lato",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:14px;--r-s:10px;--gut:16px;--tap:48px;--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;
+  --t-fast:160ms;--t-move:260ms;--ease:cubic-bezier(.16,1,.3,1);--ease-out:cubic-bezier(.4,0,1,1)}
+@media (min-width:761px){:root{--f1:15px;--f2:17px;--f3:21px;--f4:28px;--f5:40px;--gut:40px}}
+/* light faces carry no glow at all: a lit thing there is a tint and an edge */
+[data-skin="daylight"]{--act-glow:transparent}
+
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--void)}
 *,*::before,*::after{font-variant-numeric:lining-nums!important}
 .num,.fig,.stepper output,.wal .left,.effort .step .cost,.dial .read,.scroll .total{font-variant-numeric:lining-nums tabular-nums!important}
-body{background:var(--void);color:var(--bone);font:400 16px/1.5 "Lato",system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+body{background:var(--void);color:var(--bone);font:400 var(--f2)/1.5 var(--word);min-height:100vh;min-height:100dvh;overflow-x:hidden;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -96,17 +106,17 @@ button{-webkit-tap-highlight-color:transparent}
 .art{display:block;overflow:visible;flex:none}
 
 /* ---------- type ---------- */
-.crown{font:400 clamp(34px,5vw,64px)/1 "Caesar Dressing",serif;letter-spacing:.04em}          /* JUJU and CONJURING only */
-.title{font:600 32px/1.05 "Spectral SC",serif;letter-spacing:.015em}                            /* the room name */
+.crown{font:600 clamp(32px,5vw,64px)/1 var(--name);letter-spacing:.06em}          /* JUJU and CONJURING only */
+.title{font:600 var(--f4)/1.08 var(--name);letter-spacing:.015em}                            /* the room name */
 .h2{font:600 30px/1.08 "Spectral SC",serif;letter-spacing:.015em}                               /* the focused thing's name */
-.name{font:600 19px/1.2 "Spectral SC",serif;letter-spacing:.02em}                               /* a card, row or object name */
-.lab{font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--smoke)} /* a small label */
-.whisper{font:italic 400 16px/1.5 "Spectral",serif;color:var(--ash)}                            /* one flavour line per room, at most */
+.name{font:600 var(--f3)/1.2 var(--name);letter-spacing:.02em}                               /* a card, row or object name */
+.lab{font:700 var(--f1)/1 var(--word);letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)} /* a small label */
+.whisper{font:400 var(--f2)/1.5 var(--word);color:var(--ash)}                            /* one flavour line per room, at most */
 .small{font-size:14px;color:var(--ash)}
 .say{font:700 17px/1.35 "Lato",sans-serif}                                                       /* the one sentence that says what to do */
 .say.need{color:var(--need)} .say.work{color:var(--work)} .say.stop{color:var(--stop-hi)}
-.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:lining-nums tabular-nums;font-size:.94em;letter-spacing:-.01em}
-.fig{font:600 34px/1 "Spectral SC",serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em} /* a hero figure */
+.num{font-family:var(--mono);font-variant-numeric:lining-nums tabular-nums;font-size:.94em;letter-spacing:-.01em}
+.fig{font:600 var(--f5)/1 var(--name);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em} /* a hero figure */
 .fig small{display:block;font:400 13.5px/1.3 "Lato",sans-serif;color:var(--ash);margin-top:6px;letter-spacing:0}
 .up{color:var(--work)} .warn{color:var(--need)} .down{color:var(--stop-hi)}
 [data-skin="daylight"] .down{color:var(--stop)}
@@ -118,29 +128,28 @@ button{-webkit-tap-highlight-color:transparent}
   radial-gradient(70% 55% at 18% -8%,var(--fog-1),transparent 70%),radial-gradient(80% 60% at 86% 112%,var(--fog-2),transparent 70%),var(--void)}
 .room::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--wall-light);background:var(--l-wall) 0 0/384px;mix-blend-mode:normal}
 .vignette{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 100% at 50% 40%,transparent 50%,rgba(0,0,0,var(--wall-dark)) 100%)}
-.main{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:22px;padding:22px 40px 0;min-height:100vh;min-height:100dvh;max-width:1352px;width:100%}
-.floor{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
+.main{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:24px;padding:24px 40px 0;min-height:100vh;min-height:100dvh;max-width:1352px;width:100%}
+.floor{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px}
 
 /* ---------- shell: rail (desk) / bottom bar (phone) ---------- */
-.rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0 18px;z-index:5;
+.rail{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 16px;z-index:5;
   background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.08));border-right:1px solid var(--line)}
 [data-skin="daylight"] .rail{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.2))}
-.rail .mark{width:58px;height:58px;margin-bottom:18px;color:var(--cat);display:grid;place-items:center}
+.rail .mark{width:56px;height:56px;margin-bottom:16px;color:var(--cat);display:grid;place-items:center}
 .cat{display:inline-block;color:var(--cat)} .cat svg{width:100%;height:100%;display:block;overflow:visible}
 .cat{animation:breathe 4.6s ease-in-out infinite;transform-origin:50% 100%} @keyframes breathe{50%{transform:scale(1.02,.975)}}
 .cat .eyes{opacity:0;transition:opacity .4s} .cat.scan .eyes{opacity:1;animation:eye 1.6s ease-in-out infinite} @keyframes eye{50%{opacity:.35}}
-.door{position:relative;width:76px;min-height:70px;display:grid;place-items:center;align-content:center;gap:6px;color:var(--ash);text-decoration:none;font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.08em;border-radius:2px;transition:color .15s}
+.door{position:relative;width:76px;min-height:70px;display:grid;place-items:center;align-content:center;gap:8px;color:var(--ash);text-decoration:none;font:600 12px/1 var(--word);letter-spacing:.08em;border-radius:2px;transition:color .15s}
 .door .emblem{width:28px;height:28px}
 .door:hover{color:var(--bone)}
-.door[aria-current]{color:var(--act)} .door[aria-current]::before{content:"";position:absolute;left:-6px;top:12px;bottom:12px;width:3px;background:var(--act);box-shadow:0 0 12px var(--act-glow)}
-.door[aria-current]::after{content:"";position:absolute;inset:4px 2px;z-index:-1;background:radial-gradient(60% 60% at 0 50%,var(--act-glow),transparent 75%)}
+.door[aria-current]{color:var(--act)} .door[aria-current]::before{content:"";position:absolute;left:-6px;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--act)}
+.door[aria-current]::after{content:"";position:absolute;inset:4px 2px;z-index:-1;border-radius:12px;background:color-mix(in oklab,var(--act) 12%,transparent)}
 .rail .who{margin-top:auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-hi);background:var(--lift);font:600 16px/1 "Spectral SC",serif;color:var(--bone);cursor:pointer}
 
 /* head: back (the .back class belongs to the head only; a face-down card is .card.down),  room mark, room name over the channel, then tools and the tank chip. Same place in every room. */
 .head{display:flex;align-items:center;gap:16px;min-height:64px}
-.back{flex:none;height:48px;min-width:48px;display:inline-flex;align-items:center;gap:6px;padding:0 16px 0 10px;border:0;background:none;cursor:pointer;color:var(--bone);text-decoration:none;font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.08em;position:relative}
-.back::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lift);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);box-shadow:inset 0 0 0 2px var(--line)}
-.back::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%,14px 0,14px 2px,1.6px 50%,14px calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 2px,14px 2px);background:var(--line-hi)}
+.back{flex:none;height:48px;min-width:48px;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px;border:0;background:none;cursor:pointer;color:var(--bone);text-decoration:none;font:600 14px/1 var(--word);letter-spacing:.08em;position:relative}
+.back::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lift);border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line-hi),0 3px 0 rgba(0,0,0,.45)}
 .back .glyph{width:20px;height:20px}
 .back:hover::before{background:var(--line)}
 .seal-mark{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;color:var(--bone)}
@@ -148,33 +157,34 @@ button{-webkit-tap-highlight-color:transparent}
 .seal-mark .emblem{position:relative;width:28px;height:28px}
 .place{min-width:0;display:grid;gap:4px}
 .place .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.place .chan{display:flex;align-items:center;gap:8px;font:600 13px/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place .chan{display:flex;align-items:center;gap:8px;font:600 13px/1 var(--word);letter-spacing:.1em;text-transform:uppercase;color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .place .chan .dot{width:8px;height:10px;flex:none;background:var(--ash);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .place .chan .dot.need{background:var(--need)} .place .chan .dot.work{background:var(--work)} .place .chan .dot.stop{background:var(--stop)}
-.tools{display:flex;align-items:center;gap:10px;margin-left:auto}
-.chip{height:48px;min-width:48px;display:inline-flex;align-items:center;gap:10px;padding:0 14px;border:2px solid var(--line);background:color-mix(in oklab,var(--ink) 70%,transparent);color:var(--bone);cursor:pointer;text-decoration:none;font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.06em}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.chip{height:48px;min-width:48px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:2px solid var(--line);background:color-mix(in oklab,var(--ink) 70%,transparent);color:var(--bone);cursor:pointer;text-decoration:none;font:600 14px/1 var(--word);letter-spacing:.06em}
 .chip:hover{border-color:var(--line-hi)} .chip .glyph{width:22px;height:22px}
 .chip.tank .emblem{width:24px;height:24px;color:var(--work)} .chip.tank.asleep .emblem{color:var(--smoke)} .chip.tank.asleep{color:var(--ash)} .chip.tank.low .emblem,.chip.tank.low{color:var(--need)}
 
 /* the deck: the room's one primary action, always bottom right (desk) or just above the bottom bar (phone) */
-.deck{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:18px;margin:auto -40px 0;padding:16px 40px 22px;background:linear-gradient(0deg,var(--void) 62%,transparent)}
+.deck{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:16px;margin:auto -40px 0;padding:16px 40px 24px;background:linear-gradient(0deg,var(--void) 62%,transparent)}
 .deck .aside{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
 .deck .hold{margin-left:auto;position:relative;flex:none}
 
 /* ---------- the primary: a lit slab with a lip. Press sinks it; finishing rings it. Exactly one per room. ---------- */
-.primary{--lip:7px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:320px;min-height:64px;padding:0 44px var(--lip);border:0;cursor:pointer;text-decoration:none;color:var(--on-act);
-  font:700 18px/1 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;
+.primary{--lip:7px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;min-width:320px;min-height:64px;padding:0 44px var(--lip);border:0;cursor:pointer;text-decoration:none;color:var(--on-act);
+  font:600 var(--f3)/1 var(--name);letter-spacing:.06em;
   clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
   background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 2px) top/100% calc(100% - var(--lip)) no-repeat,
-    linear-gradient(180deg,var(--act-hi) -40%,var(--act) 48%,color-mix(in oklab,var(--act) 82%,#000) calc(100% - var(--lip)),var(--act-lo) calc(100% - var(--lip)));
-  transition:transform .07s ease-out,filter .2s;filter:drop-shadow(0 0 18px var(--act-glow))}
+    linear-gradient(180deg,var(--act-hi) -40%,var(--act) 48%,color-mix(in oklab,var(--act) 82%,#000));
+  box-shadow:inset 0 calc(-1 * var(--lip)) 0 var(--act-lo);
+  transition:transform 90ms ease-out,filter var(--t-fast);filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
 .primary::before,.primary::after{content:"";width:9px;height:12px;background:currentColor;opacity:.55;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.primary:hover{filter:drop-shadow(0 0 26px var(--act-glow)) brightness(1.06)}
+.primary:hover{filter:drop-shadow(0 10px 16px rgba(0,0,0,.6)) brightness(1.06)}
 .primary:active,.primary.pressed{transform:translateY(5px);--lip:2px}
-.primary[disabled],.primary.off{cursor:default;color:var(--smoke);filter:none;background:linear-gradient(180deg,var(--lift),var(--card) calc(100% - var(--lip)),var(--ink) calc(100% - var(--lip)));box-shadow:none}
+.primary[disabled],.primary.off{cursor:default;color:var(--ash);filter:none;background:linear-gradient(180deg,var(--lift),var(--card) calc(100% - var(--lip)),var(--ink) calc(100% - var(--lip)));box-shadow:none}
 .primary.busy{color:var(--on-act)} .primary.busy::after{opacity:1;animation:beat 1s ease-in-out infinite}
 .primary.breach{--act:var(--stop);--act-hi:var(--stop-hi);--act-lo:var(--stop-lo);--act-glow:rgba(225,75,90,.3);color:#fff}
-.primary.need{--act:var(--need);--act-hi:var(--need-hi);--act-lo:var(--need-lo);--act-glow:rgba(245,185,66,.3);color:#1A1203}
+.primary.need{--act:var(--need);--act-hi:var(--need-hi);--act-lo:var(--need-lo);--act-glow:transparent;color:#1A1203}
 [data-skin="daylight"] .primary.need{color:#fff}
 .primary .glyph{width:20px;height:20px}
 .ring-out{position:absolute;inset:-6px;pointer-events:none;border:2px solid var(--act);opacity:0;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
@@ -182,17 +192,19 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes ringout{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.16,1.5)}}
 
 /* ---------- buttons ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px 3px;border:0;cursor:pointer;text-decoration:none;color:var(--bone);font:600 15px/1 "Josefin Sans",sans-serif;letter-spacing:.08em;
-  background:linear-gradient(180deg,var(--line-hi),var(--line) 2px,var(--lift) 3px,var(--card) calc(100% - 3px),#000 calc(100% - 3px));
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px 4px;border:0;cursor:pointer;text-decoration:none;color:var(--bone);font:600 15px/1 var(--word);letter-spacing:.08em;
+  background:linear-gradient(180deg,var(--line-hi),var(--line) 2px,var(--lift) 3px,var(--card));box-shadow:inset 0 -3px 0 var(--btn-lip,#000);
   clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);transition:transform .07s}
 .btn::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px var(--line);clip-path:inherit}
-.btn:hover{background:linear-gradient(180deg,var(--line-hi),var(--line) 2px,var(--line) 3px,var(--lift) calc(100% - 3px),#000 calc(100% - 3px))}
+.btn:hover{background:linear-gradient(180deg,var(--line-hi),var(--line) 2px,var(--line) 3px,var(--lift))}
 .btn:active,.btn.pressed{transform:translateY(2px)}
 .btn .glyph{width:20px;height:20px} .btn .emblem{width:20px;height:20px}
-.btn.need{color:var(--need)} .btn.need::after{box-shadow:inset 0 0 0 2px var(--need)} .btn.need{background:linear-gradient(180deg,color-mix(in oklab,var(--need) 16%,var(--card)),var(--card) calc(100% - 3px),#000 calc(100% - 3px))}
+.btn.need{color:var(--need)} .btn.need::after{box-shadow:inset 0 0 0 2px var(--need)} .btn.need{background:linear-gradient(180deg,color-mix(in oklab,var(--need) 16%,var(--card)),var(--card))}
 .btn.stop{color:var(--stop-hi)} .btn.stop::after{box-shadow:inset 0 0 0 2px var(--stop)}
 [data-skin="daylight"] .btn.stop{color:var(--stop)}
-.btn.bare{background:none;padding:0 12px;color:var(--ash)} .btn.bare::after{display:none} .btn.bare:hover{color:var(--bone)}
+.btn.bare{background:none;box-shadow:none;padding:0 12px;color:var(--ash)}
+/* the lip is an inset shadow now: a room that draws a button with no background drops the lip too (publish-kit paper rows) */
+.papers .scroll h4 .btn{box-shadow:none} .btn.bare::after{display:none} .btn.bare:hover{color:var(--bone)}
 .btn[disabled]{color:var(--smoke);cursor:default}
 .icon{width:48px;height:48px;padding:0}
 
@@ -237,7 +249,7 @@ button{-webkit-tap-highlight-color:transparent}
   -webkit-mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 60px),transparent);transition:transform .14s,background .2s}
 .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line-hi)}
 .row:hover{transform:translateX(4px)}
-.row.on{background:linear-gradient(90deg,color-mix(in oklab,var(--act) 30%,var(--lift)),color-mix(in oklab,var(--act) 10%,var(--card)) 45%,color-mix(in oklab,var(--card) 60%,transparent))} .row.on::before{background:var(--act);box-shadow:0 0 14px var(--act-glow)}
+.row.on{background:linear-gradient(90deg,color-mix(in oklab,var(--act) 30%,var(--lift)),color-mix(in oklab,var(--act) 10%,var(--card)) 45%,color-mix(in oklab,var(--card) 60%,transparent))} .row.on::before{background:var(--act)}
 .row.need::before{background:var(--need)} .row.stop::before{background:var(--stop)} .row.off{color:var(--smoke)} .row.off .name{color:var(--ash)}
 .row .tile{width:56px;height:56px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--lift),var(--ink));box-shadow:inset 0 0 0 2px var(--line),inset 0 -10px 16px rgba(0,0,0,.4)} .row .tile .art{width:72%;height:72%}
 .row .tile .emblem{width:28px;height:28px;color:var(--bone)} .row.on .tile .emblem{color:var(--act)}
@@ -247,13 +259,13 @@ button{-webkit-tap-highlight-color:transparent}
 /* ---------- tabs: plates on a bar; the open one is lit and sits forward ---------- */
 .tabs{display:flex;gap:4px;padding:0 0 0 2px;border-bottom:3px solid var(--line);max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{position:relative;flex:none;min-height:48px;padding:3px 20px 0;border:0;cursor:pointer;color:var(--ash);font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(180deg,var(--lift),var(--card));clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);margin-bottom:-3px}
+.tab{position:relative;flex:none;min-height:48px;padding:3px 20px 0;border:0;cursor:pointer;color:var(--ash);font:600 14px/1 var(--word);letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(180deg,var(--lift),var(--card));clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);margin-bottom:-3px}
 .tab:hover{color:var(--bone)}
 .tab[aria-selected=true]{color:var(--on-act);background:linear-gradient(180deg,var(--act-hi) -60%,var(--act) 60%,var(--act-lo))}
 .tab .n{display:inline-block;margin-left:8px;font-family:"JetBrains Mono",monospace;letter-spacing:0;opacity:.8}
 
 /* ---------- pills: a small state word on a cut plate ---------- */
-.pill{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:3px 11px 0;background:var(--lift);color:var(--ash);white-space:nowrap;font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:3px 11px 0;background:var(--lift);color:var(--ash);white-space:nowrap;font:600 12.5px/1 var(--word);letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
 .pill::before{content:"";width:7px;height:9px;margin-top:-3px;background:currentColor;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .pill.need{color:var(--need);background:color-mix(in oklab,var(--need) 14%,var(--card))} .pill.work{color:var(--work);background:color-mix(in oklab,var(--work) 12%,var(--card))}
 .pill.stop{color:var(--stop-hi);background:color-mix(in oklab,var(--stop) 16%,var(--card))} .pill.dim{color:var(--smoke)}
@@ -263,7 +275,7 @@ button{-webkit-tap-highlight-color:transparent}
 /* ---------- switch: a bolt in a slot. On = slid right and lit ---------- */
 .switch{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;cursor:pointer;color:var(--bone);font:600 15px/1.2 "Lato",sans-serif;padding:0}
 .switch .slot{position:relative;width:62px;height:30px;flex:none;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line),inset 0 6px 8px rgba(0,0,0,.6);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
-.switch .bolt{position:absolute;top:3px;left:3px;width:30px;height:24px;background:linear-gradient(180deg,var(--frame-hi),var(--metal) 40%,var(--frame-lo));clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%);transition:transform .16s cubic-bezier(.3,1.4,.5,1),background .2s}
+.switch .bolt{position:absolute;top:3px;left:3px;width:30px;height:24px;background:linear-gradient(180deg,var(--frame-hi),var(--metal) 40%,var(--frame-lo));clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,7px 100%,0 50%);transition:transform .16s var(--ease),background .2s}
 .switch[aria-checked=true] .slot{background:color-mix(in oklab,var(--work) 30%,var(--a-well));box-shadow:inset 0 0 0 2px var(--work),inset 0 6px 8px rgba(0,0,0,.4)}
 .switch[aria-checked=true] .bolt{transform:translateX(26px);background:linear-gradient(180deg,var(--act-hi),var(--act) 45%,var(--act-lo))}
 .switch[disabled]{color:var(--smoke);cursor:default} .switch[disabled] .bolt{background:var(--line)}
@@ -273,12 +285,12 @@ button{-webkit-tap-highlight-color:transparent}
 .stepper button{width:52px;border:0;cursor:pointer;color:var(--bone);background:linear-gradient(180deg,var(--lift),var(--card));display:grid;place-items:center} .stepper button .glyph{width:20px;height:20px}
 .stepper button:active{background:var(--line)} .stepper button[disabled]{color:var(--smoke);cursor:default}
 .stepper output{min-width:96px;display:grid;place-items:center;align-content:center;padding:0 10px;font:600 22px/1 "Spectral SC",serif;font-variant-numeric:tabular-nums}
-.stepper output small{font:600 11.5px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin-top:3px;font-size:12px}
-.stepper output.bump{animation:stamp .22s cubic-bezier(.2,.9,.3,1.3)}
+.stepper output small{font:700 12px/1 var(--word);letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin-top:3px;font-size:12px}
+.stepper output.bump{animation:stamp .22s var(--ease)}
 
 /* ---------- sheet and veil: depth opens from below and says what it is ---------- */
 .veil{position:fixed;inset:0;z-index:30;background:var(--veil);backdrop-filter:blur(3px);animation:fadein .18s ease-out}
-.sheet{position:fixed;left:50%;bottom:0;z-index:31;width:min(600px,100%);max-height:86vh;overflow:auto;transform:translateX(-50%);padding:30px 28px calc(24px + env(safe-area-inset-bottom));color:var(--bone);animation:sheetup .26s cubic-bezier(.2,.9,.25,1.05);isolation:isolate}
+.sheet{position:fixed;left:50%;bottom:0;z-index:31;width:min(600px,100%);max-height:86vh;overflow:auto;transform:translateX(-50%);padding:30px 28px calc(24px + env(safe-area-inset-bottom));color:var(--bone);animation:sheetup .26s var(--ease);isolation:isolate}
 .sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--l-grain) 0 0/128px,linear-gradient(180deg,var(--panel-a),var(--panel-b));box-shadow:inset 0 3px 0 var(--frame),inset 0 4px 0 #000,inset 0 5px 0 var(--line-hi);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px)}
 .sheet>.crest{position:absolute;left:50%;top:-12px;width:132px;height:34px;margin-left:-66px;background:var(--frame);-webkit-mask:var(--l-crest-a) 0 0/100% 100%;mask:var(--l-crest-a) 0 0/100% 100%}
 .sheet>.crest::after{content:"";position:absolute;inset:0;background:var(--l-crest) 0 0/100% 100%}
@@ -293,7 +305,7 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- toast: a short ribbon that says what just happened, then leaves ---------- */
 .toasts{position:fixed;left:50%;bottom:118px;z-index:40;transform:translateX(-50%);display:grid;gap:8px;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
-.toast{--tc:var(--work);display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 30px 2px 16px;background:linear-gradient(90deg,color-mix(in oklab,var(--tc) 22%,var(--lift)),var(--lift) 30%,var(--ink));color:var(--bone);font:600 15px/1.3 "Lato",sans-serif;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);border-left:3px solid var(--tc);animation:toastin .3s cubic-bezier(.2,.9,.3,1.2)}
+.toast{--tc:var(--work);display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 30px 2px 16px;background:linear-gradient(90deg,color-mix(in oklab,var(--tc) 22%,var(--lift)),var(--lift) 30%,var(--ink));color:var(--bone);font:600 15px/1.3 "Lato",sans-serif;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);border-left:3px solid var(--tc);animation:toastin .3s var(--ease)}
 .toast .art{width:30px;height:30px} .toast.need{--tc:var(--need)} .toast.stop{--tc:var(--stop)}
 .toast.going{animation:toastout .3s ease-in forwards}
 @keyframes toastin{from{transform:translateY(18px) scale(.96);opacity:0}} @keyframes toastout{to{transform:translateY(10px);opacity:0}}
@@ -309,7 +321,7 @@ button{-webkit-tap-highlight-color:transparent}
 .plate .art .sweep{animation:sweep 2.4s ease-in-out infinite} @keyframes sweep{to{transform:translateX(200%)}}
 
 /* ---------- cards and the dealt hand ---------- */
-.card{position:relative;width:208px;aspect-ratio:5/8;display:flex;flex-direction:column;padding:10px;border:0;cursor:pointer;color:var(--bone);text-align:left;font:inherit;isolation:isolate;transition:transform .24s cubic-bezier(.2,.9,.3,1.25),filter .2s}
+.card{position:relative;width:208px;aspect-ratio:5/8;display:flex;flex-direction:column;padding:10px;border:0;cursor:pointer;color:var(--bone);text-align:left;font:inherit;isolation:isolate;transition:transform .24s var(--ease),filter .2s}
 .card::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);background:linear-gradient(135deg,var(--frame-hi),var(--frame) 30%,var(--frame-lo))}
 .card::after{content:"";position:absolute;inset:3px;z-index:-1;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:var(--l-grain) 0 0/128px,linear-gradient(180deg,var(--panel-a),var(--panel-b))}
 .card .pic{position:relative;aspect-ratio:16/9;background:var(--a-well);overflow:hidden;box-shadow:inset 0 0 0 2px #000} .card .pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -319,17 +331,17 @@ button{-webkit-tap-highlight-color:transparent}
 .card .proof .num{color:var(--work);font-size:15px}
 .card.down{padding:0} .card.down .art{position:absolute;inset:0;width:100%;height:100%}
 .card.down::after{display:none} .card.down::before{background:var(--frame-lo)}
-.card.picked::before{background:linear-gradient(135deg,var(--need-hi),var(--need) 40%,var(--need-lo))} .card.picked{filter:drop-shadow(0 0 22px rgba(245,185,66,.35))}
+.card.picked::before{background:linear-gradient(135deg,var(--need-hi),var(--need) 40%,var(--need-lo))} .card.picked{filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
 .card.picked .stamp{position:absolute;right:-14px;top:-14px;width:62px;height:62px}
 .card.rejected{color:var(--smoke)} .card.rejected .pic{opacity:.35} .card.rejected::before{background:var(--line)}
 .card.rejected .x-out{position:absolute;inset:14% 6%;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 3px),var(--stop) calc(50% - 3px),var(--stop) calc(50% + 3px),transparent calc(50% + 3px))}
-.card.echo .link{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;padding:4px 10px 2px 8px;background:var(--a-deep);color:var(--work);font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.card.echo .link{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;padding:4px 10px 2px 8px;background:var(--a-deep);color:var(--work);font:600 12px/1 var(--word);letter-spacing:.1em;text-transform:uppercase}
 .hand{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:388px;padding:40px 30px 0}
 .hand .card{margin:0 -22px;transform-origin:50% 140%;transform:rotate(calc((var(--i) - var(--mid))*5deg)) translateY(calc(var(--d)*8px))}
 .hand .card:hover{transform:rotate(calc((var(--i) - var(--mid))*5deg)) translateY(calc(var(--d)*8px - 16px));z-index:4}
 .hand .card.on{transform:translateY(-36px) rotate(0) scale(1.08);z-index:6}
-.hand .card.on::before{background:linear-gradient(135deg,var(--act-hi),var(--act) 40%,var(--act-lo))} .hand .card.on{filter:drop-shadow(0 0 22px var(--act-glow))}
-.dealing .card{animation:deal .46s cubic-bezier(.2,.8,.3,1.15) backwards;animation-delay:calc(var(--i)*70ms)}
+.hand .card.on::before{background:linear-gradient(135deg,var(--act-hi),var(--act) 40%,var(--act-lo))} .hand .card.on{filter:drop-shadow(0 12px 18px rgba(0,0,0,.55))}
+.dealing .card{animation:deal .46s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}
 @keyframes deal{from{transform:translate(calc((var(--mid) - var(--i))*60px),260px) rotate(-14deg) scale(.7);opacity:0}}
 
 /* ---------- objects in HTML: jars on a shelf, wallets on a rack ---------- */
@@ -337,7 +349,7 @@ button{-webkit-tap-highlight-color:transparent}
 .jarbox .art.jar{height:var(--h,300px);width:auto}
 .jarbox:hover .art.jar{transform:translateY(-3px)} .jarbox .art.jar{transition:transform .16s}
 .objname{font:600 18px/1.15 "Spectral SC",serif;color:var(--ash);text-align:center} .on .objname,.objname.on{color:var(--bone)}
-.objstate{font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--smoke)}
+.objstate{font:600 12.5px/1 var(--word);letter-spacing:.14em;text-transform:uppercase;color:var(--smoke)}
 .need .objstate,.objstate.need{color:var(--need)} .work .objstate,.objstate.work{color:var(--work)} .stop .objstate,.objstate.stop{color:var(--stop-hi)}
 .rack{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));align-items:end;gap:6px}
 .wal{display:grid;justify-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;font:inherit;text-align:center;position:relative}
@@ -346,7 +358,7 @@ button{-webkit-tap-highlight-color:transparent}
 .wal .medal{width:46px;height:46px;margin-top:-30px;position:relative}
 .wal .left{font:600 22px/1 "Spectral SC",serif;font-variant-numeric:tabular-nums} .wal .films{font-size:13.5px;color:var(--ash)}
 .wal.asleep .left{color:var(--smoke)} .wal.low .left{color:var(--need)}
-.wal.on::after{content:"";position:absolute;left:20%;right:20%;bottom:-10px;height:3px;background:var(--act);box-shadow:0 0 12px var(--act-glow)}
+.wal.on::after{content:"";position:absolute;left:20%;right:20%;bottom:-10px;height:3px;background:var(--act)}
 
 /* ---------- dial and the effort knob ---------- */
 .dial{display:grid;justify-items:center;gap:8px}
@@ -392,7 +404,7 @@ button{-webkit-tap-highlight-color:transparent}
 .scene .n{position:absolute;left:6px;bottom:5px;font:600 12px/1 "JetBrains Mono",monospace;color:var(--bone-fixed);text-shadow:0 1px 2px #000}
 .scene{outline:2px solid var(--line);outline-offset:-2px}
 .scene.drawn{outline-color:var(--obj-lit)}
-.scene.picked{outline:3px solid var(--need);outline-offset:0;box-shadow:0 0 18px rgba(245,185,66,.35)} .scene.picked::before{content:"";position:absolute;left:50%;top:-11px;width:16px;height:9px;margin-left:-8px;background:var(--need);clip-path:polygon(0 0,100% 0,50% 100%)}
+.scene.picked{outline:3px solid var(--need);outline-offset:0} .scene.picked::before{content:"";position:absolute;left:50%;top:-11px;width:16px;height:9px;margin-left:-8px;background:var(--need);clip-path:polygon(0 0,100% 0,50% 100%)}
 .scene.changed::after{content:"";position:absolute;right:-3px;top:-3px;width:16px;height:16px;background:var(--need);clip-path:polygon(0 0,100% 0,100% 100%)}
 .scene.failed{outline:3px solid var(--stop);outline-offset:-3px} .scene.working{outline-color:var(--work)}
 
@@ -410,25 +422,25 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes ray{50%{opacity:.62}}
 @keyframes speak{50%{opacity:.3}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.picked-now{animation:stamp .26s cubic-bezier(.2,.9,.3,1.3)}
-.thud{animation:thud .38s cubic-bezier(.2,.9,.3,1.2)}
+.picked-now{animation:stamp .26s var(--ease)}
+.thud{animation:thud .38s var(--ease)}
 .shock{animation:shock .6s ease-out}
 .flip{animation:flipf 1s steps(var(--n)) infinite}
 .art .halo,.art .sparks{animation:ray 2.6s ease-in-out infinite}
 .art .beat,.art .ringing{animation:beat 1s ease-in-out infinite}
 .voice.speaking .waves path{animation:speak 1s ease-in-out infinite} .voice.speaking .waves path:nth-child(2){animation-delay:.15s} .voice.speaking .waves path:nth-child(3){animation-delay:.3s}
-.wallet .rise{transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s cubic-bezier(.2,.9,.3,1.05)}
+.wallet .rise{transform-box:fill-box;transform-origin:50% 100%;animation:rise .7s var(--ease)}
 .tree .ring{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
 .tree .sap{stroke-dasharray:6 14;animation:sapflow 1.6s linear infinite} @keyframes sapflow{to{stroke-dashoffset:-40}}
 .tree .flower{transform-box:fill-box;transform-origin:center}
-.woke .art{animation:stamp .4s cubic-bezier(.2,.9,.3,1.3)}
+.woke .art{animation:stamp .4s var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- the sheet of parts (kit-sheet.html only) ---------- */
 .spec{display:grid;gap:14px} .spec>h2{font:600 26px/1.1 "Spectral SC",serif;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap} .spec>h2 span{font:400 15px/1.4 "Lato",sans-serif;color:var(--ash)}
 .specs{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:flex-end}
 .cell{display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}
-.cell>.cap{font:600 12.5px/1.2 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);max-width:22ch}
+.cell>.cap{font:600 12.5px/1.2 var(--word);letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);max-width:22ch}
 
 /* a still page for full-length pictures (?flat) */
 .flat .deck{position:relative} .flat .rail{position:relative;height:auto;min-height:100vh} .flat .room::before,.flat .room::after,.flat .vignette{position:absolute}
@@ -446,16 +458,16 @@ button{-webkit-tap-highlight-color:transparent}
   .rail .mark,.rail .who{display:none}
   .door{flex:1;max-width:120px;min-height:64px}
   .door[aria-current]::before{left:22%;right:22%;top:-4px;bottom:auto;width:auto;height:3px}
-  .door[aria-current]::after{background:radial-gradient(60% 70% at 50% 0,var(--act-glow),transparent 75%)}
-  .main{padding:12px 16px 0;gap:14px}
-  .floor{gap:14px}
-  .head{gap:10px;min-height:52px}
+  .door[aria-current]::after{background:color-mix(in oklab,var(--act) 12%,transparent)}
+  .main{padding:12px 16px 0;gap:16px}
+  .floor{gap:16px}
+  .head{gap:8px;min-height:52px}
   .back{padding:0;width:44px;min-width:44px;height:44px;justify-content:center} .back span{display:none} .back .glyph{margin-left:4px}
-  .seal-mark{display:none}
-  .title{font-size:24px} .h2{font-size:24px} .fig{font-size:26px}
-  .place .chan{font-size:12px;letter-spacing:.08em}
-  .tools{gap:8px} .tools .only-desk{display:none!important} .chip{height:44px;min-width:44px;padding:0 10px} .chip .lbl{display:none}
-  .deck{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));margin:auto -16px 0;padding:12px 16px 14px;flex-wrap:wrap;gap:10px;background:linear-gradient(0deg,var(--void) 80%,transparent)}
+  .seal-mark:not(.hface){display:none}
+  .h2{font-size:var(--f4)}
+  .place .chan{font-size:var(--f1);letter-spacing:.06em}
+  .tools{gap:8px} .tools .only-desk{display:none!important} .chip{height:44px;min-width:44px;padding:0 12px} .chip .lbl{display:none}
+  .deck{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));margin:auto -16px 0;padding:12px 16px 16px;flex-wrap:wrap;gap:8px;background:linear-gradient(0deg,var(--void) 80%,transparent)}
   .deck .aside{width:100%;justify-content:space-between} .deck .aside:empty{display:none}
   .deck .hold{width:100%;margin:0}
   .primary{width:100%;min-width:0;min-height:60px;padding:0 20px var(--lip)}
@@ -475,4 +487,171 @@ button{-webkit-tap-highlight-color:transparent}
   .scroll{margin:0 26px 50px} .scroll .paper{padding:22px 20px 30px} .scroll .wax{width:84px;height:84px;right:4px;bottom:-54px}
   .copy{grid-template-columns:52px minmax(0,1fr) auto;gap:12px} .copy .art.seal{width:52px;height:52px}
   .scene{width:96px}
+}
+
+/* ---------- the web (1024 px and wider): a sheet is a side sheet beside the room, never the phone's card in an empty field.
+   The room stays in view at its left, the way the Cauldron and Shelf already lay out a list beside its detail (kit5 .twopane). ---------- */
+@media (min-width:1024px){
+  .sheet{left:auto;right:0;top:0;bottom:0;width:min(520px,100%);max-height:none;height:100vh;height:100dvh;transform:none;padding:48px 32px 32px;animation:sheetin var(--t-move) var(--ease)}
+  .sheet::before{clip-path:none;box-shadow:inset 3px 0 0 var(--frame),inset 4px 0 0 #000,inset 5px 0 0 var(--line-hi)}
+  .sheet>.crest{display:none}
+  .sheet.closing{animation:sheetout .18s var(--ease-out) forwards}
+  .veil{backdrop-filter:none;background:color-mix(in oklab,var(--veil) 70%,transparent)}
+}
+@keyframes sheetin{from{transform:translateX(48px);opacity:0}}
+@keyframes sheetout{to{transform:translateX(48px);opacity:0}}
+/* two panes (kit5): a list on the left, the picked thing's detail on the right; one column on the phone */
+.twopane{display:grid;gap:0;overflow:hidden}
+.twopane>.list{display:grid;gap:8px;padding:12px;align-content:start;border-right:1px solid var(--line)}
+.twopane>.detail{display:grid;gap:16px;padding:16px;align-content:start;min-width:0}
+.split{display:grid;gap:24px;align-items:start}
+@media (min-width:761px){.twopane{grid-template-columns:380px minmax(0,1fr)} .split{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+@media (max-width:760px){.twopane>.list{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* the light face (daylight): no glow, ink dark enough for 4.5:1 on every lit thing (measured with scripts/screen-checks.py, 29 Nov) */
+[data-skin="daylight"]{--btn-lip:var(--line-hi)}
+[data-skin="daylight"] .door[aria-current]{color:var(--act-lo)}
+[data-skin="daylight"] .btn.need{color:var(--need-lo)}
+[data-skin="daylight"] .primary:not([disabled]):not(.off){background:var(--act);filter:drop-shadow(0 8px 12px rgba(60,48,30,.3))}
+[data-skin="daylight"] .primary:not([disabled]):not(.off):hover{filter:drop-shadow(0 10px 14px rgba(60,48,30,.36)) brightness(1.04)}
+
+/* =====================================================================================================
+   0.5 SHELL, in v5's look (mockups/v5/kit5.css + art5, approved 29 Nov; contract: PORT.json). Every room at once, the same kit2 DOM:
+   the rail and the phone's door bar, the head with the cat, the channel's face and the coin purse, your own medallion, the buttons,
+   cards and panels as carved surfaces, pills as state words, the sheet and the toast. Values are kit5's; the ease is kit2's (no overshoot).
+   ===================================================================================================== */
+:root{--s1a:#141C25;--s1b:#0D1319;--s2a:#1D2833;--s2b:#121A22;--edge-hi:rgba(255,255,255,.09);--edge-lo:rgba(0,0,0,.55);
+  --sh1:0 1px 0 var(--edge-hi) inset,0 0 0 1px var(--line) inset,0 14px 26px -16px #000;
+  --sh2:0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px var(--line-hi) inset,0 26px 50px -20px #000,0 3px 0 #020304;
+  --glow:drop-shadow(0 0 20px var(--act-glow)) drop-shadow(0 0 2px var(--act-glow))}
+html[data-skin="daylight"],[data-skin="daylight"]{
+  --s1a:#FBF8F1;--s1b:#F2ECE0;--s2a:#FFFDF8;--s2b:#F2ECE0;--edge-hi:rgba(255,255,255,.9);--edge-lo:rgba(60,48,30,.22);
+  --sh1:0 1px 0 #fff inset,0 0 0 1px var(--line) inset,0 12px 22px -16px rgba(60,48,30,.5);
+  --sh2:0 1px 0 #fff inset,0 0 0 1px var(--line-hi) inset,0 22px 40px -22px rgba(60,48,30,.55),0 2px 0 rgba(60,48,30,.16);
+  --glow:none;--off-a:#F4EFE7;--off-b:#EAE3D7;--btn-a:#FFFFFF;--btn-b:#EEE7D9;--btn-ha:#FFFFFF;--btn-hb:#E3F0EC;--well:#ECE5D7;--track:#DDD3C1;--bar-a:#FBF8F1;--bar-b:#EFE9DD;--lip:rgba(60,48,30,.32)}
+.ic{width:18px;height:18px;flex:none;display:block}
+
+/* the rail (desk): the cat cut in slate, three doors, your medallion */
+.room{grid-template-columns:96px minmax(0,1fr)}
+.rail{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.1))}
+.rail .mark{width:56px;height:56px}
+.rail .mark svg,.head .hmark svg{width:100%;height:100%;display:block;overflow:visible}
+.door{width:84px;min-height:72px;font:700 var(--f1)/1 var(--word);letter-spacing:.02em;border-radius:12px;transition:color var(--t-fast),background var(--t-fast)}
+.door .emblem,.door .art{width:30px;height:30px}
+.door:hover{background:rgba(255,255,255,.04)}
+.door[aria-current]{background:radial-gradient(70% 70% at 50% 40%,color-mix(in oklab,var(--act) 14%,transparent),transparent 75%)}
+.door[aria-current]::after{display:none}
+.rail .who{border:0;background:none;padding:0;width:48px;height:48px;border-radius:50%;overflow:visible}
+.rail .who svg{display:block;width:48px;height:48px}
+.rail .who .emblem{width:24px;height:24px}
+
+/* the head: the cat on a door room's phone, the channel's own face (api.js JUJU.face) in place of the room's seal, the purse */
+.head{min-height:72px}
+.head .hmark{flex:none;width:40px;height:40px;color:var(--cat);display:none}
+.seal-mark.hface::before{display:none}
+.seal-mark.hface svg{display:block;width:56px;height:56px}
+.place .chan{font:700 var(--f1)/1.2 var(--word);letter-spacing:.02em;text-transform:none}
+.back{width:48px;min-width:48px;padding:0;justify-content:center;border-radius:50%}
+.back::before{border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px var(--line-hi)}
+.back:hover::before{background:rgba(255,255,255,.04)}
+.back span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.back .glyph{width:20px;height:20px;margin:0}
+/* chips: the head's carved stone keys; the purse is a coin and a mono figure */
+.chip{border:1.5px solid var(--line-hi);border-radius:12px;background:linear-gradient(180deg,var(--btn-a,#26333F),var(--btn-b,#18222B));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 3px 0 var(--lip,#03060A),0 10px 16px -10px #000;font:700 var(--f1)/1 var(--word);letter-spacing:.02em}
+.chip:hover{border-color:color-mix(in oklab,var(--act) 55%,var(--line-hi))}
+.chip.tank,.chip.tank:hover{gap:8px;padding:0 16px;border:1.5px solid var(--line-hi);background:linear-gradient(180deg,var(--btn-a,#26333F),var(--btn-b,#18222B));cursor:pointer}
+.chip.tank .ic,.chip.tank .emblem{width:22px;height:22px;color:var(--act)}
+.chip.tank .lbl{font:600 var(--f2)/1 var(--mono);letter-spacing:-.02em;white-space:nowrap;color:var(--bone)}
+.chip.tank.low .lbl,.chip.tank.low .ic{color:var(--need)}
+
+/* the plain button: a carved stone key with a lip (kit5 .btn) */
+.btn{min-height:var(--tap);padding:0 16px 4px;border:1.5px solid var(--line-hi);border-radius:12px;clip-path:none;font:700 var(--f2)/1 var(--word);letter-spacing:.02em;
+  background:linear-gradient(180deg,var(--btn-a,#26333F),var(--btn-b,#18222B));box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 3px 0 var(--lip,#03060A),0 10px 16px -10px #000;transition:transform 90ms,background var(--t-fast),border-color var(--t-fast)}
+.btn::after{display:none}
+.btn:hover{border-color:color-mix(in oklab,var(--act) 55%,var(--line-hi));background:linear-gradient(180deg,var(--btn-ha,#2C3B48),var(--btn-hb,#1C2731))}
+.btn:active,.btn.pressed{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.btn .glyph,.btn .ic{color:var(--act)}
+.btn.need{border-color:var(--need);color:var(--need-hi);background:linear-gradient(180deg,color-mix(in oklab,var(--need) 20%,var(--btn-b,#1E2630)),#18202A)}
+.btn.stop{border-color:var(--stop-lo);color:var(--stop-hi)}
+.btn.bare{border-color:transparent;background:none;box-shadow:none}
+.btn[disabled]{border-color:var(--line);box-shadow:none}
+[data-skin="daylight"] .btn.need{background:linear-gradient(180deg,#FFF7E2,#F4E4BE);color:var(--need-lo);border-color:var(--need)}
+[data-skin="daylight"] .btn.stop{color:var(--stop)}
+
+/* the main action: a lit jade slab, its own time and price may ride on it (.lbl, .cost); no diamonds */
+.primary{--lip:6px;padding:0 24px var(--lip);font:600 var(--f3)/1 var(--name);letter-spacing:.06em;filter:var(--glow);box-shadow:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 2px) top/100% calc(100% - var(--lip)) no-repeat,
+    linear-gradient(180deg,var(--act-hi) -30%,var(--act) 46%,color-mix(in oklab,var(--act) 80%,#000) calc(100% - var(--lip)),var(--act-lo) calc(100% - var(--lip)))}
+.primary::before,.primary::after{display:none}
+.primary:hover{filter:drop-shadow(0 0 28px var(--act-glow)) drop-shadow(0 0 2px var(--act-glow)) brightness(1.07)}
+.primary:has(.cost){justify-content:space-between;padding:0 12px var(--lip) 24px}
+.primary .lbl{font:600 var(--f3)/1 var(--name);letter-spacing:.06em;display:inline-flex;align-items:center;gap:12px}
+.primary .cost{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:9px;background:rgba(3,20,14,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.25);font:600 var(--f2)/1 var(--mono);letter-spacing:-.02em}
+.primary[disabled],.primary.off{filter:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 8px,transparent 8px 16px),linear-gradient(180deg,var(--off-a,#1A2129),var(--off-b,#12171D));box-shadow:inset 0 0 0 2px var(--line)}
+[data-skin="daylight"] .primary[disabled],[data-skin="daylight"] .primary.off{color:var(--ash);background:repeating-linear-gradient(135deg,rgba(60,48,30,.04) 0 8px,transparent 8px 16px),linear-gradient(180deg,var(--off-a),var(--off-b));box-shadow:inset 0 0 0 2px var(--line);filter:none}
+.primary.busy::after{display:block;content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:1;clip-path:none}
+
+/* carved surfaces: a panel and a card are kit5's raised slate (.s2), lit from the upper left, struck corners kept on panels */
+.panel{border-radius:4px;box-shadow:var(--sh2)}
+.panel::before{clip-path:none;border-radius:4px}
+.panel::after{inset:1.5px;clip-path:none;border-radius:3px;background:var(--l-grain) 0 0/128px,radial-gradient(120% 80% at 18% 0,rgba(255,255,255,.06),transparent 60%),linear-gradient(170deg,var(--s2a),var(--s2b))}
+.panel.focus::after{inset:2px;background:var(--l-grain) 0 0/128px,radial-gradient(90% 60% at 30% 0,rgba(255,255,255,.07),transparent 70%),linear-gradient(170deg,var(--s2a),var(--s2b))}
+.panel:not(.need):not(.work):not(.stop):not(.focus){--fc:var(--line-hi)}
+.panel.flat{box-shadow:var(--sh1)}
+.card{border-radius:var(--r-s);box-shadow:0 22px 34px -18px #000}
+.card::before{clip-path:none;border-radius:var(--r-s);background:linear-gradient(160deg,color-mix(in oklab,var(--line-hi) 100%,#fff 12%),var(--line-hi) 40%,var(--line))}
+.card::after{inset:1.5px;clip-path:none;border-radius:calc(var(--r-s) - 1.5px);background:var(--l-grain) 0 0/128px,linear-gradient(165deg,var(--s1a),var(--s1b))}
+.card .pic{border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 8px 16px -10px #000}
+
+/* a state word is not a button (kit5 .state): a dot and a word on no plate */
+.pill{min-height:24px;padding:0;background:none;clip-path:none;font:700 var(--f1)/1.2 var(--word);letter-spacing:.03em;text-transform:none;gap:8px}
+.pill::before{width:9px;height:9px;margin:0;border-radius:50%;clip-path:none}
+.pill.need,.pill.work,.pill.stop{background:none}
+.pill.sample{padding:4px 8px;border-radius:6px}
+/* rows and tabs: soft carved lines, not cut plates */
+.row{border-radius:12px;background:linear-gradient(170deg,var(--s1a),var(--s1b));box-shadow:var(--sh1);-webkit-mask:none;mask:none;padding:8px 16px 8px 12px}
+.row::before{border-radius:12px 0 0 12px}
+.row .tile{border-radius:50%}
+.tab{clip-path:none;border-radius:10px 10px 0 0;font:700 var(--f1)/1 var(--word);letter-spacing:.03em;text-transform:none}
+/* empty, working and failed plates: a hollow in the wall */
+.plate{border-radius:var(--r-s);background:radial-gradient(70% 55% at 50% 78%,var(--in,transparent),transparent 72%),linear-gradient(180deg,var(--a-deep),var(--a-well) 60%,#0B1015);box-shadow:inset 0 0 0 1.5px var(--line),inset 12px 16px 24px rgba(0,0,0,.6)}
+.plate.working{--in:rgba(59,240,184,.16)} .plate.failed{--in:rgba(225,75,90,.18)}
+[data-skin="daylight"] .plate{background:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* the sheet: a raised carved slab; the toast: a small carved note with its state on the left edge */
+.sheet::before{background:var(--l-grain) 0 0/128px,radial-gradient(120% 60% at 18% 0,rgba(255,255,255,.06),transparent 60%),linear-gradient(170deg,var(--s2a),var(--s2b));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px var(--line-hi);clip-path:none;border-radius:20px 20px 0 0}
+.sheet h3{font:600 var(--f4)/1.15 var(--name)}
+.toast{border-radius:12px;clip-path:none;padding:4px 16px;border-left:0;background:linear-gradient(170deg,var(--s2a),var(--s2b));box-shadow:inset 3px 0 0 var(--tc),var(--sh2);font:700 var(--f2)/1.3 var(--word)}
+
+@media (min-width:761px){.head .hmark{display:none!important}}
+/* the phone's head has room for the cat only when no mode chip stands in it: the room's name is never cut */
+.head:has(.chip.mode) .hmark{display:none!important}
+@media (max-width:760px){.head:has(.chip.mode) .seal-mark.hface{display:none!important}}
+/* the channel's state is a round dot only when it says something (need, work, stop) */
+.place .chan .dot{width:8px;height:8px;border-radius:50%;clip-path:none}
+.place .chan .dot:not(.need):not(.work):not(.stop){display:none}
+@media (min-width:1024px){
+  .sheet::before{border-radius:0;box-shadow:inset 1px 0 0 var(--line-hi),inset 0 1px 0 rgba(255,255,255,.1)}
+}
+@media (max-width:760px){
+  .room{grid-template-columns:1fr}
+  /* the bar stays inside the 74 px every room and api.js leave for it (the deck sits on it) */
+  .rail{padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--bar-a,#121920),var(--bar-b,#0A0E13));border-top:1px solid var(--line-hi);box-shadow:0 -14px 30px -10px #000}
+  [data-skin="daylight"] .rail{background:linear-gradient(180deg,var(--bar-a),var(--bar-b));box-shadow:0 -10px 24px rgba(60,48,30,.12)}
+  .door{width:auto;min-height:64px;background:none}
+  .door[aria-current]{background:none}
+  .door[aria-current]::before{top:-8px;left:28%;right:28%}
+  .head{min-height:64px;gap:8px}
+  .back{width:44px;min-width:44px;height:44px}
+  .head .hmark{display:block}
+  .seal-mark.hface{display:grid;width:40px;height:40px}
+  .seal-mark.hface svg{width:40px;height:40px}
+  .head .chip{padding:0 8px}
+  .head .tools:empty{display:none}
+  .head .chip.tank,.head .chip.tank:hover{padding:0 8px 0 6px;gap:4px}
+  .chip.tank .ic{width:16px;height:16px}
+  .head .chip.tank .lbl{font-size:14px}
+  .head .title{font-size:21px}
+  .rail .who svg{width:44px;height:44px}
 }

@@ -132,26 +132,6 @@
    "thumb": null,
    "steer": null,
    "niche": "energy.oil.venezuela"
-  },
-  {
-   "id": "stack/timeideas.json",
-   "title": "The American states that made the most things",
-   "kind": "states",
-   "sentence": "The American states that made the most things",
-   "theme": "duppy-time-night",
-   "thumb": null,
-   "steer": null,
-   "niche": "border.inner.us"
-  },
-  {
-   "id": "stack/timeideas.json",
-   "title": "Canada's provinces and the oil of Alberta",
-   "kind": "states",
-   "sentence": "Canada's provinces and the oil of Alberta",
-   "theme": "duppy-time-night",
-   "thumb": null,
-   "steer": null,
-   "niche": "border.inner.canada"
   }
  ],
  "worlds": [

@@ -9,16 +9,16 @@
 /* ---- room-own parts, missing from the kit (named in the report): .lay a layout plan, .theirs stamp, .box a dashed box ---- */
 .lay{position:absolute;inset:0;container-type:inline-size;overflow:hidden;background:var(--a-well)}
 .lay::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in oklab,var(--a-line) 16%,transparent) 9px 10px)}
-.lay .mass{position:absolute;border:2px dashed var(--a-line);border-bottom:0;border-radius:50% 50% 0 0/34% 34% 0 0;background:linear-gradient(180deg,color-mix(in oklab,var(--obj-dim) 60%,transparent),color-mix(in oklab,var(--obj-dim) 10%,transparent));transition:all .3s cubic-bezier(.2,.9,.3,1.1)}
+.lay .mass{position:absolute;border:2px dashed var(--a-line);border-bottom:0;border-radius:50% 50% 0 0/34% 34% 0 0;background:linear-gradient(180deg,color-mix(in oklab,var(--obj-dim) 60%,transparent),color-mix(in oklab,var(--obj-dim) 10%,transparent));transition:all .3s var(--ease)}
 .lay[data-style=tableau] .mass{border-style:solid;border-color:var(--obj-dim);background:color-mix(in oklab,var(--obj-dim) 70%,var(--a-well))}
 .lay[data-style=frame] .mass{border-radius:4px;border-style:dotted}
-.lay .wd{position:absolute;font:600 max(12px,8.8cqw)/.94 "Spectral SC",serif;color:var(--bone);text-transform:uppercase;transition:all .3s cubic-bezier(.2,.9,.3,1.1)}
+.lay .wd{position:absolute;font:600 max(12px,8.8cqw)/.94 "Spectral SC",serif;color:var(--bone);text-transform:uppercase;transition:all .3s var(--ease)}
 .lay .wd b{display:block;font-weight:600;color:var(--need)}
 .lay .wd.r{text-align:right}
 .lay .clock{position:absolute;right:3%;bottom:5%;width:12%;height:9%;box-shadow:inset 0 0 0 1px var(--line-hi);opacity:.7}
 .lay .tag{position:absolute;left:3%;bottom:5%;padding:4px 7px 2px;background:var(--a-deep);color:var(--ash);font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .theirs{position:absolute;left:8px;bottom:8px;z-index:3;padding:5px 9px 3px;background:var(--a-deep);color:var(--bone);font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:inset 0 0 0 1px var(--line-hi)}
-.box{position:absolute;z-index:2;border:2px dashed var(--work);cursor:move;touch-action:none;animation:drop .3s cubic-bezier(.2,.9,.3,1.3)}
+.box{position:absolute;z-index:2;border:2px dashed var(--work);cursor:move;touch-action:none;animation:drop .3s var(--ease)}
 .box.w{border-color:var(--need)}
 .box .grip{position:absolute;right:-12px;bottom:-12px;width:28px;height:28px;background:var(--work);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:nwse-resize}
 .box.w .grip{background:var(--need)}
@@ -28,24 +28,24 @@
 /* ---- the bend ---- */
 .chip .emblem{width:22px;height:22px}
 @media (min-width:761px){
-  main.mb{display:grid;grid-template-columns:minmax(0,380px) 40px minmax(0,760px);grid-template-rows:auto auto 1fr;gap:18px 18px;align-items:start;justify-content:center}
+  main.mb{display:grid;grid-template-columns:minmax(0,380px) 40px minmax(0,760px);grid-template-rows:auto auto 1fr;gap:16px 16px;align-items:start;justify-content:center}
   main.mb .bend{display:contents}
   main.mb .theirs-side{grid-column:1;grid-row:1}
   main.mb .hinge{grid-column:2;grid-row:1/3;align-self:center}
   main.mb .ours-side{grid-column:3;grid-row:1/3}
-  main.mb .knobs{grid-column:1;grid-row:2;grid-template-columns:1fr;gap:10px}
+  main.mb .knobs{grid-column:1;grid-row:2;grid-template-columns:1fr;gap:12px}
   main.mb .vers{grid-column:3;grid-row:3}
   main.mb .ver .nm{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:16px 8px 6px;background:linear-gradient(0deg,var(--a-deep),transparent);color:var(--bone);font-size:13.5px}
 }
 }
 .bend{display:grid;grid-template-columns:minmax(0,.82fr) 56px minmax(0,1fr);align-items:center;gap:0}
-.side{position:relative;display:grid;gap:10px}
+.side{position:relative;display:grid;gap:12px}
 .frame{position:relative;aspect-ratio:16/9;background:var(--a-well);box-shadow:0 0 0 2px var(--frame-lo),0 0 0 3px #000,0 0 0 5px var(--frame),var(--shadow);overflow:hidden}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .frame .plate{position:absolute;inset:0;aspect-ratio:auto;min-height:0}
-.frame.ours{box-shadow:0 0 0 2px var(--frame-lo),0 0 0 3px #000,0 0 0 5px var(--frame-hi),0 0 30px var(--act-glow),var(--shadow)}
+.frame.ours{box-shadow:0 0 0 2px var(--frame-lo),0 0 0 3px #000,0 0 0 5px var(--frame-hi),var(--shadow)}
 .frame.drop{box-shadow:0 0 0 3px var(--need),var(--shadow)}
-.frame .ctl{position:absolute;right:8px;bottom:8px;z-index:4;display:flex;gap:6px}
+.frame .ctl{position:absolute;right:8px;bottom:8px;z-index:4;display:flex;gap:8px}
 .frame .ctl .btn{min-height:44px;background:var(--a-deep)}
 .frame .ctl .btn::after{box-shadow:inset 0 0 0 1px var(--line-hi)}
 .frame .stampx{position:absolute;right:8px;top:8px;z-index:3}.frame .stampx .art{width:100%;height:100%;display:block}
@@ -55,26 +55,26 @@
 .meta .num{color:var(--work);font-size:17px}
 .meta .t{color:var(--bone);font:600 15px/1.25 "Spectral SC",serif;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .hinge{display:grid;place-items:center;color:var(--frame)}
-.hinge .emblem{width:34px;height:34px}
+.hinge .emblem{width:32px;height:32px}
 .hinge i{width:2px;height:90px;background:linear-gradient(180deg,transparent,var(--frame),transparent)}
 .knobs{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
 .knobs .btn{justify-content:flex-start;min-height:56px;padding:0 18px 3px;text-align:left;overflow:hidden}
 .knobs .btn .v{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;font:600 16px/1.2 "Spectral SC",serif;letter-spacing:.02em;text-transform:none}
 .knobs .btn.lit{color:var(--need)} .knobs .btn.lit::after{box-shadow:inset 0 0 0 2px var(--need)}
 .knobs .btn[disabled]{opacity:.45}
-.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ver{position:relative;display:grid;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:var(--ash);text-align:left;font:inherit}
 .ver .frame{box-shadow:0 0 0 2px var(--line)}
-.ver.on .frame{box-shadow:0 0 0 3px var(--act),0 0 22px var(--act-glow)}
+.ver.on .frame{box-shadow:0 0 0 3px var(--act)}
 .ver.on{color:var(--bone)}
-.ver .nm{display:flex;align-items:center;gap:10px;font:600 15px/1.2 "Josefin Sans",sans-serif;letter-spacing:.06em}
+.ver .nm{display:flex;align-items:center;gap:12px;font:600 15px/1.2 "Josefin Sans",sans-serif;letter-spacing:.06em}
 .ver .nm i{display:grid;place-items:center;width:26px;height:26px;font:600 14px/1 "JetBrains Mono",monospace;font-style:normal;background:var(--lift);color:var(--bone);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .ver.on .nm i{background:var(--act);color:var(--on-act)}
 .ver.struck .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--stop) calc(50% - 2px),var(--stop) calc(50% + 2px),transparent calc(50% + 2px));z-index:3}
 .ver.struck{color:var(--stop-hi)}
 .ver.held .frame .lay{opacity:.4}
 .ver .flag{position:absolute;left:8px;top:8px;z-index:4}
-.ver.land .frame{animation:land .4s cubic-bezier(.2,.9,.3,1.3)}
+.ver.land .frame{animation:land .4s var(--ease)}
 @keyframes land{from{transform:scale(.9);filter:brightness(2)}}
 .deck .under{flex:none}
 .deck .aside .btn{white-space:nowrap}
@@ -93,7 +93,7 @@
 .styles .sty{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--ash);cursor:pointer;text-align:left;font:600 14px/1.2 "Josefin Sans",sans-serif;letter-spacing:.06em}
 .styles .sty .frame{box-shadow:0 0 0 2px var(--line)}
 .styles .sty.on{color:var(--bone)} .styles .sty.on .frame{box-shadow:0 0 0 3px var(--act)}
-.seg{display:flex;gap:6px;margin-top:14px;align-items:center}
+.seg{display:flex;gap:8px;margin-top:14px;align-items:center}
 .seg .lab{margin-right:6px}
 .seg .btn[aria-pressed=true]{color:var(--act)} .seg .btn[aria-pressed=true]::after{box-shadow:inset 0 0 0 2px var(--act)}
 .sheet .acts .btn{min-height:48px}
@@ -164,9 +164,9 @@
 
 <section class="sheet" id="ideasheet" hidden>
   <h3>Your idea</h3>
-  <div style="display:grid;gap:10px;margin-top:12px">
+  <div style="display:grid;gap:12px;margin-top:12px">
     <input class="field" id="idea-in" aria-label="The idea in one line" placeholder="The idea, one line">
-    <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center"><input class="field" id="words-in" aria-label="Words on the picture, three at most" placeholder="Words on it"><span class="count" id="wcount" data-d>0/3</span></div>
+    <div style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center"><input class="field" id="words-in" aria-label="Words on the picture, three at most" placeholder="Words on it"><span class="count" id="wcount" data-d>0/3</span></div>
   </div>
   <div class="acts"><button class="btn need" id="bendit" data-u="u9">Bend it this way</button></div>
 </section>
@@ -254,7 +254,7 @@ function renderTheirs(){const t=$('theirs');
  if(M.reading){t.innerHTML=`<span class="plate working"><span data-art="plate" data-state="working"></span><span class="says"><b>${ST==='pending'?'Picture in':'Reading'}</b></span></span>`;Art.fill&&t.querySelectorAll('[data-art]').forEach(e=>Art.fill(e));$('meta').innerHTML=`<span class="status"><span data-art="pip" data-state="now"></span>${ST==='pending'?'Mac asleep':'Reading views'}</span>`;fillArt($('meta'));return}
  if(M.study){t.innerHTML=`<span class="theirs">Study only</span><img src="${M.study.src}" alt="">${boxesHTML()}<span class="ctl">${ctl()}</span>`;$('meta').innerHTML=M.study.small?'<span class="pill need">Too small</span>':'<span class="pill">Study only</span>';wireBoxes();return}
  if(!M.donor){t.innerHTML=`<span class="plate"><span data-art="plate" data-state="empty"></span><span class="says"><b>Pick an outlier</b></span></span>`;fillArt(t);$('meta').innerHTML='';return}
- const d=M.donor;t.innerHTML=`<span class="theirs">Theirs</span><img src="${img(d)}" alt="">${boxesHTML()}<span class="ctl">${ctl()}</span>`;
+ const d=M.donor;t.innerHTML=`<span class="theirs">Theirs</span><img data-src="${img(d)}" alt="">${boxesHTML()}<span class="ctl">${ctl()}</span>`;
  $('meta').innerHTML=`<span class="num" data-d>${x2(d.x)}</span><span class="t" data-d>${esc(d.ch)}</span>`;wireBoxes()}
 const ctl=()=>`<button class="btn" id="boxbtn" data-u="u7">${M.boxes?'Clear boxes':'Boxes'}</button><button class="btn icon" data-open="donorsheet" aria-label="Another outlier" data-u="u1">${Art.glyph('swap')}</button>`;
 const boxesHTML=()=>M.boxes?['s','w'].map(k=>{const r=M.boxes[k];return `<span class="box ${k}" data-k="${k}" style="left:${r.x*100}%;top:${r.y*100}%;width:${r.w*100}%;height:${r.h*100}%" aria-label="${k==='s'?'Subject box':'Words box'}"><span class="grip"></span></span>`}).join(''):'';
@@ -317,7 +317,7 @@ function wireBoxes(){const t=$('theirs');t.querySelectorAll('.box').forEach(bx=>
 let chFilter=null;
 function outList(){const L=SHELF.filter(s=>!chFilter||s.ch===chFilter).sort((a,b)=>b.x-a.x);
  $('filter').innerHTML=chFilter?`<button class="btn bare" id="clearf" style="margin-top:10px">${Art.glyph('close')}<span data-d>${esc(chFilter)}</span></button>`:'';
- $('outlist').innerHTML=L.map(s=>`<button class="row${M.donor&&M.donor.n===s.n?' on':''}" data-n="${s.n}" data-u="u2"><span class="tile pic"><img src="${img(s)}" alt="" loading="lazy"></span><b class="name" data-d>${esc(s.t)}</b><span class="val num" data-d>${x2(s.x)}</span></button>`).join('');
+ $('outlist').innerHTML=L.map(s=>`<button class="row${M.donor&&M.donor.n===s.n?' on':''}" data-n="${s.n}" data-u="u2"><span class="tile pic"><img data-src="${img(s)}" alt="" loading="lazy"></span><b class="name" data-d>${esc(s.t)}</b><span class="val num" data-d>${x2(s.x)}</span></button>`).join('');
  const cf=$('clearf');if(cf)cf.onclick=()=>{chFilter=null;outList()}}
 function chList(){const C={};SHELF.forEach(s=>C[s.ch]=(C[s.ch]||0)+1);
  $('chlist').innerHTML=Object.entries(C).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<button class="row" data-ch="${esc(c)}" data-u="u3"><span class="tile">${Art.emblem('vessel')}</span><b class="name" data-d>${esc(c)}</b><span class="val num" data-d>${n}</span></button>`).join('')}

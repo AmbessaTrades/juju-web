@@ -1,0 +1,140 @@
+/* Juju 0.5 art: the materials and lights of art5.js, one dark face and one light face. Load after kit5.css.
+   Materials are what a thing is made of. Lights are what a thing says. A light colour is never a material.
+   Dark face = kit5's default skin. Light face = [data-skin="daylight"] (kit5) or [data-face="light"] (A3). */
+
+:root,[data-skin="daylight"],[data-face="light"]{
+  /* THE FIVE MATERIALS, read from kit5's own variables (the skin and the face pick them) */
+  --m-bone:var(--obj-lit,#D9CFB6);                                   /* glazed bone clay */
+  --m-slate:var(--obj-dim,#4A5A6B);                                  /* carved slate */
+  --m-brass:color-mix(in srgb,var(--metal,#B9AE93) 70%,var(--need,#F5B942));  /* brass: kit5 metal warmed toward its gold */
+  --m-glass:var(--a-well,#080C11);                                   /* dark glass */
+  --m-wax:color-mix(in srgb,var(--stop,#E14B5A) 82%,#000);           /* red wax */
+  /* tints of the five, not new materials */
+  --m-frame:color-mix(in srgb,var(--m-slate) 62%,#000);              /* slate, in shadow: the card frame */
+  --m-iron:color-mix(in srgb,var(--m-slate) 88%,#000);               /* slate, cast: the pot */
+  --m-steel:color-mix(in srgb,var(--m-slate) 45%,var(--m-bone));     /* slate, polished: a blade */
+  --m-wood:color-mix(in srgb,var(--m-bone) 62%,var(--m-slate));      /* bone clay, unglazed: stems and handles */
+  --m-ice:color-mix(in srgb,var(--m-bone) 30%,#E4F2F8);              /* bone clay under a clear glaze */
+  --m-leaf:color-mix(in srgb,var(--work,#3BF0B8) 48%,var(--m-slate)); /* slate under a jade glaze */
+  --m-hot:var(--hot,#FFF4D6);
+  /* THE LIGHTS: what a thing says. jade runs by itself, amber wants you, ember is cooking, red is stopped or out */
+  --l-jade:var(--work,#3BF0B8); --l-amber:var(--need,#F5B942); --l-ember:color-mix(in srgb,var(--need,#F5B942) 45%,var(--stop,#E14B5A));
+  --l-red:var(--stop,#E14B5A); --l-hot:var(--hot,#FFF4D6); --l-smoke:color-mix(in srgb,var(--ash,#AEB7BC) 80%,transparent);
+  /* the seals: bone wax, jade wax, red wax, an unpressed drop */
+  --w-bone:color-mix(in srgb,var(--m-bone) 80%,#fff); --w-jade:color-mix(in srgb,var(--work,#3BF0B8) 78%,#063); --w-red:var(--m-wax);
+  --w-drop:color-mix(in srgb,var(--m-wax) 55%,var(--m-slate));
+  /* grounds the art sits on */
+  --a5-recess:color-mix(in srgb,var(--a-deep,#05070A) 85%,var(--m-slate)); --a5-pool:color-mix(in srgb,var(--rimc,#9CC4E4) 16%,transparent);
+  --a5-shadow:#000; --a5-shadow-op:.6;
+  --a5-paper:var(--paper,#E9DFC4); --a5-paper-lo:var(--paper-lo,#B7A982); --a5-ink:var(--paper-ink,#1D1810); --a5-ink-soft:color-mix(in srgb,var(--paper-ink,#1D1810) 68%,var(--paper,#E9DFC4));
+}
+/* sigil glazes: eight shades of Juju's own materials, never a new colour (bone clay, brass, slate, red wax, jade glaze).
+   Read from the materials above, so each skin and each face (dark, light) keeps them. Stepped in value and warmth so
+   neighbours part on a shelf of forty; all matte and dulled, so none glows like a state light (the flame badge is the state).
+   g0 glazed bone, g1 terracotta (red wax into brass), g2 bright brass, g3 dark bronze, g4 blue slate (slate under the rim light), g5 black slate, g6 red wax, g7 jade glaze.
+   Spread round the wheel (cream, orange, gold, brown, blue, black, red, green) so no two neighbours on a forty shelf read as one channel. */
+:root,[data-skin="daylight"],[data-face="light"]{--g0:color-mix(in srgb,var(--m-bone) 94%,var(--m-slate)); --g1:color-mix(in srgb,var(--m-wax) 46%,var(--m-brass));
+  --g2:color-mix(in srgb,var(--m-brass) 55%,var(--need,#F5B942)); --g3:color-mix(in srgb,var(--m-brass) 48%,#2A1608);
+  --g4:color-mix(in srgb,var(--m-slate) 50%,var(--rimc,#9CC4E4)); --g5:color-mix(in srgb,var(--m-slate) 78%,#05070A);
+  --g6:color-mix(in srgb,var(--m-wax) 78%,#1A0A08); --g7:color-mix(in srgb,var(--work,#3BF0B8) 46%,#123028)}
+[data-skin="daylight"],[data-face="light"]{
+  --a5-recess:#D6C8A9; --a5-dusk:#2B241A; --a5-shadow:#3A2E1E; --a5-shadow-op:.42; --l-smoke:#6E7880}
+/* the card window's inner shadow (card() in art5.js); and on the light face the window is a warm, deeper bone than the page,
+   and the emblem keeps its cast shadow and its rim light at the dark face's strength, so a glazed thing never washes out */
+:root{--a5-well:rgba(0,0,0,.55)}
+/* round 4: the bone emblems washed out on a bone window, so the light card's window is the dark face's slate recess laid at 76% over bone
+   (emblem to window >= 3:1, measured in shots/deck-fix-r4-contrast.json); the frame, plate and coin stay light */
+:is([data-skin="daylight"],[data-face="light"]) .a5-card{--a5-recess:color-mix(in srgb,#0F1318 76%,#D9CFB6); --a5-well:rgba(10,8,4,.6); --a5-shadow:#0A0804; --a5-shadow-op:.6; --rimc:#FFF3D8; --a5-pool:rgba(255,236,200,.16)}
+/* the dark the rung ladder goes down into: the recess itself on the dark face, ink on the light face */
+:root{--a5-dusk:var(--a5-recess)}
+[data-skin="daylight"],[data-face="light"]{--a5-dusk:#2B241A}
+
+/* ---------- the light-clay arch and well (A3): every arch, niche, cradle and picture well on the light face ----------
+   bone glaze lit from the upper left, a soft carved shadow falling to the lower right, an ink edge; never a black slab on paper.
+   The dark face keeps each room's own dark recess untouched. A room adds .a5-arch to any new arch and gets both faces. */
+:is([data-skin="daylight"],[data-face="light"]) :is(.niche,.cradle,.a5-arch,.pick .art){
+  background:radial-gradient(70% 55% at 50% 82%,var(--in,transparent),transparent 72%),
+    radial-gradient(90% 70% at 32% 16%,#FBF6EA,transparent 70%),linear-gradient(180deg,#E8DEC8,#D9CCAF 62%,#CBBC9C);
+  box-shadow:inset 0 0 0 1.5px #A8977A,inset 8px 12px 18px rgba(92,72,40,.28),inset -3px -2px 6px rgba(255,255,255,.5)}
+:is([data-skin="daylight"],[data-face="light"]) :is(.niche,.a5-arch).need{--in:rgba(245,170,40,.32);box-shadow:inset 0 0 0 2px var(--need),inset 8px 12px 18px rgba(92,72,40,.26)}
+:is([data-skin="daylight"],[data-face="light"]) :is(.niche,.a5-arch).work{--in:rgba(20,170,120,.16)}
+:is([data-skin="daylight"],[data-face="light"]) .pick .art::after{box-shadow:inset 0 -18px 26px -16px rgba(92,72,40,.35),inset 0 0 0 1px rgba(92,72,40,.3)}
+:is([data-skin="daylight"],[data-face="light"]) .cradle.empty::after{box-shadow:inset 0 0 0 2px #A8977A,inset 6px 8px 14px rgba(92,72,40,.3);background:radial-gradient(circle at 36% 30%,#FBF6EA,#D9CCAF 70%)}
+
+svg.a5{display:block;overflow:visible;flex:none}
+svg.a5 .a5-sh{opacity:var(--a5-shadow-op)}
+svg.a5 .a5-glow{mix-blend-mode:screen}
+[data-skin="daylight"] svg.a5 .a5-glow,[data-face="light"] svg.a5 .a5-glow{mix-blend-mode:normal;opacity:.85}
+
+/* ---------- motion: each under 300 ms, each names its Earshot cue (A5) ---------- */
+@keyframes a5-flick{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.06) skewX(-2deg)}65%{transform:scaleY(.95) skewX(2deg)}}
+@keyframes a5-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes a5-rise{0%{stroke-dashoffset:0;opacity:0}20%{opacity:.8}100%{stroke-dashoffset:-120;opacity:0}}
+@keyframes a5-swirl{to{transform:rotate(360deg)}}
+@keyframes a5-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(12deg)}}
+/* Ambient loops (a flame breathing, steam rising) are off by default; a room turns them on with data-alive on one container.
+   They move nothing anywhere, so they carry no cue. Every move that changes a state is under 300 ms and names its cue (data-cue). */
+[data-alive] svg.a5 .a5-flame{transform-box:fill-box;transform-origin:50% 100%;animation:a5-flick 1.6s ease-in-out infinite}
+[data-alive] svg.a5 .a5-halo{animation:a5-breathe 2.4s ease-in-out infinite}
+[data-alive] svg.a5 .a5-steam{stroke-dasharray:40 80;animation:a5-rise 2.6s linear infinite}
+[data-alive] svg.a5 .a5-steam.a5-s2{animation-delay:1.3s}
+[data-alive] svg.a5 .a5-swirl{transform-box:fill-box;transform-origin:50% 50%;animation:a5-swirl 6s linear infinite}
+[data-alive] svg.a5 .a5-spark{transform-box:fill-box;transform-origin:50% 50%;animation:a5-twinkle 1.8s ease-in-out infinite}
+@keyframes a5-press{0%{transform:scale(1.25);opacity:0}100%{transform:scale(1);opacity:1}}
+svg.a5-seal.a5-pressing{transform-origin:50% 50%;animation:a5-press 220ms cubic-bezier(.16,1,.3,1)}  /* r2: kit2's arrival ease; v5's (.2,.9,.3,1.2) overshoots (screen-checks EASE) */
+@media (prefers-reduced-motion:reduce){svg.a5 *{animation:none!important}}
+[data-still] svg.a5 *{animation:none!important}
+
+/* ---------- the craft card (K3): an object you hold ---------- */
+.a5-card{position:relative;display:inline-block;width:var(--cw,200px);height:calc(var(--cw,200px)*1.4);flex:none;
+  transition:transform 180ms cubic-bezier(.2,.8,.2,1),filter 180ms;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.a5-card>svg{position:absolute;inset:0;width:100%;height:100%}
+.a5-card .a5-nm{position:absolute;left:10%;right:10%;top:75.5%;height:18%;padding:0 max(2px,calc(var(--cw,200px)*.025));box-sizing:border-box;text-wrap:balance;display:flex;align-items:center;justify-content:center;text-align:center;
+  font:600 max(var(--f1,14px),calc(var(--cw,200px)*.09))/.98 var(--name,"Spectral SC",serif);letter-spacing:clamp(0px,calc((var(--cw,200px) - 136px) / 128),.03em);color:var(--m-hot);
+  text-shadow:0 1px 0 rgba(0,0,0,.7),0 0 1px rgba(0,0,0,.8)}
+[data-skin="daylight"] .a5-card .a5-nm,[data-face="light"] .a5-card .a5-nm{color:#FBF6EA}
+.a5-card .a5-tag{position:absolute;left:-6%;top:-3%;z-index:2}
+.a5-card[data-state="lifted"]{transform:translateY(-14px) rotate(-1.5deg);filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+/* lifted = raised and ringed in jade (yours to play); working = tipped the other way, sunk, its edge burning ember like the pot (cooking).
+   The two differ by tilt, height and colour, so they part in a still at 40 px, not only in motion */
+.a5-card[data-state="lifted"]::after,.a5-card[data-state="working"]::after{content:"";position:absolute;inset:-3px;border-radius:7%;pointer-events:none;
+  box-shadow:0 0 0 2px var(--l-jade),0 0 22px 2px color-mix(in srgb,var(--l-jade) 45%,transparent)}
+.a5-card[data-state="working"]{transform:translateY(4px) rotate(3deg);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--l-ember) 70%,transparent)) drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.a5-card[data-state="working"]::after{inset:-2px;box-shadow:0 0 0 max(2px,calc(var(--cw,200px)*.018)) var(--l-ember),inset 0 0 calc(var(--cw,200px)*.12) color-mix(in srgb,var(--l-ember) 55%,transparent),0 0 26px 4px color-mix(in srgb,var(--l-ember) 50%,transparent);
+  animation:a5-breathe 1.2s ease-in-out infinite}
+[data-still] .a5-card[data-state="working"]::after{animation:none}
+.a5-card[data-state="done"]{filter:drop-shadow(0 6px 8px rgba(0,0,0,.4)) saturate(.75)}
+.a5-card[data-state="refused"]{filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.a5-card[data-state="back"] .a5-rule{position:absolute;left:14%;right:14%;top:44%;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:8%;text-align:center}
+.a5-card[data-state="back"] .a5-who{font:600 calc(var(--cw,200px)*.085)/1.1 var(--name,"Spectral SC",serif);color:var(--a5-ink);letter-spacing:.03em}
+.a5-card[data-state="back"] .a5-says{font:400 max(14px,calc(var(--cw,200px)*.068))/1.3 var(--word,"Lato",sans-serif);color:var(--a5-ink-soft)}
+
+/* ---------- the coin tag: the price is the button (K5) ---------- */
+.a5-coin{--cw:calc(var(--ch,40px)*(var(--cn,5)*.4 + .5));position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:none;height:var(--ch,40px);width:var(--cw);padding:0 calc(var(--cw)*.10) 0 calc(var(--cw)*.30);
+  border:0;background:none;cursor:pointer;color:var(--a5-ink);font:700 calc(var(--ch,40px)*.40)/1 var(--mono,"JetBrains Mono",monospace);letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;transition:transform 120ms}
+.a5-coin>svg.a5-cointag{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.a5-coin .a5-n{font:inherit}
+.a5-coin::before{content:"";position:absolute;left:0;right:0;top:50%;height:max(44px,100%);transform:translateY(-50%)}
+.a5-coin{isolation:isolate;text-shadow:0 1px 0 rgba(255,240,200,.45)}
+.a5-coin:hover{transform:translateY(-1px)}
+.a5-coin:active{transform:translateY(1px) scale(.98)}
+.a5-coin[aria-expanded="true"]{outline:2px solid var(--l-jade);outline-offset:3px;border-radius:99px}
+
+/* ---------- the open ledger: What it costs (A1) ---------- */
+.a5-ledger{position:relative;width:min(100%,384px);padding:32px 24px 24px;border-radius:10px;color:var(--a5-ink);
+  background:radial-gradient(120% 80% at 20% 0%,#FFF9EA 0%,var(--a5-paper) 45%,var(--a5-paper-lo) 100%);
+  box-shadow:inset 0 0 0 1px rgba(80,60,30,.25),inset 0 -14px 24px -18px rgba(70,50,20,.5),0 18px 30px -16px rgba(0,0,0,.7)}
+.a5-ledger .a5-clasp{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:44px;height:44px}
+.a5-ledger h4{margin:0 0 12px;font:600 19px/1.1 var(--name,"Spectral SC",serif);letter-spacing:.04em;color:var(--a5-ink)}
+.a5-ledger .a5-row{display:grid;grid-template-columns:minmax(0,1fr) 64px 60px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(60,45,20,.28);font:400 16px/1.3 var(--word,"Lato",sans-serif)}
+.a5-ledger .a5-w{display:grid;gap:2px;min-width:0}.a5-ledger .a5-w b{font:700 16px/1.2 var(--word,"Lato",sans-serif)}.a5-ledger .a5-w small{font:400 14px/1.2 var(--word,"Lato",sans-serif);color:var(--a5-ink-soft)}
+.a5-ledger .a5-c{text-align:right}
+.a5-ledger .a5-row .a5-c,.a5-ledger .a5-row .a5-s{font:600 15px/1 var(--mono,"JetBrains Mono",monospace);font-variant-numeric:tabular-nums}
+.a5-ledger .a5-row .a5-s{color:var(--a5-ink-soft);min-width:44px;text-align:right}
+.a5-ledger .a5-row.free .a5-c{color:#2F7A55;font:700 16px/1 var(--word,"Lato",sans-serif);letter-spacing:0}
+.a5-ledger .a5-tot{display:grid;grid-template-columns:minmax(0,1fr) auto 60px;gap:12px;align-items:baseline;padding-top:12px;font:600 19px/1 var(--name,"Spectral SC",serif)}
+.a5-ledger .a5-tot .a5-s{font:600 15px/1 var(--mono,"JetBrains Mono",monospace);color:var(--a5-ink-soft);text-align:right;white-space:nowrap}
+.a5-ledger .a5-tot .a5-c{font:700 19px/1 var(--mono,"JetBrains Mono",monospace)}
+.a5-ledger .a5-cap{display:grid;grid-template-columns:minmax(0,1fr) auto 60px;gap:12px;align-items:baseline;margin-top:8px;font:700 14px/1.2 var(--word,"Lato",sans-serif);color:var(--a5-ink-soft)}
+.a5-ledger .a5-cap .a5-c{text-align:right;font:600 14px/1 var(--mono,"JetBrains Mono",monospace)}

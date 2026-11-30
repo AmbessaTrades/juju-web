@@ -1,28 +1,61 @@
 <!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · Cauldron</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
 <style>
-/* The Cauldron: the channel's films being made, each with one bar and the plain words of its step; a failed one says why, with Again or Drop;
-   a finished take opens its first look, and Keep sends it to the shelf. Layout only; every colour is a kit token. Server: /api/tap/films. */
+/* The Cauldron, 0.5 (mockups/v5/cauldron.html, flow/rooms/cauldron.json): every film not yet kept, one row each with its channel's face, its
+   title, one status word and one button, the ones that need you first. Desktop: the rows in the left third, the picked film's drawn pot beside
+   them. Phone: the first film opened large (its pot, its channel's face, its one button), the rest as rows. Every value is /api/tap/films and
+   /api/tap/channels; every drawn thing comes from Art5 (pots, faces). A failed one says why, with Again or Drop; a finished take opens its
+   first look, and Keep sends it to the shelf. Layout only; every colour is a kit token. */
 body{--focus-x:40%;--focus-y:30%}
-.ribbon{align-self:start;margin:4px 0 20px;padding:8px 28px 6px 16px;background:color-mix(in oklab,var(--act) 14%,var(--card));color:var(--bone);font:600 15px/1 "Spectral SC",serif;letter-spacing:.08em;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px var(--act-lo)}
-.rows{display:grid;gap:12px;padding-bottom:120px}
 .rows.wait{visibility:hidden}
-.r{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:20px;align-items:center;padding:10px 16px 10px 10px;border:2px solid var(--line);background:var(--a-well);color:var(--bone);text-align:left;font:inherit;width:100%;cursor:default}
-.r.on{border-color:var(--act);box-shadow:0 0 18px var(--act-glow)}
-.r.look{cursor:pointer} .r.look:hover{border-color:var(--need)}
-.r .pic{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden} .r .pic img,.r .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.r .pic .nopic{position:absolute;inset:0;display:grid;place-items:center;color:var(--smoke)} .r .pic .nopic svg{width:40%;height:auto}
-.r .mid{display:grid;gap:10px;min-width:0}
-.r .t{font:600 19px/1.25 "Spectral SC",serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.r .why{color:var(--stop-hi);font:400 15px/1.35 "Lato",sans-serif}
-.r .st{font-style:italic;color:var(--ash);font:italic 400 14px/1.3 "Spectral",serif}
-.r .bar{height:4px;background:var(--line);overflow:hidden} .r .bar i{display:block;height:100%;background:var(--work);transition:width .6s}
-.r .bar.run i{background:linear-gradient(90deg,var(--work),var(--need))}
-.r .end{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:120px}
-.r .say{font:600 14px/1.2 "Josefin Sans",sans-serif;color:var(--need);text-align:right}
-.r .say.done{color:var(--act)} .r .say.bad{color:var(--stop-hi)}
-.r .two{display:flex;gap:8px}
-.empty{display:grid;justify-items:center;gap:14px;padding:64px 16px;color:var(--ash)} .empty .emblem{width:72px;height:72px;color:var(--smoke)} .empty b{font:600 22px/1.2 "Spectral SC",serif;color:var(--bone)}
+.wk5{display:grid;gap:24px;align-items:start;min-width:0;padding-bottom:48px}
+@media (min-width:761px){.wk5{grid-template-columns:440px minmax(0,1fr)}.wk5.one{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:8px;align-content:start;padding:12px;min-width:0}
+@media (max-width:760px){.list{padding:0;background:none;box-shadow:none;gap:12px}}
+/* one row: its channel's face, the title, one status word, one button */
+.row5{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 8px 12px;border-radius:12px;position:relative;text-align:left;cursor:default}
+@media (max-width:760px){.row5{padding:12px 12px 16px;background:var(--l-grain) 0 0/128px,linear-gradient(165deg,var(--s1a),var(--s1b));box-shadow:var(--sh1)}}
+@media (min-width:761px){.row5{cursor:pointer}}
+.row5[aria-selected=true]{background:linear-gradient(90deg,color-mix(in oklab,var(--act) 14%,transparent),transparent);box-shadow:inset 3px 0 0 var(--act)}
+.row5 .fc{grid-row:1/4;align-self:start;display:block;width:64px;height:64px}
+.row5 .fc svg.a5{width:64px;height:64px}
+.row5 .ttl{grid-column:2/4;font:400 var(--f2)/1.25 var(--word);color:var(--bone);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row5 .line{grid-column:2/4;grid-row:2;font:700 var(--f1)/1.3 var(--word);color:var(--ash)}
+.row5 .line.stop{color:var(--stop-hi)}
+.row5 .st5{grid-column:2;grid-row:3;display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.row5 .st5 .n{color:var(--ash);font-size:var(--f1)}
+.row5 .go{grid-column:3;grid-row:3;justify-self:end;display:flex;align-items:center;gap:8px}
+.row5 .go .btn,.row5 .go .quiet{min-height:44px;padding:0 12px}
+.row5.two .st5{grid-column:2/4}.row5.two .go{grid-row:4;grid-column:2/4;justify-self:start}
+.row5 .bar-p{position:absolute;left:12px;right:12px;bottom:4px;height:4px}
+.row5 .bar-p.run i{background:linear-gradient(90deg,var(--work),var(--need))}
+/* the picked film, opened: its pot, its channel's face, its one thing in plain words, its one button */
+.big{display:grid;gap:12px;justify-items:center;padding:16px;text-align:center;min-width:0}
+.big .ttl5{font:600 var(--f3)/1.2 var(--name);letter-spacing:.015em;color:var(--bone);max-width:560px;overflow-wrap:anywhere}
+@media (min-width:761px){.big{padding:32px 48px 48px;gap:16px;position:sticky;top:8px;min-height:calc(100vh - 280px);align-content:center}.big .ttl5{font-size:var(--f4)}}
+.hearth5{position:relative;width:100%;max-width:440px;height:200px;display:grid;place-items:end center;border-radius:var(--r-s);background:radial-gradient(56% 40% at 50% 94%,var(--a5-pool),transparent 72%)}
+.hearth5.need{background:radial-gradient(56% 44% at 50% 94%,color-mix(in srgb,var(--need) 24%,transparent),transparent 72%)}
+.hearth5.fail{background:radial-gradient(56% 40% at 50% 94%,color-mix(in srgb,var(--stop) 16%,transparent),transparent 72%)}
+.hearth5 .pot5 svg.a5{width:136px;height:auto}
+.hearth5 .fc5{position:absolute;left:calc(50% - 128px);bottom:24px;z-index:3}
+.hearth5 .fc5 svg.a5{width:64px;height:64px}
+@media (min-width:761px){.hearth5{height:400px;max-width:560px}.hearth5 .pot5 svg.a5{width:280px}.hearth5 .fc5{left:calc(50% - 240px);bottom:48px}.hearth5 .fc5 svg.a5{width:96px;height:96px}}
+.rise{position:absolute;left:50%;top:0;width:128px;margin-left:-64px;z-index:2;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px color-mix(in srgb,var(--hot) 70%,transparent),0 0 28px color-mix(in srgb,var(--hot) 45%,transparent),0 12px 20px -8px #000;animation:rise5 280ms var(--ease) both}
+.rise img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@keyframes rise5{0%{transform:translateY(64px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@media (min-width:761px){.rise{width:320px;margin-left:-160px}.hearth5:has(.rise){height:460px}}
+.big .why5{font:400 var(--f2)/1.35 var(--word);color:var(--bone);max-width:420px;margin:0}
+.big .why5.stop{color:var(--stop-hi)}
+.big .meta5{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.big .meta5 .n{color:var(--ash);font-size:var(--f1)}
+.mainslot{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}
+@media (max-width:760px){.mainslot>.primary{flex:1 1 auto}}
+/* empty: a cold pot, Nothing cooking; More ideas is the main button below */
+.empty5{display:grid;gap:24px;justify-items:center;align-content:center;text-align:center;min-height:480px;padding:32px}
+.empty5 .pot5 svg.a5{width:180px;height:auto}
+@media (min-width:761px){.empty5{min-height:560px}.empty5 .pot5 svg.a5{width:240px}}
+.cold svg.a5-pot .a5-halo{display:none}
+.cold svg.a5-pot{filter:saturate(.4) brightness(.78)}
 /* first look */
 #first{width:min(880px,100%)}
 #first .screen{margin-top:28px;position:relative;aspect-ratio:16/9;background:#000;border:2px solid var(--line-hi)} #first video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -33,18 +66,11 @@ body{--focus-x:40%;--focus-y:30%}
 .posted{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.posted span{grid-column:1/-1;color:var(--ash);font:400 14px/1.35 "Josefin Sans",sans-serif}
 .exp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.exp span{color:var(--ash);font:600 12px/1.2 "Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;flex-basis:100%}
 .sheetfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
-@media (max-width:760px){
- .r{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px}
- .r .end{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;min-width:0}
- .r .t{font-size:16px}
- #first .meta{grid-template-columns:minmax(0,1fr) 112px}
-}
-.r .end .left{display:block;color:var(--ash);font:400 13px/1.3 "Josefin Sans",sans-serif;margin-top:4px}
+@media (max-width:760px){#first .meta{grid-template-columns:minmax(0,1fr) 112px}}
 </style></head>
 <body data-skin="nocturne" data-room="cauldron" data-title="Cauldron" data-back="crossroads.html" data-back-label="Ideas">
-<main>
- <span class="ribbon">Being made</span>
- <div class="rows wait" id="rows" role="list" aria-label="Films"></div>
+<main class="v5">
+ <div class="wk5 rows wait" id="rows" role="list" aria-label="Films"></div>
 </main>
 <footer class="deck"><div class="aside"><a class="btn bare phone-off" id="shelf" href="shelf.html">Shelf</a></div><button class="primary" id="go">More ideas</button></footer>
 <section class="sheet" id="first" hidden aria-label="First look">
@@ -57,25 +83,57 @@ body{--focus-x:40%;--focus-y:30%}
 </section>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),esc=JUJU.esc,END=['done','stopped','failed','refused'];
+const $=id=>document.getElementById(id),esc=JUJU.esc,BAD=['failed','stopped','refused'];
 /* ?all=1, or no channel ever picked: every channel's films */
 const slug=JUJU.param('all')?'':Flow.ch(),films_url='/api/tap/films'+(slug?'?channel='+slug:'');
 $('shelf').href=slug?'shelf.html?ch='+slug:'shelf.html';document.body.dataset.back=slug?'crossroads.html?ch='+slug:'altar.html';
-let films=[],lit=JUJU.param('f'),open=null,poll=null;
+let films=[],chans={},lit=JUJU.param('f'),open=null,poll=null,shown='';
+const phone=()=>innerWidth<761;
 /* the cauldron holds what is being made, what failed, and finished takes not yet kept, from the last two days */
 /* a held film stays here, watchable, with its reason, until Juju fixes it */
-const here=f=>!f.gold&&(f.state==='running'||['failed','stopped','refused','held'].includes(f.state)||(f.state==='done'&&!f.kept&&Date.now()/1000-(f.updated||0)<172800));
+const here=f=>!f.gold&&(f.state==='running'||[...BAD,'held'].includes(f.state)||(f.state==='done'&&!f.kept&&Date.now()/1000-(f.updated||0)<172800));
 /* about how long is left, from how far it got and how long that took on this device (Ambi 26 Nov) */
 function left(f){const p=+f.pct||0,t=f.started?Date.now()/1000-f.started:0;if(!t||p<6||p>=100)return f.started&&p<6?'Working out the time':'';const m=Math.max(1,Math.round(t*(100-p)/p/60));return m>=60?`About ${Math.floor(m/60)} h ${m%60} min left`:`About ${m} min left`}
-function row(f){const run=f.state==='running',held=f.state==='held',bad=['failed','stopped','refused','held'].includes(f.state),done=f.state==='done'||held;
- const pct=done?100:Math.max(4,Math.min(100,+f.pct||0));
- return `<div class="r${done?' look':''}${f.id===lit?' on':''}" role="listitem" data-f="${esc(f.id)}"${done?' tabindex="0"':''}>
-  <span class="pic">${Flow.pic(f)}</span>
-  <span class="mid"><span class="t" data-d>${esc(f.title||f.sentence||'')}</span>${f.steer?`<span class="st" data-d>${esc(f.steer)}</span>`:''}${bad&&f.error?`<span class="why" data-d>${esc(f.error)}</span>`:`<span class="bar${run?' run':''}"><i style="width:${pct}%"></i></span>`}</span>
-  <span class="end"><span class="say${held?' bad':done?' done':bad?' bad':''}" data-d>${esc(held?'Held back':done?'First look':f.say||'')}</span>${run&&left(f)?`<span class="left" data-d>${left(f)}</span>`:''}${run?'<button class="btn stop" data-act="stop">Stop</button>':bad?'<span class="two"><button class="btn need" data-act="again">Again</button><button class="btn bare" data-act="drop">Drop</button></span>':''}</span></div>`}
-function draw(){const l=films.filter(here);
- $('rows').innerHTML=l.length?l.map(row).join(''):`<div class="empty">${Art.emblem('cauldron')}<b>Nothing in the pot</b></div>`;
- $('rows').classList.remove('wait');Flow.lazy($('rows'))}
+/* one of the four words (needs you, ready, drawing, thinking), mapped by code from the film's real state and step; a film waiting for the
+   phone says so in its own words */
+function kind(f){const run=f.state==='running',held=f.state==='held',bad=BAD.includes(f.state),done=f.state==='done';
+ const drawing=run&&(/draw|map|frame|render|cut|film|picture|globe/i.test(f.say||'')||(+f.pct||0)>=50);
+ const wait=run&&f.here===false;
+ return {run,held,bad,done,wait,
+  rank:bad||held?0:done?1:drawing?2:3,
+  pot:bad?'failed':held?'need':done?'ready':drawing?'draw':'think',
+  word:bad?['need','Needs you']:held?['need','Held back']:done?['bone','Ready']:wait?['plain','Waiting']:drawing?['work','Drawing']:['work','Thinking']}}
+/* the channel's own face: its real picture, or its sigil from its handle (never a film frame) */
+function face(f,size,cls,st){const c=chans[f.channel]||{},pic=c.avatar&&/^(https?:|data:image\/|\.{0,2}\/)/.test(c.avatar)?String(c.avatar).replace(/["<>&]/g,''):'';
+ return `<span class="${cls}" data-a5="face" data-state="${st}" ${pic?`data-pic="${pic}"`:`data-seed="${esc(c.handle||f.channel||f.id||'juju')}"`} data-size="${size}" aria-hidden="true"></span>`}
+function buttons(f,k,big){
+ if(k.run)return `<button class="${big?'quiet':'btn stop'}" data-act="stop">Stop</button>`;
+ if(k.bad)return `<button class="${big?'primary':'btn need'}" data-act="again">Again</button><button class="${big?'quiet':'btn bare'}" data-act="drop">Drop</button>`;
+ return `<button class="${big?'primary':'btn'}" data-look>${k.held?'Look':'Review'}</button>`}
+function row(f,picked){const k=kind(f),pct=Math.max(4,Math.min(100,+f.pct||0)),lf=k.run&&!k.wait?left(f):'';
+ const line=k.bad&&f.error?`<span class="line stop" data-d>${esc(f.error)}</span>`:k.held&&f.error?`<span class="line" data-d>${esc(f.error)}</span>`:k.run&&f.say?`<span class="line" data-d>${esc(f.say)}</span>`:'';
+ return `<div class="r row5${k.bad?' two':''}${f.id===lit?' on':''}" role="listitem" data-f="${esc(f.id)}" aria-selected="${picked}"${k.done||k.held?' tabindex="0"':''}>
+  ${face(f,64,'fc',k.bad||k.held?'need':'pot')}
+  <span class="ttl t" data-d>${esc(f.title||f.sentence||'')}</span>${line}
+  <span class="st5"><span class="state ${k.word[0]} say">${k.word[1]}</span>${lf?`<span class="n left" data-d>${lf}</span>`:''}</span>
+  <span class="go">${buttons(f,k,false)}</span>
+  ${k.run&&!k.wait&&(+f.pct||0)>0?`<span class="bar-p run" aria-hidden="true"><i style="--p:${pct}%"></i></span>`:''}</div>`}
+function big(f){const k=kind(f),ph=phone(),lf=k.run&&!k.wait?left(f):'';
+ const why=(k.bad||k.held)&&f.error?`<p class="why5 stop" data-d>${esc(f.error)}</p>`:k.run&&f.say?`<p class="why5" data-d>${esc(f.say)}</p>`:'';
+ return `<section class="big s2${ph?' r':''}" data-f="${esc(f.id)}" data-part="pot"${ph?' role="listitem"':''}><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+  <div class="hearth5${k.held?' need':''}${k.bad?' fail':''}">${face(f,ph?64:96,'fc5',k.bad||k.held?'need':'pot')}<span class="pot5" data-a5="pot" data-state="${k.pot}" data-size="280"></span>
+   ${k.done&&f.thumb?`<span class="rise"><img src="${esc(f.thumb)}" alt="The film's first frame"></span>`:''}</div>
+  <h2 class="ttl5 t" data-d>${esc(f.title||f.sentence||'')}</h2>
+  <div class="meta5"><span class="state ${k.word[0]}${ph?' say':''}">${k.word[1]}</span>${lf?`<span class="n" data-d>${lf}</span>`:''}</div>${why}
+  <div class="mainslot">${buttons(f,k,true)}</div></section>`}
+function draw(){const l=films.filter(here).map((f,i)=>[f,kind(f).rank,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+ const pick=l.find(f=>f.id===lit)||l[0],ph=phone();
+ const sig=JSON.stringify([l,pick&&pick.id,ph,Object.keys(chans).length]);if(sig===shown)return;shown=sig;
+ const R=$('rows');R.classList.toggle('one',!l.length);$('go').className=l.length?'btn':'primary';
+ if(!l.length)R.innerHTML=`<section class="empty5" data-part="empty"><span class="pot5 cold" data-a5="pot" data-state="think" data-size="240"></span><h2 class="nm">Nothing cooking</h2></section>`;
+ else{const rest=ph?l.filter(f=>f!==pick):l,list=rest.length?`<div class="list s1" data-part="list">${rest.map(f=>row(f,f===pick)).join('')}</div>`:'';
+  R.innerHTML=ph?big(pick)+list:list+big(pick)}
+ R.classList.remove('wait')}
 async function load(){const a=await JUJU.get(films_url);films=a.films;draw();return a}
 function watch(){if(poll)poll.stop();poll=JUJU.poll(films_url,a=>{const was=films.filter(f=>f.state==='running').map(f=>f.id);films=a.films;draw();
  films.filter(f=>was.includes(f.id)&&f.state==='done').forEach(f=>Kit.toast(f.title||'Ready'));return true},{every:()=>films.some(f=>f.state==='running')?2500:9000,fail:()=>{}})}
@@ -83,8 +141,11 @@ function first(f){open=f;$('exp').hidden=f.state!=='done'||f.here===false;$('pos
  Kit.sheet('first').open();Flow.tell('first',f);$('v').play().catch(()=>{})}
 $('rows').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),r=e.target.closest('[data-f]');if(!r)return;const f=films.find(x=>x.id===r.dataset.f);if(!f)return;
  if(b){const a=b.dataset.act;return JUJU.once(b,async()=>{const x=await JUJU.post('/api/tap/films/'+encodeURIComponent(f.id)+'/'+a);await load();return x})}
+ /* a row picked on the desktop opens its pot beside the list; a finished or held take opens its first look */
+ if(r.classList.contains('row5')&&lit!==f.id){lit=f.id;draw()}
  if(f.state==='done'||f.state==='held')first(f)});
-$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.r.look');if(r)r.click()}});
+$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('.row5[tabindex]');if(r&&e.target===r)r.click()}});
+matchMedia('(max-width:760px)').addEventListener('change',()=>{shown='';draw()});
 /* Uploaded: the 90/70/50 chain (Echo Decay) starts from the real numbers: measured from 24 h, armed at twice the channel's usual views */
 $('posted').addEventListener('submit',e=>{e.preventDefault();if(!open)return;const link=$('plink').value.trim();if(!link){JUJU.say($('pgo'),'Paste the link of your upload');return}
  JUJU.once($('pgo'),async()=>{await JUJU.post('/api/tap/films/'+encodeURIComponent(open.id)+'/posted',{link});Kit.toast('Juju follows it: measured from 24 hours; at twice your usual views, Part 2 appears in Crossroads');$('plink').value=''})});
@@ -97,8 +158,10 @@ $('fdrop').addEventListener('click',()=>{if(!open)return;JUJU.once($('fdrop'),as
 $('go').addEventListener('click',()=>JUJU.go(slug?'crossroads.html?ch='+slug:'crossroads.html'));
 document.addEventListener('click',e=>{if(e.target.closest('#first [data-close]')||e.target.closest('.veil'))$('v').pause()});
 JUJU.ready(async()=>{if(slug)JUJU.get('/api/tap/channels/'+slug).then(c=>{Flow.head(c);Flow.switcher('cauldron',slug,true)}).catch(()=>{});else{JUJU.chan('Every channel');Flow.switcher('cauldron','',true)}
+ /* each row's face: the channel's own picture or sigil, read once */
+ JUJU.get('/api/tap/channels').then(a=>{(a.channels||[]).forEach(c=>chans[c.slug]=c);shown='';draw()}).catch(()=>{});
  try{await load()}catch(e){$('rows').classList.remove('wait');JUJU.say($('go'),e.say)}watch();JUJU.money&&JUJU.money();
- const r=lit&&document.querySelector(`[data-f="${CSS.escape(lit)}"]`);if(r)r.scrollIntoView({block:'center'})});
+ const r=lit&&document.querySelector(`.row5[data-f="${CSS.escape(lit)}"]`);if(r)r.scrollIntoView({block:'center'})});
 })();
 </script>
 </body></html>

@@ -1,171 +1,237 @@
-<!doctype html>
-<html lang="en">
-<head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Juju · Publish Kit</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script>
+<!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · The Publish Kit</title>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
 <style>
-/* Publish Kit: room layout only, on 8 px steps. Every colour is a kit token. */
-body{--focus-x:50%;--focus-y:40%}
-/* no film to show: the jar on its ledge, and how long is left */
-.idle{flex:1;display:grid;grid-template-columns:400px minmax(0,1fr);gap:72px;align-items:center;align-content:center}
-.idle .pot{display:grid;justify-items:center}
-.idle .niche{width:336px;height:408px;--arch:168px} .idle .niche .art.jar{height:352px;width:auto;margin-bottom:-2px} .idle .ledge{width:400px}
-.idle .what{display:grid;gap:24px;justify-items:start;min-width:0} .idle .fig{font-size:64px} .idle .what>:empty{display:none}
-.deck .aside a[hidden]{display:none}
-.papers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);gap:24px;align-items:start;padding-top:8px}
-.papers.two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
-.papers.two .col.c{display:none}
-.col{display:grid;gap:24px;min-width:0}
-.papers .scroll{margin:0 30px 32px;max-width:none}
-.papers .scroll .paper{padding:16px 24px 32px}
-.papers .scroll h4{display:flex;align-items:center;gap:8px;min-height:48px;margin:0 0 8px;padding:0}
-.papers .scroll h4 span{margin-right:auto}
-.papers .scroll h4 .btn{color:var(--paper-ink);background:none;margin-right:-8px} .papers .scroll h4 .btn:last-child{margin-right:-14px}
-.papers .scroll h4 .btn::after{display:none}
-.txt{font:400 15px/24px "Lato",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper-ink)}
-.txt.long{max-height:max(240px,round(down,calc(100dvh - 440px),24px));overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
-.txt.long::-webkit-scrollbar{width:8px} .txt.long::-webkit-scrollbar-track{background:color-mix(in oklab,var(--paper-ink) 12%,transparent)} .txt.long::-webkit-scrollbar-thumb{background:color-mix(in oklab,var(--paper-ink) 55%,transparent)}
-.txt.more{-webkit-mask:linear-gradient(#000 calc(100% - 32px),transparent);mask:linear-gradient(#000 calc(100% - 32px),transparent)}
-.txt.title{font:600 24px/32px "Spectral",serif}
-.papers .scroll .wax{width:72px;height:72px;right:0;bottom:-50px}
-.shot{display:grid;gap:8px}
-.shot .named{display:flex;align-items:center;gap:8px;min-height:48px}
-.shot .named .btn{margin-left:auto}
-.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:2px solid var(--line-hi);background:var(--a-well);cursor:pointer;overflow:hidden}
-.thumb:hover{border-color:var(--need)}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.thumb .wax{position:absolute;right:8px;bottom:8px;width:56px;height:56px}
-.thumb .wax .art{width:100%;height:100%}
-.sheet{width:min(720px,100%)}
-.field{display:block;width:100%;padding:16px;margin-top:16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/24px "Lato",sans-serif;resize:vertical;min-height:88px}
+/* The Publish Kit, 0.5 (mockups/v5/publish-kit.html, flow/rooms/publish-kit.json). The kit rests on the film: its still, its length,
+   what the package holds, and Upload by hand. By hand opens the hand-over: one row per part (Title, Description, Chapters, Thumbnail,
+   Film), the whole description on the desk, and the one paste box (u11). Every value is /api/films/<id>/kit; every drawn thing comes from
+   Art5 or the shell. Layout only; every colour is a kit token. */
+[hidden]{display:none!important}
+body{--focus-x:40%;--focus-y:30%}
+body[data-mode="byhand"] footer.deck{display:none}
+@media (min-width:761px){body[data-mode="kit"] footer.deck .hold{display:none}.only-phone{display:none!important}}
+@media (max-width:760px){.only-desk{display:none!important}.kit2,.stack{padding-bottom:120px}}
+
+/* no film to show: one pot, what it is doing, how long is left */
+.idle{display:grid;gap:16px;justify-items:center;align-content:center;text-align:center;min-height:480px;padding:32px}
+.idle .pot5 svg.a5{width:180px;height:auto}
+@media (min-width:761px){.idle{min-height:560px}.idle .pot5 svg.a5{width:240px}}
+.idle .nm{font:600 var(--f3)/1.2 var(--name);color:var(--bone);overflow-wrap:anywhere;margin:0}
+.idle .state{font:700 var(--f1)/1.3 var(--word)}
+.idle .n{color:var(--ash);font-size:var(--f1)}
+
+.kit2{display:grid;gap:24px;align-items:start;min-width:0}
+@media (min-width:761px){
+ .kit2.tall{grid-template-columns:minmax(0,1fr) min(360px,37%);align-items:stretch}
+ .kit2.byhand{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+}
+.stack{display:grid;gap:16px;min-width:0}
+
+/* the still: the film's thumbnail at 16:9, struck corners on a raised slate */
+.still{padding:16px;min-width:0}
+.still .pic{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:0;padding:0;background:none}
+.still .pic img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* the film's panel (desk) and the rest under the still (phone) */
+.film1{display:grid;gap:16px;padding:24px;align-content:start;min-width:0}
+@media (min-width:761px){.kit2.tall>.film1{display:flex;flex-direction:column}.kit2.tall>.film1>.primary{margin-top:auto}}
+.film1 .frow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stack .frow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 4px}
+.pastebox #pgo{min-height:48px;padding:0 16px;border:0;border-radius:10px;font:700 var(--f2)/1 var(--word);color:var(--on-act,#03140e);background:linear-gradient(180deg,var(--act-hi,#6ff5c4),var(--act,#2fd39a));box-shadow:0 3px 0 var(--act-lo,#17805d)}
+.film1 .nm{font-size:var(--f3);overflow-wrap:anywhere;margin:0}
+.len{font:600 var(--f1)/1 var(--mono);color:var(--ash)}
+.holds{display:grid;gap:12px;align-content:start;padding-top:8px}
+.holds .h{display:flex;align-items:center;gap:12px;font:400 var(--f2)/1.3 var(--word);color:var(--ash)}
+.holds .h i,.holds .h svg{width:18px;height:18px;color:var(--act)}
+.film1 .primary{width:100%}
+
+/* the hand-over rows: a part, its first line, its one button */
+.parts{display:grid;padding:8px 16px;min-width:0}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line);min-height:72px;min-width:0}
+.part:first-child{border-top:0}
+.part .nm{font-size:var(--f2);margin:0}
+.part .first{grid-column:1;font:400 var(--f2)/1.35 var(--word);color:var(--ash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.part>.acts{grid-column:2;grid-row:1/3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.part.thumb{grid-template-columns:128px minmax(0,1fr) auto}
+.part.thumb .pic{grid-row:1/3;width:128px;aspect-ratio:16/9;overflow:hidden;border:0;padding:0;background:none;display:block}
+.part.thumb .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.part.thumb .nm{grid-column:2}
+.part.thumb>.acts{grid-column:3;grid-row:1/3}
+.part.film .first{white-space:normal}
+.part .juju-say{grid-column:1/-1}
+.btn.is-done{color:var(--act)}
+@media (max-width:760px){
+ .parts{padding:0 4px}
+ .part{padding:12px 0;min-height:64px}
+ .part .first{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .part.thumb{grid-template-columns:96px minmax(0,1fr)}
+ .part.thumb .pic{width:96px}
+ .part.thumb>.acts,.part.film>.acts{grid-column:1/-1;grid-row:auto}
+}
+
+/* the open part's whole text (desk) */
+.whole{display:grid;gap:16px;padding:24px;min-width:0}
+.whole .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.whole .hd .nm{margin:0}
+.whole .hd .btn{margin-left:auto}
+.whole .txt{margin:0;font:400 var(--f2)/1.55 var(--word);color:var(--bone);white-space:pre-line;overflow-wrap:anywhere}
+.whole .chap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 12px;font:400 var(--f2)/1.5 var(--word);color:var(--bone)}
+.whole .chap .n{color:var(--act);font:600 var(--f1)/1.9 var(--mono)}
+
+/* Uploaded? Paste the link: one box, the last thing done (u11) */
+.rcol{display:grid;gap:24px;align-content:start;min-width:0}
+.pastewrap{display:grid;gap:8px;min-width:0;margin:0}
+.pastebox{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:0 8px 0 16px;border-radius:14px;background:var(--well,#0B1015);box-shadow:inset 0 0 0 1.5px var(--line-hi,#2a3a40),inset 0 3px 6px rgba(0,0,0,.45);min-width:0}
+.pastebox:focus-within{box-shadow:inset 0 0 0 2px var(--act),inset 0 3px 6px rgba(0,0,0,.45)}
+.pastebox.bad{box-shadow:inset 0 0 0 2px var(--stop-lo,#7a2a2a),inset 0 3px 6px rgba(0,0,0,.45)}
+.pastebox i,.pastebox svg{width:18px;height:18px;color:var(--act);flex:0 0 auto}
+.pastebox input{flex:1 1 auto;min-width:0;min-height:48px;border:0;background:none;color:var(--bone);font:400 var(--f2)/1.2 var(--word)}
+.pastebox input::placeholder{color:var(--ash)}
+.pastebox input:focus{outline:none}
+.stopw{margin:0;font:700 var(--f1)/1.3 var(--word);color:var(--stop-hi)}
+
+/* the sheets: a text field, the stills to choose from */
+.field{display:block;width:100%;padding:16px;margin-top:16px;border:0;background:var(--well,#0B1015);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 var(--f2)/1.5 var(--word);resize:vertical;min-height:88px}
 .field.long{min-height:288px}
 .stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;max-height:48vh;overflow:auto;padding:4px}
-.still{display:grid;gap:8px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:400 14px/24px "Lato",sans-serif}
-.still img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--a-well);box-shadow:0 0 0 2px var(--line)}
-.still.on img{box-shadow:0 0 0 3px var(--need)}
-@media (max-width:760px){
-  .idle{grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center} .idle .niche{width:208px;height:264px;--arch:104px} .idle .niche .art.jar{height:224px} .idle .ledge{width:248px} .idle .what{gap:16px;justify-items:center;text-align:center} .idle .fig{font-size:40px}
-  .main{min-height:calc(100dvh - 74px - env(safe-area-inset-bottom))}
-  .papers,.papers.two{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:0} .papers .col{display:contents}
-  [data-part=title]{order:1} [data-part=description]{order:2} [data-part=chapters]{order:3} .shot{order:4} .two [data-part=chapters]{display:none}
-  .papers .scroll{margin:0;padding:0;filter:none} .papers .scroll .rod,.papers .scroll .wax{display:none}
-  .papers .scroll .paper{padding:0 16px 16px} .papers .scroll h4{margin:0}
-  .txt.title{font-size:20px;line-height:24px} .txt.long{max-height:120px} [data-part=chapters] .txt.long{max-height:72px}
-  .shot{grid-template-columns:160px minmax(0,1fr);gap:8px 16px;align-items:center} .shot .thumb{grid-row:1} .shot .thumb .wax{width:40px;height:40px}
-  .shot .named{flex-direction:column;align-items:flex-start;justify-content:center} .shot .named .btn{margin-left:0;min-height:44px;padding:0 16px 3px;font-size:14px} .shot .juju-say{grid-column:1/-1}
-  .stills{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-</style>
-</head>
-<body data-skin="nocturne" data-room="publish-kit" data-title="Publish Kit" data-channel="Library of Tehuti" data-chan-state="need" data-back="spell-strip.html" data-back-label="Film" data-door="altar" data-tank="asleep" data-who="A">
-<main>
- <div class="idle" id="idle" hidden><div class="pot"><div class="niche"></div><i class="ledge"></i></div><div class="what"><b class="h2" data-d id="idlename"></b><span class="pill" id="idlepill"></span><b class="fig" data-d id="idleleft"></b></div></div>
- <div class="papers" id="papers" hidden>
-  <div class="col">
-   <div class="scroll" data-part="title"><div class="rod"></div><div class="paper"><h4><span>Title</span><button class="btn icon" data-edit="title" aria-label="Change the title"></button><button class="btn icon" data-copy="title" aria-label="Copy the title"></button></h4><p class="txt title" data-d></p><span class="wax"></span></div><div class="rod"></div></div>
-   <section class="shot" data-part="thumbnail"><div class="named"><b class="name">Thumbnail</b><button class="btn" data-act="folder" hidden>Open folder</button></div><button class="thumb" id="thumb" aria-label="Choose the thumbnail"><span class="wax"></span></button></section>
-  </div>
-  <div class="col b"><div class="scroll" data-part="description"><div class="rod"></div><div class="paper"><h4><span>Description</span><button class="btn icon" data-edit="description" aria-label="Change the description"></button><button class="btn icon" data-copy="description" aria-label="Copy the description"></button></h4><p class="txt long" data-d tabindex="0" aria-label="Description"></p><span class="wax"></span></div><div class="rod"></div></div></div>
-  <div class="col c"><div class="scroll" data-part="chapters"><div class="rod"></div><div class="paper"><h4><span>Chapters</span><button class="btn icon" data-copy="chapters" aria-label="Copy the chapters"></button></h4><p class="txt long" data-d tabindex="0" aria-label="Chapters"></p><span class="wax"></span></div><div class="rod"></div></div></div>
- </div>
+.stillpick{display:grid;gap:8px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:400 var(--f1)/1.3 var(--word)}
+.stillpick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--well,#0B1015);box-shadow:0 0 0 2px var(--line)}
+.stillpick.on img{box-shadow:0 0 0 3px var(--act)}
+@media (max-width:760px){.stills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body data-skin="nocturne" data-room="publish-kit" data-title="The Publish Kit" data-door="shelf" data-back="spell-strip.html" data-back-label="Film" data-chan-state="need" data-tank="asleep" data-who="A">
+<main class="v5">
+ <section class="idle s1" id="idle" hidden></section>
+ <div class="kit2" id="papers" hidden></div>
 </main>
-<footer class="deck"><div class="aside"><a class="btn" id="savefilm" download hidden>Save film</a></div><button class="primary" id="go" disabled>Copy title</button></footer>
+<footer class="deck"><div class="aside"></div><button class="primary" id="go" disabled>Upload by hand</button></footer>
 
 <section class="sheet" id="sh-edit" hidden><h3 id="editname"></h3><textarea class="field" id="text"></textarea><div class="acts"><button class="btn need" data-act="keep">Save</button></div></section>
 <section class="sheet" id="sh-thumb" hidden><h3>Thumbnail</h3><div class="stills" id="stills"></div><div class="acts"><button class="btn need" data-act="save">Save</button></div></section>
 
 <script>
 (()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const J=window.JUJU,enc=encodeURIComponent,NAME={title:'Title',description:'Description',chapters:'Chapters',thumbnail:'Thumbnail'},MAX={title:100,description:5000};
-let K=null,F=null,id=J.param('film')||'',mac=false,editing='',picked='',shown='',draft={},choosing=null,seen='';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],J=window.JUJU,esc=J.esc,enc=encodeURIComponent;
+const ph=()=>matchMedia('(max-width:760px)').matches,ic=n=>`<i data-ic="${n}"></i>`;
+const NAME={title:'Title',description:'Description',chapters:'Chapters',thumbnail:'Thumbnail'},MAX={title:100,description:5000};
+let K=null,FILM=null,id=J.param('film')||'',slug=Flow.ch(),mac=false,editing='',picked='',draft={},choosing=null,mode='kit',refused=false,linkDraft='',sig='',chName='',R=null,idleSig='';
 const path=()=>'/api/films/'+enc(id)+'/kit';
+/* the phone and the web build answer the kit at /api/tap/films/<id>/kit (tap.rs, sw.js) and say 501 to the Mac's /api/films route: read theirs in the same shape (plan-juju.mmd KIT; resweep r2-7 fault 1) */
+let local=false;
+async function kitGet(){try{return await J.get(path())}catch(e){if(e.status!==501)throw e}
+ const t=await J.get('/api/tap/films/'+enc(id)+'/kit');local=true;
+ return {title:t.title||'',description:t.description||'',chapters:[],thumbnail:{url:t.thumb||'',scene:''},choices:[],marks:{},seconds:t.seconds,practice:false}}
 const text=k=>k==='chapters'?K.chapters.map(c=>c.at+' '+c.name).join('\n'):K[k];
 const parts=()=>['title','description',...(K.chapters.length?['chapters']:[]),'thumbnail'];
 const at=k=>$(`[data-part="${k}"]`);
+const clock=s=>Flow.clock(s);
+const thumb=()=>K.thumbnail.url+(K.thumbnail.url.includes('?')?'&':'?')+'scene='+enc(K.thumbnail.scene);
+const shelfHref=()=>'shelf.html'+(slug?'?ch='+enc(slug):'');
 
 /* ---------- what the server says ---------- */
 async function load(){
  try{
-  if(!id){const l=((await J.get('/api/films?vessel='+enc(J.vessel))).films||[]).slice().sort((a,b)=>String(b.made).localeCompare(String(a.made)));
-   id=(l.find(f=>f.state==='approved')||l[0]||{}).id||'';if(!id)return none('Nothing yet','Make a film','altar.html')}
+  /* no film in the address: the room is entered from the Shelf's Post it (shelf.u12), which always names one; nothing picks one here */
+  if(!id)return idle('Nothing yet','Shelf',shelfHref(),{title:'Pick a film on the Shelf'});
   const b=$('.head .back');if(b)b.href=J.to.room(id);
-  const [k,s]=await Promise.all([J.get(path()),J.get('/api/session')]);mac=s.here==='mac';K=k;if(b&&K.practice)b.href=J.to.strip(id);draw()}
+  const [k,s]=await Promise.all([kitGet(),J.get('/api/session')]);mac=s.here==='mac';K=k;if(!K.marks)K.marks={};if(b&&K.practice)b.href=J.to.strip(id);
+  await head();draw()}
  catch(e){
   if(e.status===409)return waiting();
-  if(e.status===404)return none('Nothing yet','Make a film','altar.html');
-  if(!K)none(e.status?'Failed':'Offline');setTimeout(load,4000)}}
-/* no film to show: one jar, one word, how long is left, one way on */
-const JAR={Working:['working','work'],Waiting:['working','work'],Ready:['done','need'],Stopped:['stopped','stop'],Failed:['stopped','stop']};
-let R=null;
-function idle(word,label,href,r){const[jar,c]=JAR[word]||['asleep','dim'],n=$('.idle .niche');$('#idle').hidden=false;
- if(n.dataset.jar!==jar){n.dataset.jar=jar;n.className='niche '+(c==='work'?'work':c==='need'?'need':'');n.innerHTML=Art.jar({state:jar,label:'LT'})}
- $('#idlename').textContent=r?r.title:'';$('#idlepill').textContent=word;$('#idlepill').className='pill '+c;
- $('#idleleft').textContent=word==='Working'&&r&&r.left_min!=null?J.minutes(r.left_min):'';
- $('#papers').hidden=true;K=null;$('#savefilm').hidden=true;const g=$('#go');g.textContent=label||'Copy title';g.dataset.do=href||'';g.disabled=!href}
-const none=idle;
+  if(e.status===404)return idle('Nothing yet','Make a film','altar.html');
+  if(!K)idle(e.status?'Failed':'Offline','Try again','');setTimeout(load,4000)}}
+/* the channel of this film: its name and its face in the head (Flow.head). The Shelf passes ?ch=; else the film's own row says it */
+async function head(){
+ if(!slug){try{const a=await J.get('/api/tap/films');const f=(a.films||[]).find(x=>x.id===id);if(f&&f.channel)slug=f.channel}catch(e){}}
+ if(!slug)return;
+ try{const c=await J.get('/api/tap/channels/'+enc(slug));chName=c.name||Flow.who(c);Flow.head(c)}catch(e){}}
+/* no film to show: one pot, what it is doing, how long is left, one way on */
+const JAR={Working:['draw','work'],Waiting:['think','work'],Ready:['ready','need'],Stopped:['failed','need'],Failed:['failed','need']};
+function idle(word,label,href,r){const[pot,c]=JAR[word]||['think','dim'];
+ K=null;sig='';document.body.dataset.mode='idle';$('#papers').hidden=true;
+ const left=word==='Working'&&r&&r.left_min!=null?J.minutes(r.left_min):'',title=r&&r.title?r.title:'',why=r&&r.error?r.error:'';
+ const sg=[word,pot,c,label,href,title,left,why].join('|');
+ if(sg!==idleSig){idleSig=sg;$('#idle').innerHTML=`<span class="pot5" data-a5="pot" data-state="${pot}" data-size="240"></span><h2 class="nm">${esc(title)}</h2><span class="state ${c}">${esc(word)}</span>${why?`<p class="stopw" role="status">${esc(why)}</p>`:''}<span class="n">${esc(left)}</span>`}
+ $('#idle').hidden=false;const g=$('#go');g.textContent=label||'Try again';g.dataset.do=href||'';g.disabled=!href;g.hidden=false}
 /* a film still being drawn: follow its run, and open when it is there */
 function follow(run){const href=run?J.to.run(run):'conjuring.html';if(R)R.stop();if(!run)return idle('Working','Open Conjuring',href);
  const W={working:'Working',waiting:'Waiting',stopped:'Stopped',failed:'Failed'};
  R=J.poll('/api/runs/'+enc(run),r=>{if(r.state==='done'){load();return false}idle(W[r.state]||'Working','Open Conjuring',href,r)},{fail:e=>idle(e.status?'Failed':'Offline','Open Conjuring',href)})}
 /* not approved yet: the film is there to watch, or it is still being drawn */
 async function waiting(){try{const f=await J.get('/api/films/'+enc(id));idle('Ready','Watch the film',f.practice?J.to.strip(id):J.to.room(id),f)}
- catch(e){if(e.status===409)follow(e.run);else{idle(e.status?'Failed':'Offline');setTimeout(load,4000)}}}
+ catch(e){if(e.status===409)follow(e.run);else{idle(e.status?'Failed':'Offline','Try again','');setTimeout(load,4000)}}}
 
 /* ---------- drawing the room ---------- */
+const still=()=>`<div class="still s2"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i><div class="pic"><img data-thumb src="${esc(thumb())}" alt=""></div></div>`;
+const holds=()=>{const h=[];if(K.title&&K.description)h.push('Title and description');if(K.chapters.length)h.push('Chapters');if(K.thumbnail&&K.thumbnail.url)h.push('Thumbnail');h.push('Film');
+ return `<div class="holds">${h.map(x=>`<span class="h">${ic('check')}${esc(x)}</span>`).join('')}</div>`};
+/* a part's button: Copy until it is really copied (the mark), then Copied; Change for the words the channel writes */
+const cp=k=>`<button class="btn${K.marks[k]?' is-done':''}" data-copy="${k}" aria-label="Copy the ${NAME[k].toLowerCase()}">${K.marks[k]?ic('check')+'Copied':ic('words')+'Copy'}</button>`;
+const ch=k=>`<button class="quiet" data-edit="${k}" aria-label="Change the ${NAME[k].toLowerCase()}">Change</button>`;
+const row=(k,name,first,acts)=>`<div class="part${k==='film'?' film':''}" data-part="${k}"><span class="nm">${name}</span><span class="first">${esc(first||'')}</span><div class="acts">${acts}</div></div>`;
+const thumbRow=()=>`<div class="part thumb" data-part="thumbnail"><button class="pic" id="thumb" aria-label="${K.practice?'Choose the thumbnail':'Save the thumbnail'}"><img data-thumb src="${esc(thumb())}" alt=""></button><span class="nm">Thumbnail</span><div class="acts">${K.marks.thumbnail?`<button class="btn is-done" data-act="save">${ic('check')}Saved</button>`:`<button class="btn" data-act="save">${ic('up')}${K.practice?'Choose':'Save thumbnail'}</button>`}${mac?'<button class="quiet" data-act="folder">Open folder</button>':''}</div></div>`;
+const filmRow=()=>`<div class="part film" data-part="film"><span class="nm">Film</span><span class="first">${K.seconds?esc(clock(K.seconds)):''}</span><div class="acts"><a class="btn" id="savefilm" href="/api/films/${enc(id)}/film.mp4" download>${ic('film')}Save film</a></div></div>`;
+const rows=()=>`${row('title','Title',K.title,cp('title')+ch('title'))}${row('description','Description',K.description,cp('description')+ch('description'))}${K.chapters.length?row('chapters','Chapters',K.chapters[0].at+' '+K.chapters[0].name,cp('chapters')):''}${thumbRow()}${filmRow()}`;
+const whole=()=>`<section class="whole s1"><div class="hd"><span class="nm">Description</span>${cp('description')}${ch('description')}</div><p class="txt" tabindex="0" aria-label="Description">${esc(K.description)}</p>${K.chapters.length?`<div class="chap">${K.chapters.map(c=>`<span class="n">${esc(c.at)}</span><span>${esc(c.name)}</span>`).join('')}</div>`:''}</section>`;
+const paste=()=>`<form class="pastewrap" id="posted" novalidate><div class="pastebox${refused?' bad':''}">${ic('pin')}<input id="plink" type="url" inputmode="url" autocomplete="off" placeholder="Uploaded? Paste the link" aria-label="Uploaded? Paste the link" value="${esc(linkDraft)}"><button class="btn need" id="pgo">Paste</button></div>${refused?`<p class="stopw" role="status">That link is not a film of ${esc(chName)}. Nothing is followed.</p>`:''}</form>`;
+/* the rest, on the phone, under the still: the three things copied first, one tap each */
+const kitDesk=()=>`<div class="kit2 tall">${still()}<section class="film1 s1"><h2 class="nm">${esc(K.title)}</h2><div class="frow">${K.seconds?`<span class="len">${esc(clock(K.seconds))}</span>`:''}<span class="state bone">ready</span></div>${holds()}<button class="primary only-desk" id="byhand"><span class="lbl">${ic('up')}Upload by hand</span></button></section></div>`;
+const kitPhone=()=>`<div class="stack">${still()}<div class="frow">${K.seconds?`<span class="len">${esc(clock(K.seconds))}</span>`:''}<span class="state bone">ready</span></div><section class="parts s1">${row('title','Title',K.title,cp('title')+ch('title'))}${row('description','Description',K.description,cp('description')+ch('description'))}${thumbRow()}</section></div>`;
+const byhandDesk=()=>`<div class="kit2 byhand"><section class="parts s1">${rows()}</section><div class="rcol">${whole()}${paste()}</div></div>`;
+const byhandPhone=()=>`<div class="stack"><section class="parts s1">${rows()}</section>${paste()}</div>`;
+
 function draw(){
- $('#idle').hidden=true;$('#papers').hidden=false;$('#papers').classList.toggle('two',!K.chapters.length);
- ['title','description','chapters'].forEach(k=>{const p=at(k);p.querySelector('.txt').textContent=text(k);p.querySelector('[data-copy]').innerHTML=Art.glyph(K.marks[k]?'check':'copy');seal(p.querySelector('.wax'),K.marks[k])});
- $$('[data-edit]').forEach(b=>{if(!b.innerHTML)b.innerHTML=Art.glyph('edit')});
- seal(at('thumbnail').querySelector('.wax'),K.marks.thumbnail);
- $('[data-act=folder]').hidden=!mac;const sf=$('#savefilm');sf.hidden=false;sf.href='/api/films/'+enc(id)+'/film.mp4';
- $('#thumb').setAttribute('aria-label',K.practice?'Choose the thumbnail':'Save the thumbnail');
- $$('.txt.long').forEach(more);
- const src=thumb();if(src!==shown){shown=src;paint(src)}
- const g=$('#go'),n=parts().find(k=>!K.marks[k]);
- g.textContent=!n?'Make a film':n==='thumbnail'?'Save thumbnail':'Copy '+n;g.dataset.do=n||'altar.html';g.disabled=false;
- const d=$('.head .chan .dot');if(d)d.className='dot '+(n?'need':'work')}
-/* more words below: the last line fades until the end is reached */
-function more(t){t.classList.toggle('more',t.scrollHeight-t.scrollTop-t.clientHeight>4)}
-$$('.txt.long').forEach(t=>t.addEventListener('scroll',()=>more(t)));addEventListener('resize',()=>$$('.txt.long').forEach(more));
-/* a wax seal thuds down once, when its part is really copied or saved */
-function seal(w,on){const want=on?'pressed':'blank';if(w.dataset.st===want)return;const first=!w.dataset.st;w.dataset.st=want;if(on&&!first)Kit.seal(w,'pressed');else w.innerHTML=on||w.closest('.paper')?Art.seal({state:want}):''}
-const thumb=()=>K.thumbnail.url+(K.thumbnail.url.includes('?')?'&':'?')+'scene='+enc(K.thumbnail.scene);
-function paint(src){const t=$('#thumb'),old=t.querySelector('img'),i=new Image;i.alt='';if(old)old.remove();
- i.onload=()=>{if(shown===src){J.unsay(at('thumbnail'));t.insertBefore(i,t.querySelector('.wax'))}};
- i.onerror=()=>{if(shown!==src)return;J.say(at('thumbnail'),'Failed');setTimeout(()=>{if(shown===src){shown='';draw()}},4000)};i.src=src}
+ if(!K)return;
+ $('#idle').hidden=true;idleSig='';$('#papers').hidden=false;
+ const P=ph(),miss=parts().some(k=>!K.marks[k]);
+ document.body.dataset.mode=mode;
+ const d=$('.head .chan .dot');if(d)d.className='dot '+(miss?'need':'work');
+ const s=JSON.stringify([mode,P,K.title,K.description,K.chapters,K.thumbnail,K.marks,K.seconds,K.practice,refused,chName,mac,id]);
+ const g=$('#go');g.hidden=false;
+ if(mode==='kit'){g.textContent='Upload by hand';g.dataset.do='byhand';g.disabled=false}else{g.textContent='';g.dataset.do='';g.disabled=true}
+ if(s===sig)return;sig=s;
+ $('#papers').innerHTML=mode==='byhand'?(P?byhandPhone():byhandDesk()):(P?kitPhone():kitDesk());
+ $$('#papers img[data-thumb]').forEach(i=>i.addEventListener('error',()=>J.say(at('thumbnail'),'The picture did not load')));
+}
+matchMedia('(max-width:760px)').addEventListener('change',()=>{sig='';draw()});
 
 /* ---------- copy: the clipboard first, the mark only when it is really there ---------- */
 function copy(k,b){
  const words=text(k),did=J.copy(words);
- return J.once(b,async()=>{if(!await did){getSelection().selectAllChildren(at(k).querySelector('.txt'));throw Object.assign(new Error,{error:'copy',say:'Copy refused'})}
-  await mark(k)},{at:b.id==='go'?b:at(k)})}
-async function mark(k){const r=await J.post(path()+'/marks',{part:k,on:true});K.marks={...K.marks,...r.marks};draw()}
+ return J.once(b,async()=>{if(!await did){const sel=at(k)&&at(k).querySelector('.first');if(sel)getSelection().selectAllChildren(sel);throw Object.assign(new Error,{error:'copy',say:'Copy refused'})}
+  await mark(k)},{at:at(k)||b})}
+async function mark(k){if(local){K.marks={...K.marks,[k]:true};return draw()}const r=await J.post(path()+'/marks',{part:k,on:true});K.marks={...K.marks,...r.marks};draw()}
 
 /* ---------- change the words ---------- */
-function edit(k){editing=k;$('#editname').textContent=NAME[k];const t=$('#text');t.className='field'+(k==='description'?' long':'');t.maxLength=MAX[k];t.value=draft[k]!=null?draft[k]:K[k];t.setAttribute('aria-label',NAME[k]);J.unsay($('#text'));ok();Kit.sheet('sh-edit').open()}
+function edit(k){editing=k;$('#editname').textContent=NAME[k];const t=$('#text');t.className='field'+(k==='description'?' long':'');t.maxLength=MAX[k];t.value=draft[k]!=null?draft[k]:K[k];t.setAttribute('aria-label',NAME[k]);J.unsay(t);ok();Kit.sheet('sh-edit').open()}
 const ok=()=>$('[data-act=keep]').disabled=editing==='title'&&!$('#text').value.trim();
 $('#text').addEventListener('input',()=>{if(editing==='title')$('#text').value=$('#text').value.replace(/\s*\n\s*/g,' ');draft[editing]=$('#text').value;ok()});
 async function keep(b){const k=editing,v=$('#text').value;if(v===K[k]){delete draft[k];return Kit.sheet('sh-edit').close()}
- await J.once(b,async()=>{K=await J.patch(path(),{[k]:v});delete draft[k];draw();Kit.sheet('sh-edit').close()})}
+ await J.once(b,async()=>{K=await J.patch(path(),{[k]:v});if(!K.marks)K.marks={};delete draft[k];draw();Kit.sheet('sh-edit').close()})}
 
 /* ---------- the thumbnail: a pick is drawn at full size, Save puts the file on this device ---------- */
 async function choose(){picked=K.thumbnail.scene;stills();Kit.sheet('sh-thumb').open();
- if(!F)try{F=await J.get('/api/films/'+enc(id));stills()}catch(e){}}
-function stills(){const S=F?F.acts.flatMap(a=>a.scenes.map(s=>({...s,act:a.name}))):[];
- $('#stills').innerHTML=K.choices.map(k=>{const s=S.find(x=>x.id===k);return `<button class="still${k===picked?' on':''}" data-still="${J.esc(k)}" aria-pressed="${k===picked}" aria-label="${J.esc(s?s.act:k)}"><img src="${J.esc(s?s.still:'/api/films/'+enc(id)+'/stills/'+enc(k)+'.jpg')}" alt=""><span data-d>${J.esc(s?s.act:'')}</span></button>`}).join('')}
-function pick(k,b){if(k===picked&&!choosing)return;picked=k;$$('#stills .still').forEach(x=>{const on=x.dataset.still===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});Kit.press(b);
- const run=async()=>{if(picked!==k)return;K=await J.patch(path(),{thumbnail:k});draw()};
+ if(!FILM)try{FILM=await J.get('/api/films/'+enc(id));stills()}catch(e){}}
+function stills(){const S=FILM?FILM.acts.flatMap(a=>a.scenes.map(s=>({...s,act:a.name}))):[];
+ $('#stills').innerHTML=K.choices.map(k=>{const s=S.find(x=>x.id===k);return `<button class="stillpick${k===picked?' on':''}" data-still="${esc(k)}" aria-pressed="${k===picked}" aria-label="${esc(s?s.act:k)}"><img src="${esc(s?s.still:'/api/films/'+enc(id)+'/stills/'+enc(k)+'.jpg')}" alt=""><span>${esc(s?s.act:'')}</span></button>`}).join('')}
+function pick(k,b){if(k===picked&&!choosing)return;picked=k;$$('#stills .stillpick').forEach(x=>{const on=x.dataset.still===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});Kit.press(b);
+ const run=async()=>{if(picked!==k)return;K=await J.patch(path(),{thumbnail:k});if(!K.marks)K.marks={};draw()};
  choosing=(choosing||Promise.resolve()).catch(()=>{}).then(run);const mine=choosing;
  mine.then(()=>J.unsay($('#stills')),e=>J.say($('#stills'),e.say||'Failed')).finally(()=>{if(choosing===mine)choosing=null})}
 const save=b=>J.once(b,async()=>{if(choosing)await choosing;
  const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);let blob;
  try{const r=await fetch(thumb(),{credentials:'same-origin',cache:'no-store',signal:c.signal});if(!r.ok)throw 0;blob=await r.blob();if(!/^image\/jpeg/.test(blob.type)||!blob.size)throw 0}
- catch(e){throw Object.assign(new Error,{error:'save',say:'Not saved'})}finally{clearTimeout(t)}
+ catch(e){throw Object.assign(new Error,{error:'save',say:'The thumbnail was not saved. Nothing is lost.'})}finally{clearTimeout(t)}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=K.title.replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'-thumbnail.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- await mark('thumbnail');if(b.id!=='go')Kit.sheet('sh-thumb').close()},{at:b});
+ await mark('thumbnail');if(b.closest('#sh-thumb'))Kit.sheet('sh-thumb').close()},{at:b.closest('[data-part]')||b});
+
+/* ---------- the paste box: the link is checked by the server; a link that is not this channel's film is refused here ---------- */
+$('#papers').addEventListener('input',e=>{if(e.target.id!=='plink')return;linkDraft=e.target.value;
+ if(refused){refused=false;const b=$('.pastebox');if(b)b.classList.remove('bad');const p=$('.stopw');if(p)p.remove()}});
+$('#papers').addEventListener('submit',e=>{if(e.target.id!=='posted')return;e.preventDefault();if(!K)return;const link=$('#plink').value.trim();
+ if(!link){J.say($('#pgo'),'Paste the link of your upload');return}
+ J.once($('#pgo'),async()=>{try{await J.post('/api/tap/films/'+enc(id)+'/posted',{link})}
+  catch(err){if(err.status>=400&&err.status<500){refused=true;linkDraft=link;Kit.cue&&Kit.cue('refusal_nearest');draw();return}throw err}
+  Kit.toast('Juju tracks it · first check 1 h');J.go(shelfHref())})});
 
 /* ---------- presses ---------- */
 document.addEventListener('click',e=>{if(!K)return;
@@ -173,14 +239,16 @@ document.addEventListener('click',e=>{if(!K)return;
  const d=e.target.closest('[data-edit]');if(d)return edit(d.dataset.edit);
  const s=e.target.closest('[data-still]');if(s)return pick(s.dataset.still,s);
  if(e.target.closest('#thumb'))return K.practice?choose():save($('#thumb'));
+ if(e.target.closest('#byhand')){mode='byhand';draw();scrollTo(0,0);return}
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
  if(b.dataset.act==='keep')keep(b);
- if(b.dataset.act==='save')save(b);
+ if(b.dataset.act==='save')return K.practice?choose():save(b);
  if(b.dataset.act==='folder')J.once(b,async()=>{await J.post(path()+'/folder');J.say(at('thumbnail'),'Opened','work');setTimeout(()=>J.unsay(at('thumbnail')),2400)},{at:at('thumbnail')})});
-$('#go').addEventListener('click',()=>{const g=$('#go'),a=g.dataset.do;if(g.disabled||!a)return;if(/\.html/.test(a))return J.go(a);if(a==='thumbnail')return save(g);copy(a,g)});
+$('#go').addEventListener('click',()=>{const g=$('#go'),a=g.dataset.do;if(g.disabled||!a)return;
+ if(a==='byhand'){mode='byhand';draw();scrollTo(0,0);return}
+ J.go(a)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&K&&!document.querySelector('.sheet:not([hidden])'))load()});
 J.ready(load);
 })();
 </script>
-</body>
-</html>
+</body></html>

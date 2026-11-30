@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · Appearance</title>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
+<!-- Appearance, 0.5 (mockups/v5/appearance.html; flow/app.json h6 to h12, chrome_sheets: appearance; amend A3, A5).
+     It opens over the room it was called from (?from=<room>, Back and Close go there, in the state it was in) and changes nothing in it.
+     Dark, Light or Like the phone: the pick is kept on this device, read back before the sheet shows it picked, and the whole page turns to it.
+     Skins: a skin is drawn only when both of its faces exist (PORT.json), so only Nocturne (dark face + daylight face) is drawn for now.
+     Three sliders only: Contrast, Glow, Sound. Sound at zero writes juju.sound=off (sounds.js stays silent). Close.
+     The preview panes draw the parts in each face; no name, price, count or film frame is invented here: the face is the channel's own (?ch=), or none.
+     States (data-st on the sheet): rest, saving (a pick is being kept), failed (the keep did not read back; Try again). -->
+<style>
+body{--focus-x:40%;--focus-y:46%}
+.apx{min-width:0}
+.apx .veil5{position:fixed;inset:0;z-index:45;background:var(--veil,rgba(0,0,0,.55));backdrop-filter:blur(2px)}
+.apx .asheet{position:fixed;z-index:50;left:50%;top:50%;width:min(1120px,calc(100vw - 192px));max-height:calc(100vh - 48px);transform:translate(-50%,-50%);margin-left:48px;overflow:auto;
+  display:grid;gap:var(--sp5,24px);padding:var(--sp5,24px) var(--sp6,32px) var(--sp5,24px)}
+.apx .asheet .shd{display:flex;align-items:center;gap:var(--sp3,16px)}
+.apx .appear{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp5,24px);align-items:start}
+.apx .appear>.left{display:grid;gap:var(--sp5,24px);align-content:start;min-width:0}
+.apx .group{display:grid;gap:var(--sp3,16px)}
+.apx .fopt{position:relative;gap:12px}
+/* the checked face: the carved inner edge only (no outer glow: a light face carries none, kit2.css) */
+.apx .fopt[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--act)}
+.apx .fopt .prev{gap:8px;padding:12px}
+.apx .fopt.is-working{box-shadow:inset 0 0 0 2px var(--act);outline:2px dashed color-mix(in srgb,var(--act) 50%,transparent);outline-offset:3px}
+.apx .fopt .spin{position:absolute;right:12px;top:12px;width:14px;height:14px;border-radius:50%;border:2px solid var(--act);border-right-color:transparent;animation:apxspin .8s linear infinite}
+@keyframes apxspin{to{transform:rotate(360deg)}}
+.apx .keepfail{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;font:700 16px/1.3 inherit;color:var(--bone);
+  background:color-mix(in srgb,var(--stop) 10%,transparent);box-shadow:inset 0 0 0 1.5px var(--stop-lo,var(--stop))}
+.apx .keepfail[hidden]{display:none}
+.apx .keepfail .retry{border:0;background:none;color:var(--stop-hi);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.apx .sl.off input{opacity:.35;cursor:not-allowed}
+.apx .apreview{display:grid;gap:var(--sp4,16px);min-width:0}
+.apx .apane{display:grid;gap:var(--sp3,16px);padding:var(--sp4,16px);border-radius:16px;background:var(--card,transparent);box-shadow:inset 0 0 0 1.5px var(--frame,transparent);min-width:0}
+.apx .apane .meta{color:var(--ash)}
+.apx .apane .amini{display:flex;align-items:center;gap:var(--sp3,16px);min-width:0}
+.apx .apane .amini .who{min-width:0;display:grid;gap:2px}
+.apx .apane .amini .who .nm{color:var(--bone);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apx .apane .aminicards{display:flex;align-items:flex-end;gap:var(--sp4,16px);flex-wrap:wrap}
+.apx .apane.noglow [data-a5] svg .a5-glow,.apx .apane.noglow [data-a5] svg .a5-halo{display:none}
+.apx .apane.noglow .a5-card::after{display:none}
+.apx .foot{display:flex;justify-content:flex-end;gap:var(--sp3,16px);align-items:center}
+.apx .foot .btn{min-width:160px}
+.apx .under{color:var(--ash);font:400 16px/1.4 inherit;padding:var(--sp3,16px) 0}
+@media (max-width:1099px){.apx .asheet{width:calc(100vw - 144px)}}
+@media (max-width:900px){.apx .appear{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .apx .veil5{display:block}
+ /* the phone's door bar stands over the bottom 96 px: the sheet stops above it, so Close is never under a door */
+ .apx .asheet{left:0;right:0;top:var(--sp5,24px);bottom:96px;width:auto;max-height:none;transform:none;margin:0;border-radius:20px 20px 0 0;padding:var(--sp5,24px) var(--sp4,16px);gap:var(--sp4,16px)}
+ .apx .asheet .foot{position:static;padding:0}
+ .apx .asheet .foot .btn{flex:1;min-width:0}
+ .apx .facepick{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp2,8px)}
+ .apx .fopt{grid-template-columns:minmax(0,1fr);align-items:stretch;text-align:center;padding:var(--sp2,8px)}
+ .apx .fopt .prev{width:100%;min-width:0}
+ .apx .fopt .nm{font-size:var(--f1,16px)}
+ .apx .skins{grid-template-columns:minmax(0,1fr)}
+ .apx .skin{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--sp2,8px);padding:var(--sp3,16px) var(--sp2,8px);text-align:center}
+ .apx .skin .nm{font-size:var(--f1,16px)}
+}
+</style></head>
+<body data-skin="nocturne" data-room="appearance" data-title="Appearance" data-back="shelf.html" data-back-label="Back" data-who="A">
+<main class="v5 apx" id="body" data-st="rest">
+ <div class="veil5" aria-hidden="true"></div>
+ <section class="asheet s2" role="dialog" aria-modal="true" aria-label="Appearance" id="sheet" data-st="rest">
+  <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
+  <div class="shd"><h2 class="rm">Appearance</h2></div>
+  <div class="appear">
+   <div class="left">
+    <div class="group">
+     <div class="facepick" role="radiogroup" aria-label="Face">
+      <button class="fopt" role="radio" aria-checked="false" data-face-set="dark"><span class="prev dark"><i></i><i></i><i></i></span><span class="nm">Dark</span></button>
+      <button class="fopt" role="radio" aria-checked="false" data-face-set="light"><span class="prev light"><i></i><i></i><i></i></span><span class="nm">Light</span></button>
+      <button class="fopt" role="radio" aria-checked="false" data-face-set="phone"><span class="prev both"><i></i><i></i><i></i></span><span class="nm">Like the phone</span></button>
+     </div>
+     <p class="keepfail" id="keepfail" role="alert" hidden><span id="keepWords"></span><button class="retry" id="retry" type="button">Try again</button></p>
+    </div>
+    <div class="skins" role="radiogroup" aria-label="Skin">
+     <button class="skin" role="radio" aria-checked="true" data-skin-set="nocturne"><span class="pair"><span class="sw" style="--a:#EFEADF;--b:#0F766E"></span><span class="sw" style="--a:#07090C;--b:#3BF0B8"></span></span><span class="nm">Nocturne</span></button>
+    </div>
+    <div class="sliders">
+     <label class="sl" for="sContrast"><span class="nm">Contrast</span><span class="n" id="nContrast">50%</span><input id="sContrast" type="range" min="0" max="100" value="50" style="--v:50%"></label>
+     <label class="sl" for="sGlow"><span class="nm">Glow</span><span class="n" id="nGlow">70%</span><input id="sGlow" type="range" min="0" max="100" value="70" style="--v:70%"></label>
+     <label class="sl" for="sSound"><span class="nm">Sound</span><span class="n" id="nSound">60%</span><input id="sSound" type="range" min="0" max="100" value="60" style="--v:60%"></label>
+    </div>
+   </div>
+   <div class="apreview" aria-label="How it looks" id="previews"></div>
+  </div>
+  <div class="foot"><button class="btn" id="close" type="button"><i data-ic="check"></i><span>Close</span></button></div>
+ </section>
+</main>
+<script>
+(()=>{
+const J=window.JUJU,$=id=>document.getElementById(id);
+/* the room it opened over: only a room of this build (no open redirect); Back and Close go there, with its channel */
+const ROOMS=['altar','shelf','cauldron','crossroads','conjuring','spell-strip','pact','vessel','new-vessel','publish-kit','tank','mirror-bend','voice','offering','reliquary','arcana','canopy','feed-sight','sound','make','viewing-room'];
+const fromParam=J.param('from'),from=ROOMS.includes(fromParam)?fromParam:'shelf';
+const ch=J.param('ch')||'';
+const backHref=from+'.html'+(/^[a-z0-9-]{1,47}$/.test(ch)?'?ch='+encodeURIComponent(ch):'');
+document.body.dataset.back=backHref;document.body.dataset.backLabel='Back';
+
+/* the device's picks (kept under these keys; api.js and kit2.js read them on every page once they are wired, see PORT-NEEDS) */
+const KEY={face:'juju.face',glow:'juju.glow',contrast:'juju.contrast',level:'juju.soundLevel',sound:'juju.sound'};
+const DEF={face:'dark',glow:70,contrast:50,level:60};
+const FACES=['dark','light','phone'],FACE_WORD={dark:'Dark',light:'Light',phone:'Like the phone'};
+const mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+const getv=(k)=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const putv=(k,v)=>{localStorage.setItem(k,String(v));if(localStorage.getItem(k)!==String(v))throw new Error('not kept')};
+const num=(k,d)=>{const n=Number(getv(k));return getv(k)==null||!isFinite(n)?d:Math.max(0,Math.min(100,Math.round(n)))};
+let face=getv(KEY.face);if(!FACES.includes(face))face='dark';
+let glow=num(KEY.glow,DEF.glow),contrast=num(KEY.contrast,DEF.contrast),level=num(KEY.level,DEF.level);
+let savingFace=null,failFace=null,failSound=false,failWords='';
+
+/* the whole page turns to the face: the body and the root carry the same skin and face (kit2.css: daylight is the light face) */
+const lightNow=()=>face==='light'||(face==='phone'&&!!(mq&&mq.matches));
+function applyFace(){const L=lightNow();for(const el of [document.documentElement,document.body]){el.dataset.skin=L?'daylight':'nocturne';el.dataset.face=L?'light':'dark'}}
+if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(face==='phone')applyFace()});
+
+function paintFaces(){
+ document.querySelectorAll('[data-face-set]').forEach(b=>{const k=b.dataset.faceSet,on=k===face;
+  b.setAttribute('aria-checked',String(on));b.classList.toggle('is-working',savingFace===k);
+  let sp=b.querySelector('.spin');if(savingFace===k){if(!sp){sp=document.createElement('i');sp.className='spin';sp.setAttribute('aria-label','Saving');b.prepend(sp)}}else if(sp)sp.remove()});
+ $('keepfail').hidden=!failWords;
+ $('keepWords').textContent=failWords;
+ const shown=savingFace!=null?'saving':failWords?'failed':'rest';
+ $('sheet').dataset.st=shown;document.getElementById('body').dataset.st=shown;
+}
+function paintSliders(){
+ const set=(id,nid,v)=>{$(id).value=v;$(id).style.setProperty('--v',v+'%');$(nid).textContent=v+'%'};
+ set('sContrast','nContrast',contrast);set('sGlow','nGlow',glow);set('sSound','nSound',level);
+ document.querySelectorAll('.apane').forEach(p=>p.classList.toggle('noglow',glow===0));
+}
+
+/* a face pick: saving (a real frame), written, read back, shown picked only when read back; a failed keep says so and keeps the old face */
+async function pickFace(k){
+ if(k===face&&!failFace)return;
+ savingFace=k;failFace=null;failWords='';paintFaces();
+ await new Promise(r=>requestAnimationFrame(()=>r()));
+ try{putv(KEY.face,k);face=k;applyFace()}catch(e){failFace=k;failWords=`Could not keep ${FACE_WORD[k]} on this device. ${FACE_WORD[face]} stays.`}
+ savingFace=null;paintFaces();paintSliders();
+}
+/* the sound level: 0 writes juju.sound=off (silent everywhere); above 0 the level plays one cue on release */
+function setSound(v,release){
+ level=v;
+ try{putv(KEY.level,v);putv(KEY.sound,v===0?'off':'on');failSound=false;failWords=''}catch(e){failSound=true;failWords='Could not keep the Sound level on this device.'}
+ if(release&&v>0&&!failSound&&window.JujuSounds&&JujuSounds.play)JujuSounds.play('card_land');
+ paintFaces();paintSliders();
+}
+const sliders=[['sContrast',v=>{contrast=v;try{putv(KEY.contrast,v)}catch(e){}}],['sGlow',v=>{glow=v;try{putv(KEY.glow,v)}catch(e){}}]];
+sliders.forEach(([id,fn])=>{$(id).addEventListener('input',e=>{fn(+e.target.value);paintSliders()});$(id).addEventListener('change',e=>{fn(+e.target.value);paintSliders()})});
+$('sSound').addEventListener('input',e=>setSound(+e.target.value,false));
+$('sSound').addEventListener('change',e=>setSound(+e.target.value,true));
+document.querySelectorAll('[data-face-set]').forEach(b=>b.addEventListener('click',()=>pickFace(b.dataset.faceSet)));
+/* Try again keeps the pick that did not stick (a face) or the sound level again */
+$('retry').addEventListener('click',()=>{if(failFace)pickFace(failFace);else if(failSound)setSound(level,false)});
+/* the one skin drawn: a pick of it changes nothing (it is the only skin with both faces); kept for when another one exists */
+document.querySelectorAll('[data-skin-set]').forEach(b=>b.addEventListener('click',()=>{try{putv('juju.skin',b.dataset.skinSet)}catch(e){}}));
+
+
+/* the previews: the parts drawn in each face; the channel's own face when a channel is open, none otherwise; no name, price, count or film frame */
+function paintPreviews(c){
+ const pic=c&&c.avatar&&/^(https?:|data:image\/|\.{0,2}\/)/.test(String(c.avatar))?String(c.avatar).replace(/["<>&]/g,''):'';
+ const face=c?`<div class="amini"><span data-a5="face" data-state="none" ${pic?`data-pic="${J.esc(pic)}"`:''} data-seed="${J.esc(c.handle||c.slug||c.name||'')}" data-size="64"></span><div class="who"><span class="nm">${J.esc(c.handle||c.name||'')}</span></div></div>`:'';
+ const pane=(k,label)=>`<div class="apane" data-pane="${k}" data-skin="${k==='light'?'daylight':'nocturne'}"><span class="meta">${label}</span>${face}<div class="aminicards"><span data-a5="card" data-emblem="lid" data-name="Lift the Lid" data-state="hand" data-size="120"></span><span data-a5="pot" data-state="ready" data-size="96"></span></div></div>`;
+ $('previews').innerHTML=pane('dark','Dark')+pane('light','Light');
+ paintSliders();
+}
+
+/* the channel, when the page is opened for one (?ch=): the head shows it and the previews wear its face */
+J.ready(()=>{
+ applyFace();paintFaces();paintSliders();paintPreviews(null);
+ if(/^[a-z0-9-]{1,47}$/.test(ch))J.get('/api/tap/channels/'+ch).then(c=>{if(window.Flow&&Flow.head)Flow.head(c);paintPreviews(c)}).catch(()=>{});
+ $('close').addEventListener('click',()=>{location.href=backHref});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')location.href=backHref});
+});
+})();
+</script>
+</body></html>

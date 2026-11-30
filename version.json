@@ -1,13 +1,16 @@
 {
- "version": "0.4.4",
- "apk_url": "https://github.com/AmbessaTrades/juju-web/releases/download/v0.4.4/juju-0.4.4.apk",
- "apk_sha256": "6c50481d5b3c58256d3ba88947a2727ce030b38b357bb78a747bf28e582555c0",
+ "version": "0.5.0",
+ "apk_url": "https://github.com/AmbessaTrades/juju-web/releases/download/v0.5.0/juju-0.5.0.apk",
+ "apk_sha256": "74b426d84ee166fd4bda22b641f0ecb4140e6221f7b3bdef939de3ac474e787c",
  "notes": [
-  "The Mac app shows every channel made on the phone or the web, and keeps their pictures and lessons.",
-  "The channel buttons fit on one line.",
-  "The Mojo Bag no longer shows a run-out date that has passed."
+  "A new look: three doors on the home screen, the Altar, the Cauldron and the Shelf; tap a channel's face to open its Crossroads.",
+  "Each button says what it does (Make a film, Use this voice, Keep this sound, Wear this look), and the rooms read clearly on the phone and the web.",
+  "The Mojo Bag: Refresh is the main button, lock and unlock are one-second holds, and a long reason wraps under its pot.",
+  "Learn from a film: paste a YouTube link and Juju learns it as a job; a film already learned is not sent again, and a paid watch shows its price first.",
+  "One film name per order (a second sentence in the same minute is no longer refused), and a card turned down at Make this film? works again.",
+  "Keys typed in the setup code stay put, Enter sends a new PIN after Offline, and the app icon is the black cat on a forest ground."
  ],
- "min_core": "0.4.4",
+ "min_core": "0.5.0",
  "engine": "d019fe24",
- "commit": "212b51e4"
+ "commit": "d3cd8dbb"
 }

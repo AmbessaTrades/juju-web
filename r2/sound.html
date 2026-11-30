@@ -3,43 +3,45 @@
 <style>
 /* sound room layout. Parts the kit lacks, kept here: .field (a text box), .picker (a lit choice among a few buttons), .verdict (state word plus what the ears heard), .scenecard (the scene that sent you). */
 body{--focus-x:34%;--focus-y:40%}
-.field{width:100%;min-height:52px;padding:0 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.3 "Lato",sans-serif}
+.field{width:100%;min-height:52px;padding:0 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.3 var(--word)}
 .field::placeholder{color:var(--smoke)} .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act)}
-.picker{display:flex;gap:6px;flex-wrap:wrap}
+.picker{display:flex;gap:8px;flex-wrap:wrap}
 .picker .btn[aria-pressed=true]{color:var(--on-act);background:linear-gradient(180deg,var(--act-hi) -60%,var(--act) 60%,var(--act-lo))} .picker .btn[aria-pressed=true]::after{box-shadow:none}
-.sd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:start}
-.left{display:grid;gap:18px;align-content:start}
-.big{display:grid;gap:14px}
+.sd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.left{display:grid;gap:16px;align-content:start}
+.big{display:grid;gap:16px}
 .big .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px}
 .stage .art.sound{width:100%;height:auto;cursor:pointer;touch-action:none}
 .stage .play{width:64px;height:64px} .stage .play .glyph{width:26px;height:26px}
 .big .h2{overflow-wrap:anywhere}
-.verdict{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--ash);font:400 16px/1.3 "Lato",sans-serif;text-align:left}
+.verdict{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--ash);font:400 16px/1.3 var(--word);text-align:left}
 .verdict .heard{color:var(--bone)}
-.acts,.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts,.ask{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .acts .grow{margin-left:auto}
-.asker{display:grid;gap:6px;padding:0 4px}
+.asker{display:grid;gap:8px;padding:0 4px}
 .side{display:grid;gap:16px;align-content:start}
 .group{display:grid;gap:8px}
-.group>.lab{display:flex;justify-content:space-between} .lab .num{font-size:12.5px}
+.group>.lab{display:flex;justify-content:space-between} .lab .num{font-size:var(--f1)}
 .row{grid-template-columns:56px minmax(0,1fr)}
 .row .tile .art.pip{width:24px;height:24px}
-.row .len{display:block;font-size:14px;color:var(--ash);margin-top:3px}
-.parts{display:grid;gap:12px;margin-top:14px}
+.row .len{display:block;font-size:14px;color:var(--ash);margin-top:4px}
+.parts{display:grid;gap:12px;margin-top:16px}
 .part{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:center}
 .part .found{grid-column:1/-1;font-size:14px;color:var(--ash);margin-top:-4px} .part .found.ok{color:var(--work)}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin-top:14px;font-size:15px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin-top:16px;font-size:15px}
 .kv dt{color:var(--smoke)} .kv dd{margin:0}
 .scenecard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
 .scenecard .plate{min-height:0}
-.scenecard .quote{font:italic 400 17px/1.4 "Spectral",serif;color:var(--bone)}
+.scenecard .quote{font:italic 400 17px/1.4 var(--name);color:var(--bone)}
 @media (max-width:760px){
- .sd{grid-template-columns:1fr;gap:22px}
+ .sd{grid-template-columns:1fr;gap:24px}
  .stage{grid-template-columns:minmax(0,1fr) 56px} .stage .play{width:56px;height:56px}
  .scenecard{grid-template-columns:110px minmax(0,1fr);gap:12px}
  .row{grid-template-columns:48px minmax(0,1fr)} #takes{flex-wrap:nowrap;gap:8px} #takes .btn:not(.icon){padding:0 12px 3px;flex:1 1 0} .scenecard .lab{line-height:1.4}
 }
+[data-skin="daylight"] .tab[aria-selected="true"]{background:var(--card);color:#14161A;box-shadow:inset 0 -3px 0 var(--act)}
+[data-skin="daylight"] #askfield{background:var(--card)}
 </style></head>
 <body data-skin="nocturne" data-room="sound" data-door="altar" data-title="The Sound Shelf" data-channel="Library of Tehuti" data-chan-state="need" data-back="vessel.html" data-back-label="Vessel" data-tank="asleep" data-who="A">
 <script>/* the door decides the way back before the shell is built */
@@ -85,20 +87,20 @@ body{--focus-x:34%;--focus-y:40%}
 </main>
 <footer class="deck"><div class="aside"></div><button class="primary" id="go" data-u="u4">Ask for a sound</button></footer>
 
-<section class="sheet" id="asksheet" hidden><h3>Ask for a sound</h3><input class="field" id="askfield2" style="margin-top:14px" placeholder="rain on a tin roof" aria-label="Ask for a sound"><div class="acts" style="margin-top:16px"><button class="btn need" id="make2">Make</button><button class="btn bare" data-close>Not now</button></div></section>
+<section class="sheet" id="asksheet" hidden><h3>Ask for a sound</h3><input class="field" id="askfield2" style="margin-top:16px" placeholder="rain on a tin roof" aria-label="Ask for a sound"><div class="acts" style="margin-top:16px"><button class="btn need" id="make2">Make</button><button class="btn bare" data-close>Not now</button></div></section>
 
 <section class="sheet" id="heard" hidden><h3>What the check heard</h3><b class="name" id="heardname" data-d></b>
  <dl class="kv" id="heardkv"></dl>
- <p class="lab" style="margin-top:18px">Loudness</p>
+ <p class="lab" style="margin-top:16px">Loudness</p>
  <div class="picker" id="loud" data-u="u18" style="margin-top:8px"><button class="btn">Quiet</button><button class="btn" aria-pressed="true">Normal</button><button class="btn">Loud</button></div></section>
 
 <section class="sheet" id="partsheet" hidden><h3>Build from parts</h3><div class="parts" id="parts"></div>
  <div class="acts" style="margin-top:16px"><button class="btn" id="addpart">Add a part</button><button class="btn need" id="build" data-u="u16">Build it</button></div></section>
 
-<section class="sheet" id="device" hidden><h3 id="devh">From this device</h3><div class="acts" style="margin-top:14px"><button class="btn" id="pickfile">Pick a file</button><span class="small" id="filename" data-d></span></div>
- <p class="lab" style="margin-top:18px">Whose</p>
+<section class="sheet" id="device" hidden><h3 id="devh">From this device</h3><div class="acts" style="margin-top:16px"><button class="btn" id="pickfile">Pick a file</button><span class="small" id="filename" data-d></span></div>
+ <p class="lab" style="margin-top:16px">Whose</p>
  <div class="picker" id="whose" style="margin-top:8px"><button class="btn" data-w="mine">Mine</button><button class="btn" data-w="other">Someone else's</button></div>
- <div id="licence" hidden style="display:grid;gap:10px;margin-top:12px"><input class="field" placeholder="Whose is it" aria-label="Whose is it"><input class="field" placeholder="The licence, as printed" aria-label="The licence, as printed"></div>
+ <div id="licence" hidden style="display:grid;gap:12px;margin-top:12px"><input class="field" placeholder="Whose is it" aria-label="Whose is it"><input class="field" placeholder="The licence, as printed" aria-label="The licence, as printed"></div>
  <div class="acts" style="margin-top:16px"><button class="btn need" id="devkeep" disabled>Shelve it</button><button class="btn bare" data-close>Not now</button></div></section>
 
 <section class="sheet" id="earsheet" hidden><h3>Get the ears</h3><span class="num" data-d>about 420 MB</span><div class="acts" style="margin-top:16px"><button class="btn need" id="getears">Get them on Wi-Fi</button><button class="btn bare" data-close>Later</button></div></section>
@@ -168,7 +170,7 @@ function drawShelf(){const q=$('#find').value.trim().toLowerCase(),f=s=>!q||s.na
  let h='';if(wait.length)h+=grp('Waiting',wait);if(bad.length)h+=grp('Refused',bad);h+=grp('Kept',kept);$('#shelf').innerHTML=h}
 const go=$('#go');
 function primary(){const s=cur;let label='Ask for a sound',dis=false,need=false,u='u4';
- if(tab==='music'){label=FROM==='spell-strip'?'Use for this film':'Use as channel music';u=FROM==='spell-strip'?'u8':'u24';dis=bedOn==='none'&&!beds.length}
+ if(tab==='music'){label=FROM==='spell-strip'?'Use on this film':'Use as channel music';u=FROM==='spell-strip'?'u8':'u24';dis=bedOn==='none'&&!beds.length}
  else if(setMode){label=setMode.done?'Done, the set is yours':'Keep this sound';u=setMode.done?'u25':'u20';need=!!setMode.done}
  else if(FROM==='pact'&&!s&&shelf.length){label='Hear the set';u='u20'}
  else if(!s||s.st==='kept'&&FROM!=='spell-strip'){label='Ask for a sound';u='u4'}

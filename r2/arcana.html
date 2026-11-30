@@ -6,37 +6,37 @@
    Parts this room adds (missing from the kit): .looks (the dealt looks as a grid on the desk), .big (the focused card,
    with a back), .ground (a look's ground colours), .scenes9 (the engine's scene types as frames), .field (a text box). */
 body{--focus-x:52%;--focus-y:42%}
-.arcana{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.9fr);gap:34px;align-items:start;padding-top:10px}
-.pick{display:grid;gap:14px;align-content:start}
+.arcana{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.9fr);gap:32px;align-items:start;padding-top:10px}
+.pick{display:grid;gap:16px;align-content:start}
 .pick .find{display:flex;gap:8px}
 .looks.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;min-height:0;padding:0;justify-content:stretch;align-items:start}
 .looks .card .proof .num{white-space:nowrap}
-.pick .tabs .tab{padding:3px 10px 0;font-size:12.5px;letter-spacing:.06em}
+.pick .tabs .tab{padding:3px 10px 0;font-size:var(--f1);letter-spacing:.06em}
 .looks.hand .card,.looks.hand .card:hover{margin:0;transform:none;width:100%;aspect-ratio:auto;padding:7px}
-.looks .card .t{font-size:13.5px;margin-top:7px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.looks .card .proof{font-size:12.5px;padding-top:6px} .looks .card .proof>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.frames3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:14px} .frames3 img{width:100%;height:170px;object-fit:cover;display:block;min-height:0;box-shadow:inset 0 0 0 2px #000}
+.looks .card .t{font-size:var(--f1);margin-top:8px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.looks .card .proof{font-size:var(--f1);padding-top:6px} .looks .card .proof>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.frames3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:16px} .frames3 img{width:100%;height:170px;object-fit:cover;display:block;min-height:0;box-shadow:inset 0 0 0 2px #000}
 .looks .card.off{filter:saturate(.25) brightness(.7)}
 .looks .card.worn::before{background:linear-gradient(135deg,var(--need-hi),var(--need) 40%,var(--need-lo))}
 .looks .card .stamp{position:absolute;right:-10px;top:-10px;width:44px;height:44px}
-.ground{display:flex;height:8px;margin-top:6px} .ground i{flex:1}
+.ground{display:flex;height:8px;margin-top:8px} .ground i{flex:1}
 .big{perspective:1400px;justify-self:center;width:100%;max-width:360px}
-.big .face{position:relative;transition:transform .5s cubic-bezier(.2,.9,.3,1.05);transform-style:preserve-3d}
+.big .face{position:relative;transition:transform .5s var(--ease);transform-style:preserve-3d}
 .big.flipped .face{transform:rotateY(180deg)}
 .big .card{width:100%;aspect-ratio:5/7.4;cursor:pointer;backface-visibility:hidden}
 .big .card.rev{position:absolute;inset:0;transform:rotateY(180deg)}
 .big:not(.flipped) .card.rev,.big.flipped .card:not(.rev){visibility:hidden;transition:visibility 0s .25s}
 .big .card .t{font-size:24px;margin-top:16px}
-.big .card .ground{height:12px;margin-top:10px}
+.big .card .ground{height:12px;margin-top:12px}
 .big .card .pic .lab{position:absolute;left:8px;bottom:8px;padding:5px 8px 3px;background:var(--a-deep);color:var(--ash)}
 .big .card.off .pic{opacity:.45}
 .big .card .stamp{position:absolute;right:-16px;top:-16px;width:70px;height:70px}
 .big .card.worn::before{background:linear-gradient(135deg,var(--need-hi),var(--need) 40%,var(--need-lo))}
-.rev .scenes3{display:grid;gap:8px;margin-top:10px}
-.rev .scenes3 .sc{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.rev .scenes3{display:grid;gap:8px;margin-top:12px}
+.rev .scenes3 .sc{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
 .rev .scenes3 .sc img,.rev .scenes3 .sc .plate{width:96px;aspect-ratio:16/9;object-fit:cover;display:block;min-height:0}
 .rev .nofr{width:96px;display:grid;place-items:center} .rev .nofr .pip{width:22px;height:22px}
-.rev .scenes3 .sc b{font:600 15px/1.2 "Spectral SC",serif}
+.rev .scenes3 .sc b{font:600 15px/1.2 var(--name)}
 .rev .scenes3 .sc.struck b{text-decoration:line-through;text-decoration-color:var(--stop);color:var(--smoke)}
 .facts{display:grid;gap:16px;align-content:start}
 .facts .fig{font-size:44px} .figbtn{display:block;min-height:48px}
@@ -45,15 +45,15 @@ body{--focus-x:52%;--focus-y:42%}
 .facts .from img{width:120px;aspect-ratio:16/9;object-fit:cover;display:block;box-shadow:inset 0 0 0 2px #000}
 .facts .from .name{font-size:15.5px;display:block} .facts .from .num{display:block;margin-top:4px}
 .facts .from .num{color:var(--work)}
-.field{width:100%;min-height:52px;padding:12px 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.45 "Lato",sans-serif;border-radius:0}
+.field{width:100%;min-height:52px;padding:12px 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.45 var(--word);border-radius:0}
 .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act)}
-.sheet .rows{margin-top:14px}
-.empty{display:grid;gap:22px;justify-items:start;padding-top:8px;grid-column:1/-1}
-.scenes9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;width:100%}
+.sheet .rows{margin-top:16px}
+.empty{display:grid;gap:24px;justify-items:start;padding-top:8px;grid-column:1/-1}
+.scenes9{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;width:100%}
 .scenes9 button{position:relative;padding:0;border:0;cursor:pointer;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);aspect-ratio:9/16;overflow:hidden}
 .scenes9 button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:transform .3s}
 .scenes9 button:hover img{transform:scale(1.06)}
-.empty .big-say{font:600 30px/1.1 "Spectral SC",serif}
+.empty .big-say{font:600 30px/1.1 var(--name)}
 .reading .card .pic{display:grid;place-items:center}
 @media (max-width:760px){
   .arcana{grid-template-columns:1fr;gap:16px;padding-top:4px}
@@ -68,6 +68,7 @@ body{--focus-x:52%;--focus-y:42%}
   .scenes9 button{aspect-ratio:3/4}
   .empty .big-say{font-size:24px}
 }
+.head .place{flex:1 1 auto;min-width:0}
 </style></head>
 <body data-skin="nocturne" data-room="arcana" data-door="cauldron" data-title="The Arcana" data-channel="Library of Tehuti" data-chan-state="need" data-back="cauldron.html" data-back-label="Cauldron" data-tank="asleep" data-who="A">
 <main>
@@ -81,7 +82,7 @@ body{--focus-x:52%;--focus-y:42%}
  </div>
 </main>
 <div data-tools><button class="chip only-phone" data-open="sh-all" data-u="u5" aria-label="All looks"><span data-art="glyph" data-name="search"></span><span class="lbl">All looks</span></button><button class="chip only-desk" data-open="sh-video" data-u="u14" aria-label="From a video"><span data-art="glyph" data-name="plus"></span><span class="lbl">From a video</span></button></div>
-<footer class="deck"><div class="aside" id="aside"></div><button class="primary" id="wear" data-u="u9" disabled>Wear this look</button></footer>
+<footer class="deck"><div class="aside" id="aside"></div><button class="primary" id="wear" data-u="u9" disabled>Use on this film</button></footer>
 
 <section class="sheet" id="sh-all" hidden><h3>All looks</h3><div class="acts"><button class="btn" id="all-video" data-u="u14"><span data-art="glyph" data-name="plus"></span>From a video</button></div>
  <input class="field" id="q" placeholder="Search looks" aria-label="Search looks" data-u="u4" style="margin-top:12px">
@@ -96,9 +97,9 @@ body{--focus-x:52%;--focus-y:42%}
  <div class="acts"><button class="btn need" id="keep" data-u="u13">Keep it for <span data-d>Library of Tehuti</span></button><button class="btn bare" data-close>Not now</button></div></section>
 
 <section class="sheet" id="sh-proof" hidden><h3>Proof</h3>
- <div class="plate empty" style="margin-top:14px"><span data-art="plate" data-state="empty"></span><span class="says"><b>Not made yet</b></span></div></section>
+ <div class="plate empty" style="margin-top:16px"><span data-art="plate" data-state="empty"></span><span class="says"><b>Not made yet</b></span></div></section>
 
-<section class="sheet" id="sh-scene" hidden><h3 id="sc-h">Scene</h3><img id="sc-img" src="../../runs/stage-y/rounds/3/still-021.66.jpg" alt="" style="width:100%;margin-top:14px;display:block;box-shadow:inset 0 0 0 2px #000"><p class="lab" style="margin-top:10px">Engine test</p></section>
+<section class="sheet" id="sh-scene" hidden><h3 id="sc-h">Scene</h3><img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" id="sc-img" data-src="../../runs/stage-y/rounds/3/still-021.66.jpg" alt="" style="width:100%;margin-top:16px;display:block;box-shadow:inset 0 0 0 2px #000"><p class="lab" style="margin-top:12px">Engine test</p></section>
 
 <section class="sheet" id="sh-price" hidden><h3>Estimate</h3><div class="rows" id="price-rows"></div>
  <div class="acts"><a class="btn bare" href="tank.html?from=arcana" data-u="u26">Open the tank</a></div></section>
@@ -159,14 +160,14 @@ const isReady=l=>!!A.ready[l.id]&&!l.scenes.some(s=>!SC[s][1]);
 const scenesOk=l=>l.scenes.filter(s=>SC[s][1]&&!A.off[s]).length;
 const ground=g=>`<span class="ground">${g.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
 function cardHTML(l,i,big){const r=isReady(l),w=A.worn===l.id;
- return `<button class="card${r?'':' off'}${w?' worn':''}${!big&&i===A.focus?' on':''}" data-card data-i="${i}" data-u="${big?'u6':'u1'}" aria-label="${esc(l.name)}"><span class="pic"><img src="${LIB+l.learned[0]}" alt="">${big?'<span class="lab">Learned from</span>':''}</span>${ground(l.ground)}<span class="t">${esc(l.name)}</span>${big?`<span class="frames3">${l.scenes.filter(sc=>SC[sc][1]).map(sc=>`<img src="${STG+SC[sc][1]}" alt="">`).join('')}</span>`:''}<span class="proof"><span data-d>${esc(l.learned[1])}</span><span class="num" data-d>${r?l.learned[3]:scenesOk(l)+' / '+l.scenes.length}</span></span>${w?'<span class="stamp">'+Art.seal({state:'pressed',emblem:'arcana'})+'</span>':''}</button>`}
-function backHTML(l){return `<div class="card rev" data-u="u6"><span class="t">${esc(l.name)}</span><div class="scenes3">${l.scenes.map(s=>`<div class="sc${A.off[s]?' struck':''}">${SC[s][1]?`<img src="${STG+SC[s][1]}" alt="">`:`<span class="nofr">${Art.pip({state:'none'})}</span>`}<b>${SC[s][0]}</b></div>`).join('')}</div><span class="proof"><span>Scenes</span><span class="num" data-d>${scenesOk(l)} / ${l.scenes.length}</span></span></div>`}
+ return `<button class="card${r?'':' off'}${w?' worn':''}${!big&&i===A.focus?' on':''}" data-card data-i="${i}" data-u="${big?'u6':'u1'}" aria-label="${esc(l.name)}"><span class="pic"><img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" data-src="${LIB+l.learned[0]}" alt="">${big?'<span class="lab">Learned from</span>':''}</span>${ground(l.ground)}<span class="t">${esc(l.name)}</span>${big?`<span class="frames3">${l.scenes.filter(sc=>SC[sc][1]).map(sc=>`<img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" data-src="${STG+SC[sc][1]}" alt="">`).join('')}</span>`:''}<span class="proof"><span data-d>${esc(l.learned[1])}</span><span class="num" data-d>${r?l.learned[3]:scenesOk(l)+' / '+l.scenes.length}</span></span>${w?'<span class="stamp">'+Art.seal({state:'pressed',emblem:'arcana'})+'</span>':''}</button>`}
+function backHTML(l){return `<div class="card rev" data-u="u6"><span class="t">${esc(l.name)}</span><div class="scenes3">${l.scenes.map(s=>`<div class="sc${A.off[s]?' struck':''}">${SC[s][1]?`<img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" data-src="${STG+SC[s][1]}" alt="">`:`<span class="nofr">${Art.pip({state:'none'})}</span>`}<b>${SC[s][0]}</b></div>`).join('')}</div><span class="proof"><span>Scenes</span><span class="num" data-d>${scenesOk(l)} / ${l.scenes.length}</span></span></div>`}
 
 function render(){
  const room=$('#room'),L=A.looks;
  /* today: no looks. The engine's nine scene types are what a look is built from. */
- if(!L.length){room.innerHTML=`<div class="empty"><span class="big-say">No looks yet</span><div class="scenes9" data-scroll>${Object.keys(SC).filter(k=>SC[k][1]).map(k=>`<button data-sc="${k}" aria-label="${SC[k][0]}"><img src="${STG+SC[k][1]}" alt=""></button>`).join('')}</div><button class="btn only-phone" data-open="sh-video" data-u="u14">${Art.glyph('plus')}From a video</button></div>`;
-  $$('[data-sc]').forEach(b=>b.onclick=()=>{const k=b.dataset.sc;$('#sc-h').textContent=SC[k][0];$('#sc-img').src=STG+SC[k][1];Kit.sheet('sh-scene').open()});
+ if(!L.length){room.innerHTML=`<div class="empty"><span class="big-say">No looks yet</span><div class="scenes9" data-scroll>${Object.keys(SC).filter(k=>SC[k][1]).map(k=>`<button data-sc="${k}" aria-label="${SC[k][0]}"><img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" data-src="${STG+SC[k][1]}" alt=""></button>`).join('')}</div><button class="btn only-phone" data-open="sh-video" data-u="u14">${Art.glyph('plus')}From a video</button></div>`;
+  $$('[data-sc]').forEach(b=>b.onclick=()=>{const k=b.dataset.sc;$('#sc-h').textContent=SC[k][0];$('#sc-img').removeAttribute('src');Kit.sheet('sh-scene').open()});
   $('#aside').innerHTML='';wearBtn();return}
  const sh=shown();if(!sh.includes(cur()))A.focus=L.indexOf(sh[0]);
  let cards=sh.map(l=>cardHTML(l,L.indexOf(l),false)).join('');
@@ -182,7 +183,7 @@ function render(){
  f+=`<div class="status"><span>${Art.pip({state:A.worn===l.id?'done':r?'done':A.proofMaking===l.id?'now':'none'})}</span>${A.worn===l.id&&!A.making?'This film only':r?'Ready':A.proofMaking===l.id?'Proof next':A.noproof===l.id?'No proof':'Being built'}</div>`;
  if(mism&&r)f+=`<div class="say need">Made for ${l.sound}</div><a class="btn need" href="pact.html?from=arcana&at=sound&look=${l.id}" data-u="u10" style="justify-self:start">Change the sound</a>`;
  if(!r&&A.ready&&Object.keys(A.ready).some(k=>A.ready[k])){const near=A.looks.find(x=>x.g===l.g&&isReady(x)&&x!==l)||A.looks.find(x=>isReady(x));if(near)f+=`<button class="btn" id="near" data-i="${A.looks.indexOf(near)}">${esc(near.name)}</button>`}
- f+=`<a class="from" href="https://www.youtube.com/watch?v=${l.learned[5]}" target="_blank" rel="noopener" data-u="u8"><img src="${LIB+l.learned[0]}" alt=""><span><b class="name" data-d>${esc(l.learned[2])}</b><span class="num" data-d>${l.learned[3]} · ${l.learned[4]}</span></span></a>`;
+ f+=`<a class="from" href="https://www.youtube.com/watch?v=${l.learned[5]}" target="_blank" rel="noopener" data-u="u8"><img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" data-src="${LIB+l.learned[0]}" alt=""><span><b class="name" data-d>${esc(l.learned[2])}</b><span class="num" data-d>${l.learned[3]} · ${l.learned[4]}</span></span></a>`;
  f+=`<div class="acts"><button class="btn" id="proof" data-u="u7"${r?'':' disabled'}><span>${Art.glyph('play')}</span>Watch <span data-d>60s</span></button></div>`;
  if(A.worn===l.id&&!A.making&&A.saved!==l.id)f+=`<div class="acts"><button class="btn bare" data-open="sh-keep" data-u="u12">Keep for all</button></div>`;
  if(A.saved)f+=`<div class="acts"><span class="pill need" data-d>${esc((A.looks.find(x=>x.id===A.saved)||{}).name||'')}</span><button class="btn bare" id="putback" data-u="u11">Put back</button></div>`;
@@ -201,12 +202,12 @@ function render(){
  const c=$(`#looks .card[data-i="${A.focus}"]`);if(c&&document.querySelector('.room')&&matchMedia('(max-width:760px)').matches&&!render.scrolled){render.scrolled=1;const h=$('#looks');h.scrollLeft=c.offsetLeft-(h.clientWidth-c.offsetWidth)/2}
 }
 function wearBtn(){const w=$('#wear'),l=cur(),r=l&&isReady(l);
- if(A.making){w.textContent='Wear on this film';w.dataset.u='u23';w.disabled=!r;w.dataset.go=r?'conjuring.html?from=arcana&look='+l.id:'';return}
+ if(A.making){w.textContent='Use on this film';w.dataset.u='u23';w.disabled=!r;w.dataset.go=r?'conjuring.html?from=arcana&look='+l.id:'';return}
  if(A.worn&&l&&A.worn===l.id){w.textContent='Review the pact';w.dataset.u='u21';w.disabled=false;w.dataset.go='pact.html?from=arcana';return}
  w.textContent='Wear this look';w.dataset.u='u9';w.disabled=!r;w.dataset.go=''}
 function readingCard(){const R=A.reading;const st=R.st;const lab=st==='reading'?`<span data-d>${R.n} / 5</span>`:st==='guess'?'Guessing':st==='passed'?'New':`<span data-d>${R.got} / 3</span>`;
  return `<div class="card reading${st==='failed'?' off':''}" id="rcard"><span class="pic"><span class="plate ${st==='failed'?'failed':st==='passed'?'':'working'}">${Art.plate({state:st==='failed'?'failed':st==='passed'?'empty':'working'})}</span></span><span class="t" data-d>${esc(R.name)}</span><span class="proof"><span class="status"><span>${Art.pip({state:st==='failed'?'failed':st==='passed'?'next':'now'})}</span>${lab}</span></span>
-  <span class="acts" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${st==='reading'||st==='guess'?'<button class="btn bare" id="stopread" data-u="u17">Stop</button>':st==='passed'?'<button class="btn need" id="addlook" data-u="u18">Add this look</button><button class="btn bare" id="throw" data-u="u19">Throw it away</button>':'<button class="btn" data-open="sh-video">Try another link</button>'}</span></div>`}
+  <span class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${st==='reading'||st==='guess'?'<button class="btn bare" id="stopread" data-u="u17">Stop</button>':st==='passed'?'<button class="btn need" id="addlook" data-u="u18">Add this look</button><button class="btn bare" id="throw" data-u="u19">Throw it away</button>':'<button class="btn" data-open="sh-video">Try another link</button>'}</span></div>`}
 
 /* pick a card, swipe the deck, arrow keys on the desk */
 $('#looks').addEventListener('click',e=>{const c=e.target.closest('.card[data-i]');if(c){A.focus=+c.dataset.i;A.flipped=false;render();const b=$('#big .card');b&&Kit.press(b)}
@@ -224,7 +225,7 @@ $('#keep').onclick=()=>{A.saved=A.worn;Kit.sheet('sh-keep').close();render();Kit
 
 /* all looks, and search */
 function allRows(){const q=$('#q').value.trim().toLowerCase();const R=A.looks.filter(l=>!q||l.name.toLowerCase().includes(q)||l.learned[1].toLowerCase().includes(q));
- $('#all-rows').innerHTML=R.length?R.map(l=>`<button class="row${isReady(l)?'':' off'}" data-i="${A.looks.indexOf(l)}"><span class="tile"><img src="${LIB+l.learned[0]}" alt="" style="width:100%;height:100%;object-fit:cover"></span><b class="name" data-d>${esc(l.name)}</b><span class="val pill ${isReady(l)?'work':'dim'}">${isReady(l)?'ready':'building'}</span></button>`).join(''):`<p class="say">No such look <button class="btn bare" id="clearq">Clear</button></p>`;
+ $('#all-rows').innerHTML=R.length?R.map(l=>`<button class="row${isReady(l)?'':' off'}" data-i="${A.looks.indexOf(l)}"><span class="tile"><img onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'" data-src="${LIB+l.learned[0]}" alt="" style="width:100%;height:100%;object-fit:cover"></span><b class="name" data-d>${esc(l.name)}</b><span class="val pill ${isReady(l)?'work':'dim'}">${isReady(l)?'ready':'building'}</span></button>`).join(''):`<p class="say">No such look <button class="btn bare" id="clearq">Clear</button></p>`;
  const cq=$('#clearq');if(cq)cq.onclick=()=>{$('#q').value='';allRows()}}
 $('#q').addEventListener('input',allRows);
 $('#all-video').onclick=()=>{Kit.sheet('sh-all').close();setTimeout(()=>Kit.sheet('sh-video').open(),230)};

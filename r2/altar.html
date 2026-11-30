@@ -1,98 +1,198 @@
 <!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · The Altar</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
 <style>
-/* The Altar: every channel, each with its picture, its @handle, how many films are ready and its brand in one line. A pick opens its ideas.
-   Layout only; every colour is a kit token. Server: /api/tap/channels. */
-body{--focus-x:36%;--focus-y:36%}
-.ribbon{align-self:start;margin:4px 0 20px;padding:8px 28px 6px 16px;background:color-mix(in oklab,var(--act) 14%,var(--card));color:var(--bone);font:600 15px/1 "Spectral SC",serif;letter-spacing:.08em;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px var(--act-lo)}
-.chans{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding-bottom:24px}
+/* The Altar, 0.5 (mockups/v5/altar.html, flow/rooms/altar.json): every channel as its own face in a carved alcove, its name, and one line
+   (a button only when something waits). The ⋯ of a lifted face opens the channel's own card (Settings, Delete). Real data only:
+   /api/tap/channels (name, handle, avatar, ready, making, kinds, locked). Every drawn thing comes from Art5 (K1); layout here only. */
+main.v5{padding-bottom:24px}
+.pane{display:contents}
+.pane>.ph{display:none}
+.shelf{display:grid;gap:16px;align-content:start}
+.notice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 12px 12px 16px;border-radius:12px;box-shadow:inset 3px 0 0 var(--need)}
+.notice .wd{color:var(--bone)}
+.seg[hidden],.facebar[hidden]{display:none}
+.shelf>.seg{justify-self:start}
 .chans.wait{visibility:hidden}
-.ch{position:relative;display:grid;grid-template-rows:auto auto auto;gap:0;min-width:0;padding:0;border:2px solid var(--line);background:var(--a-well);color:var(--bone);text-align:left;cursor:pointer;font:inherit;text-decoration:none;transition:border-color .15s,transform .2s cubic-bezier(.2,.9,.3,1.1)}
-.ch:has(.hit:hover),.ch:has(.hit:focus-visible){border-color:var(--act)}.ch .hit{display:grid;color:inherit;text-decoration:none;outline:none}
-.ch .acts{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;padding:4px 12px 14px}.ch .acts .btn{min-height:40px;font-size:12.5px;padding:0 12px;letter-spacing:.04em;white-space:nowrap}.ch .acts .del{position:static;margin-left:auto;width:40px;height:40px;background:none;border:2px solid var(--line);border-radius:0;padding:0;display:grid;place-items:center;color:var(--ash)}.ch .acts .del svg{width:18px;height:18px}.ch .acts .del:hover,.ch .acts .del:focus-visible{color:var(--need)}
-.ch .pic{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
-.ch .pic img,.ch .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ch .pic .face{object-fit:contain;padding:18% 0;background:radial-gradient(circle at 50% 50%,var(--lift),#000 75%)}
-.ch .pic .nopic,.ch .pic .cat{position:absolute;inset:0;display:grid;place-items:center;color:var(--smoke)} .ch .pic .nopic svg,.ch .pic .cat svg{width:30%;height:auto}
-.ch .who{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px 4px}
-.ch .av{width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--lift);display:grid;place-items:center;box-shadow:0 0 0 2px var(--line-hi)}
-.ch .av img{width:100%;height:100%;object-fit:cover} .ch .av svg{width:60%;height:auto;color:var(--smoke)}
-.ch .h{font:600 18px/1.2 "Spectral SC",serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
-.ch .pic .pill{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(8,10,14,.86)}
-.ch .brief{display:flex;align-items:flex-start;gap:8px;padding:2px 16px 16px 76px;color:var(--ash);font:400 14px/1.35 "Lato",sans-serif;min-height:22px}
-.ch .brief>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.ch .brief .lock{margin-top:2px}
-.ch .brief .lock{width:14px;height:14px;flex:none;color:var(--smoke)}
-.ch .ready{position:relative;z-index:1}
-.ch.locked .pic{filter:saturate(.35) brightness(.7)}
-.link{min-height:36px;padding:0 12px 2px;font-size:13px}
-/* the new channel sheet */
-#add h2{margin:0 0 16px}
-.paste{display:flex;gap:8px}
-.paste input{flex:1;min-width:0;min-height:52px;padding:0 14px;background:var(--a-well);color:var(--bone);border:2px solid var(--line-hi);font:400 18px/1 "Lato",sans-serif}
-.paste input:focus{outline:none;border-color:var(--act)}
-.got{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:84px}
-.got[hidden],.paste[hidden],.reading[hidden]{display:none}
-.got .av{width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--lift);box-shadow:0 0 0 2px var(--act)}
-.got .av img{width:100%;height:100%;object-fit:cover}
-.got .h{font:600 22px/1.2 "Spectral SC",serif;overflow:hidden;text-overflow:ellipsis}
-.got .n{color:var(--ash);font:400 15px/1.3 "Lato",sans-serif}
-.got input{width:100%;min-height:44px;padding:0 10px;background:var(--a-well);color:var(--bone);border:2px solid var(--act);font:600 18px/1 "Spectral SC",serif}
-.reading{display:grid;gap:12px;justify-items:center;padding:12px 0;color:var(--ash)}
-.bar{width:60%;height:4px;background:var(--line);overflow:hidden} .bar i{display:block;height:100%;width:30%;background:var(--work);animation:go 1.4s linear infinite}
-@keyframes go{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
-@media (prefers-reduced-motion: reduce){.bar i{animation:none;width:100%}}
-.ch.first .pic{background:var(--a-well)} .ch.first .jarbox{position:absolute;inset:0;display:grid;place-items:center;--h:130px} @media (max-width:760px){.ch.first .jarbox{--h:120px}}
-.sheetfoot{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
-@media (max-width:760px){
- .chans{grid-template-columns:minmax(0,1fr);gap:16px}
- .ribbon{margin:0 0 14px}
- .ch .who{grid-template-columns:40px minmax(0,1fr) auto;padding:12px 12px 2px} .ch .av{width:40px;height:40px} .ch .h{font-size:17px}
- .ch .brief{padding:0 12px 12px 64px;font-size:13px}
- .got{grid-template-columns:56px minmax(0,1fr) auto} .got .av{width:56px;height:56px}
+.ledges{--ah:124px;--fw:84px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;row-gap:12px}
+.tile{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.alc{width:100%;height:var(--ah);padding-bottom:12px;border-radius:50% 50% 6px 6px/56px 56px 6px 6px}
+.alc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--frame-hi) 45%,transparent) 0 1.5px,color-mix(in srgb,var(--frame) 30%,var(--a-well)) 1.5px 5px,var(--a-deep) 5px)}
+.alc.live{--in:rgba(59,240,184,.14)} .alc.pot{--in:rgba(255,140,60,.16)}
+.fbtn{position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;color:inherit;transition:transform 160ms var(--ease)}
+.fbtn:hover{transform:translateY(-3px)} .fbtn:active{transform:translateY(1px) scale(.98)}
+.fbtn svg.a5{display:block;width:var(--fw);height:var(--fw)}
+.nmline{max-width:100%;min-height:32px;display:grid;justify-items:center;padding-top:4px;text-align:center;min-width:0}
+.cn-name{font:600 var(--f1)/1.2 var(--name);letter-spacing:.03em;color:var(--bone);overflow-wrap:anywhere}
+.tile[data-st="asleep"] .cn-name{color:var(--ash)}
+.slot{min-height:var(--tap);display:grid;place-items:center}
+/* the ⋯: shown on a lifted face only (long-press on the phone, hover or focus on the desktop) (u16) */
+.more{position:absolute;top:calc(var(--ah) - 48px);left:calc(50% + var(--fw) / 2 - 32px);z-index:2;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;visibility:hidden;opacity:0;transition:opacity 160ms var(--ease)}
+.more>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--bone);
+  background:radial-gradient(circle at 36% 30%,var(--lift),var(--ink));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1.5px var(--line-hi),0 4px 8px rgba(0,0,0,.5)}
+.more .ic{width:16px;height:16px}
+.tile.lifted .more,.tile:focus-within .more{visibility:visible;opacity:1}
+@media (hover:hover){.tile:hover .more{visibility:visible;opacity:1}}
+.tile.lifted .fbtn{transform:translateY(-4px) scale(1.04)}
+.tile.lifted .alc{box-shadow:inset 0 0 0 2px var(--frame-hi),inset 12px 16px 24px rgba(0,0,0,.45)}
+/* the face's one line: a button only when something waits (u2, u4) */
+.ln{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 12px;border-radius:99px;cursor:pointer;
+  font:700 var(--f1)/1 var(--word);letter-spacing:.02em;white-space:nowrap;border:1.5px solid var(--line-hi);color:var(--bone);background:linear-gradient(180deg,var(--btn-a,#26333F),var(--btn-b,#18222B));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 var(--lip,#030507)}
+.ln.ready{border-color:var(--act);color:var(--act)}
+.ln.setup{border-style:dashed;border-color:var(--need);color:var(--need-hi);background:none;box-shadow:none}
+.ln:active{transform:translateY(2px)}
+[data-skin="daylight"] .ln.setup{color:var(--need-lo)}
+.lntext{min-height:var(--tap)}
+/* a face with no look or no film studied: faded, a dashed ring, no flame (state unfinished) */
+.tile.unf .fbtn svg.a5{opacity:.55;filter:saturate(.3)}
+.tile.unf .fbtn::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed var(--need);pointer-events:none}
+.tile.locked .fbtn svg.a5{filter:saturate(.35) brightness(.8)}
+/* the empty frame: New vessel at the end of the faces (u8); the first vessel */
+.blank svg.a5-face>g:last-child{display:none}
+.blank .plus{position:absolute;left:0;top:0;width:var(--fw);height:var(--fw);display:grid;place-items:center;pointer-events:none}
+.blank .plus .ic{width:32px;height:32px;color:var(--act)}
+.tile.new .cn-name{color:var(--act)}
+.first{grid-column:1/-1;display:grid;justify-items:center;align-content:end;gap:24px;text-align:center;padding:48px 0 32px;min-height:calc(100vh - 88px - 160px)}
+.firstalc{--ah:236px;--fw:160px;width:220px;position:relative}
+.first .primary{width:100%;max-width:358px}
+.first .wd{max-width:320px;color:var(--bone)}
+.first.offline .fbtn svg.a5{opacity:.5;filter:grayscale(1)}
+.ledge1{width:200px;height:12px;margin-top:-24px;border-radius:2px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--frame-hi) 34%,transparent) 0 1.5px,color-mix(in srgb,var(--frame) 26%,var(--s2a,#1B232C)) 1.5px 5px,var(--s2b,#11161C) 5px);box-shadow:0 12px 16px -8px rgba(0,0,0,.75)}
+.none{grid-column:1/-1;display:grid;justify-items:center;gap:16px;padding:32px 0;text-align:center}
+.search .x{width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;color:var(--ash);cursor:pointer;display:grid;place-items:center}
+.search .x[hidden]{display:none}
+.search input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.seg button{white-space:nowrap}
+/* the channel's own card (u16): its face large, name, @handle, its one word, Settings (or Set up), then Delete after a gap */
+#fcard .fcard{display:grid;justify-items:center;gap:12px;text-align:center;padding-top:8px}
+#fcard .fcard>.fbtn svg.a5{width:144px;height:144px;display:block}
+#fcard .who3{display:grid;gap:4px;justify-items:center;min-width:0;max-width:100%}
+#fcard .who3 .nm{overflow-wrap:anywhere}
+#fcard .acts{display:grid;gap:12px;width:100%;margin-top:12px}
+#fcard .acts .btn{width:100%;justify-content:center}
+#fcard .bin{margin-top:24px;color:var(--stop-hi);border-color:var(--stop-lo)}
+@media (min-width:761px){
+ main.v5{padding-top:8px}
+ .pane{display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;padding:24px;border-radius:12px;min-height:calc(100vh - 160px);align-content:start}
+ .pane>.ph{display:flex;align-items:center;gap:12px;min-height:44px}
+ .pane>.ph .nm{margin-right:auto}
+ .ledges{--ah:136px;--fw:100px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));column-gap:16px;row-gap:16px}
+ .ledges.dense{--ah:100px;--fw:72px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));column-gap:12px;row-gap:12px}
+ .alc{border-radius:50% 50% 6px 6px/72px 72px 6px 6px}
+ .cn-name{font-size:var(--f2)}
+ .ledges.dense .cn-name{font-size:var(--f1)}
+ .firstalc{--ah:256px;--fw:176px;width:240px}
+ .first{min-height:600px;align-content:center}
+ #fcard .fcard>.fbtn svg.a5{width:152px;height:152px}
 }
-.ch .pic{position:relative}.ch .del{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--ink,#07090c) 72%,transparent);color:var(--ash);border:1px solid var(--line);cursor:pointer}.ch .del svg{width:18px;height:18px}.ch .del:hover,.ch .del:focus-visible{color:var(--need);border-color:var(--need)}
+@media (max-width:760px){.ledges.dense{--ah:100px;--fw:68px}}
 </style></head>
-<body data-skin="nocturne" data-room="altar" data-title="The Altar">
-<main>
- <span class="ribbon">Your channels</span>
- <div class="chans wait" id="chans" role="list" aria-label="Channels"></div>
+<body data-skin="nocturne" data-room="altar" data-title="Altar">
+<main class="v5" data-main="pick">
+ <section class="pane s1">
+  <div class="ph"><span class="nm">Channels</span><div class="seg" id="whose" role="tablist" aria-label="Whose channels" hidden><button type="button" id="mine" role="tab" aria-selected="false">Mine</button><button type="button" id="both" role="tab" aria-selected="true"></button></div></div>
+  <div class="shelf">
+   <div id="note"></div>
+   <div class="facebar" id="find" hidden><label class="search"><i data-ic="search"></i><input type="search" id="q" placeholder="Find a channel" aria-label="Find a channel" autocomplete="off"><button type="button" class="x" id="clear" aria-label="Clear" hidden><i data-ic="close"></i></button></label></div>
+   <div class="ledges chans wait" id="chans" role="list" aria-label="Channels"></div>
+  </div>
+ </section>
 </main>
-<footer class="deck"><div class="aside"><button class="switch" id="mine" role="switch" aria-checked="false" hidden><span>Mine · Both</span></button></div><button class="primary" id="new">New vessel</button></footer>
+<section class="sheet v5" id="fcard" hidden aria-label="Channel"><button class="x btn bare" data-close aria-label="Close">×</button><div class="fcard" id="fbody"></div></section>
 
 <script>
 (()=>{
-const $=id=>document.getElementById(id),esc=JUJU.esc;
-let chans=[];
-const CAT=()=>`<span class="cat">${window.JujuCat||''}</span>`;
-function face(c){return c.thumb?`<img src="${esc(c.thumb)}" alt="">`:c.avatar?`<img class="face" src="${esc(c.avatar)}" alt="">`:c.still?`<video data-src="${esc(c.still)}#t=25" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`:CAT()}
+const $=id=>document.getElementById(id),esc=JUJU.esc,A=()=>window.Art5;
+let chans=[],me='',mine=false,failed=false,lifted=null;
+try{mine=localStorage.getItem('juju.mine')==='1'}catch(e){}
+const desk=()=>innerWidth>760;
+const ic=n=>`<i data-ic="${n}"></i>`;
+const EMPTY="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
+/* a face is the channel's own picture or its sigil from its handle; never a film frame (PORT.json medallion_face) */
+const picOf=c=>c.avatar&&/^(https?:|data:image\/|\.{0,2}\/)/.test(c.avatar)?String(c.avatar).replace(/["<>&]/g,''):'';
 const unfinished=c=>!c.kinds.length||(!c.name&&!c.handle);
-function card(c){let brief=[c.describe||c.niche,c.look,c.minutes?c.minutes+' min':''].filter(Boolean);if(!c.kinds.length&&!c.locked)brief=[c.describe||(c.handle?c.name:''),'Pick a look'].filter(Boolean);if(!c.name&&!c.handle)brief.unshift('Not named yet');
- return `<div class="ch${c.locked?' locked':''}" role="listitem" data-ch="${esc(c.slug)}"><a class="hit" href="crossroads.html?ch=${esc(c.slug)}" aria-label="${esc((c.handle||c.name||'New vessel')+': ideas')}">
-  <span class="pic">${face(c)}</span>
-  <span class="who"><span class="av">${c.avatar?`<img src="${esc(c.avatar)}" alt="">`:Art.emblem('altar')}</span><span class="h" data-d>${esc(c.handle||c.name||'New vessel')}</span></span>
-  <span class="brief">${c.locked?Flow.lock:''}<span data-d>${esc(brief.join(' · '))}</span></span></a>
-  <div class="acts"><a class="btn need" href="crossroads.html?ch=${esc(c.slug)}">Ideas</a><button type="button" class="btn" data-shelf="${esc(c.slug)}">${c.ready} ${c.ready===1?'film':'films'}</button><button type="button" class="btn${unfinished(c)?' need':''}" data-set="${esc(c.slug)}">${unfinished(c)?'Finish':'Settings'}</button><button type="button" class="btn bare del" data-del="${esc(c.slug)}" aria-label="Delete ${esc(c.handle||c.name||'this channel')}" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>`}
-/* the first time, the Altar is empty: one jar marked +, and nothing chosen for anyone (Ambi, 26 Nov) */
-const FIRST=()=>`<a class="ch first" role="listitem" href="new-vessel.html"><span class="pic"><span class="jarbox">${Art.jar({state:'new'})}</span></span><span class="who"><span class="av">${Art.emblem('altar')}</span><span class="h">New vessel</span></span><span class="brief"><span>Pick a look, paste a channel, or say it in one line</span></span></a>`;
-async function load(){const a=await JUJU.get('/api/tap/channels'+(mine?'?mine=1':''));chans=a.channels;
- const both=a.channels.some(c=>c.owner&&c.owner!==a.me);$('mine').hidden=!both&&!mine;$('mine').setAttribute('aria-checked',String(mine));$('mine').querySelector('span').textContent=mine?'Mine':'Both';
- $('chans').innerHTML=chans.length?chans.map(card).join(''):FIRST();$('new').textContent=chans.length?'New vessel':'Open your first vessel';
- $('chans').classList.remove('wait');Flow.lazy($('chans'))}
-$('chans').addEventListener('click',e=>{
- const d=e.target.closest('[data-del]');if(d){e.preventDefault();e.stopPropagation();const c=chans.find(x=>x.slug===d.dataset.del);if(c)JUJU.deleteChannel(c).then(ok=>{if(ok)load()}).catch(x=>JUJU.say($('new'),x.say||'Not deleted'));return}
- const s=e.target.closest('[data-shelf]');if(s){e.preventDefault();JUJU.go('shelf.html?ch='+s.dataset.shelf);return}
- /* Settings: the whole New Vessel menu again (looks, Absorb, Describe, Learn from a film); a channel that already made films is warned first */
- const st=e.target.closest('[data-set]');if(st){e.preventDefault();const c=chans.find(x=>x.slug===st.dataset.set);if(!c)return;
-  const made=c.films||c.ready||0;const go=()=>JUJU.go('new-vessel.html?v='+c.slug);
-  if(!made){go();return}
-  JUJU.confirm({title:`Change ${c.handle||c.name||'this channel'}?`,go:'Open settings',stay:'Not now',lines:[`This channel already made ${made} ${made===1?'film':'films'}.`,'What you change shapes the next films. The films already made stay as they are.']}).then(ok=>{if(ok)go()});return}
- const l=e.target.closest('[data-link]');if(l){e.preventDefault();JUJU.go('new-vessel.html?v='+l.dataset.link)}});
-$('new').addEventListener('click',()=>JUJU.go('new-vessel.html'));
-/* Mine · Both: her channels and his, or only the ones this person opened */
-let mine=false;try{mine=localStorage.getItem('juju.mine')==='1'}catch(e){}
-$('mine').addEventListener('click',()=>{mine=!mine;try{localStorage.setItem('juju.mine',mine?'1':'0')}catch(e){}load()});
-JUJU.ready(()=>{load().catch(e=>{$('chans').classList.remove('wait');JUJU.say($('new'),e.say)});JUJU.money&&JUJU.money()});
+const nameOf=c=>c.name||c.handle||'New vessel';
+/* one true state from what the list says: making a film, films ready, closed look, or no state yet (no badge) */
+const stOf=c=>unfinished(c)?'none':c.locked?'asleep':c.making?'pot':c.ready?'live':'none';
+const wordOf=c=>unfinished(c)?'Not set up':c.locked?'Look closed':c.making?'Drawing':c.ready?(c.ready+' ready'):'';
+const faceTag=(c,size,st)=>{const p=picOf(c);return `<span data-a5="face" data-state="${st}" ${p?`data-pic="${esc(p)}"`:`data-seed="${esc(c.handle||c.slug||c.name||'')}"`} data-size="${size}"></span>`};
+const line=c=>{const s=esc(c.slug);
+ if(unfinished(c))return `<button type="button" class="ln setup" data-set="${s}" data-cue="room door">${ic('wand')}Set up</button>`;
+ if(c.making)return `<span class="lntext state work">${c.making} drawing</span>`;
+ if(c.ready)return `<button type="button" class="ln ready" data-shelf="${s}" data-cue="room door">${c.ready} ready</button>`;
+ return ''};
+const fw=()=>desk()?(chans.length>16?72:100):(chans.length>16?68:84);
+function tile(c){const st=stOf(c),n=esc(nameOf(c));
+ return `<div class="tile ch${unfinished(c)?' unf':''}${c.locked?' locked':''}" role="listitem" data-ch="${esc(c.slug)}" data-st="${st}" data-h="${esc(c.handle||'')}">
+  <div class="alc niche ${st}"><a class="fbtn" href="crossroads.html?ch=${esc(c.slug)}" aria-label="${n}: ideas" data-cue="room door">${faceTag(c,fw(),st)}</a></div>
+  <button type="button" class="more" data-more="${esc(c.slug)}" aria-label="${n}: its card"><span>${ic('dots')}</span></button>
+  <div class="nmline"><span class="cn-name" data-d>${n}</span></div>
+  <div class="slot">${line(c)}</div></div>`}
+const plusTile=()=>`<div class="tile new"><div class="alc niche"><button type="button" class="fbtn blank" id="new" aria-label="New vessel" data-cue="room door"><span data-a5="face" data-state="asleep" data-pic="${EMPTY}" data-size="${fw()}"></span><span class="plus">${ic('plus')}</span></button></div><div class="nmline"><span class="cn-name">New vessel</span></div><div class="slot"></div></div>`;
+const big=()=>desk()?176:160;
+/* the first time: one empty frame on its ledge, "Your first vessel", one button (state first-time, u8) */
+const FIRST=()=>`<div class="ch first" role="listitem"><div class="alc niche firstalc live"><a class="fbtn blank" href="new-vessel.html" aria-label="New vessel" data-cue="room door"><span data-a5="face" data-state="asleep" data-pic="${EMPTY}" data-size="${big()}"></span><span class="plus">${ic('plus')}</span></a></div><span class="ledge1" aria-hidden="true"></span><span class="nm">Your first vessel</span><button type="button" class="primary" id="new" data-cue="room door"><span class="lbl">New vessel</span></button></div>`;
+/* no saved list and the read failed (state failed-empty, u12) */
+const OFF=()=>`<div class="first offline" role="listitem"><div class="alc niche firstalc"><div class="fbtn blank" aria-hidden="true"><span data-a5="face" data-state="asleep" data-pic="${EMPTY}" data-size="${big()}"></span></div></div><p class="wd">No connection. Your channels show when Juju reaches the internet.</p><button type="button" class="primary" data-again data-cue="read again"><span class="lbl">${ic('refresh')}Try again</span></button></div>`;
+/* needs-you first (a10): unfinished, then drawing, then ready, then the rest, then closed looks */
+const RK=c=>unfinished(c)?0:c.locked?4:c.making?1:c.ready?2:3;
+function draw(){const box=$('chans'),q=($('q').value||'').trim().toLowerCase();
+ $('note').innerHTML=failed&&chans.length?`<div class="notice s1"><span class="wd">Showing what this phone has</span><button type="button" class="btn" data-again data-cue="read again">${ic('refresh')}Try again</button></div>`:'';
+ $('find').hidden=chans.length<=8;$('clear').hidden=!q;
+ if(!chans.length){box.classList.remove('dense');box.innerHTML=failed?OFF():FIRST();box.classList.remove('wait');return}
+ const L=chans.filter(c=>!q||(nameOf(c)+' '+(c.handle||'')).toLowerCase().includes(q)).sort((a,b)=>RK(a)-RK(b));
+ box.classList.toggle('dense',chans.length>16);
+ box.innerHTML=L.length?L.map(tile).join('')+(q?'':plusTile()):`<div class="none" role="listitem"><p class="wd">No channel by that name</p><button type="button" class="btn" id="new" data-cue="room door">${ic('plus')}New vessel</button></div>`;
+ box.classList.remove('wait')}
+async function load(){let a;try{a=await JUJU.get('/api/tap/channels'+(mine?'?mine=1':''));failed=false}catch(e){failed=true;draw();throw e}
+ chans=a.channels||[];me=a.me||JUJU.who||'';
+ /* the list does not say who is signed in on the web or the phone: ask the session once, so the other person's name is right */
+ if(!me)try{me=(await JUJU.get('/api/session')).who||''}catch(e){}
+ const other=chans.map(c=>c.owner).find(o=>o&&o!==me);
+ $('whose').hidden=!other&&!mine;$('both').textContent=other?(other[0].toUpperCase()+other.slice(1)+' too'):'Both';
+ $('mine').setAttribute('aria-selected',String(mine));$('both').setAttribute('aria-selected',String(!mine));
+ if(!desk()&&!$('whose').hidden&&$('whose').parentNode.classList.contains('ph'))$('note').before($('whose'));
+ draw()}
+const find=slug=>chans.find(x=>x.slug===slug);
+/* the channel's own card (u16): Settings (u3) or Set up (u4), then Delete (u5) */
+function openCard(c){const st=stOf(c),w=wordOf(c),n=esc(nameOf(c));
+ $('fbody').innerHTML=`<a class="fbtn" href="crossroads.html?ch=${esc(c.slug)}" aria-label="${n}: ideas" data-cue="room door">${faceTag(c,desk()?152:144,st)}</a>
+  <div class="who3"><span class="nm" data-d>${n}</span>${c.handle&&c.handle!==c.name?`<span class="meta" data-d>${esc(c.handle)}</span>`:''}</div>${w?`<span class="state ${st==='pot'||st==='live'?'work':unfinished(c)?'need':''}">${esc(w)}</span>`:''}
+  <div class="acts">${unfinished(c)?`<button type="button" class="btn need" data-set="${esc(c.slug)}">${ic('wand')}Set up</button>`:`<button type="button" class="btn" data-set="${esc(c.slug)}">${ic('gear')}Settings</button>`}<button type="button" class="btn bin" data-del="${esc(c.slug)}" aria-label="Delete ${n}">Delete</button></div>`;
+ $('fcard').setAttribute('aria-label',nameOf(c));Kit.sheet('fcard').open()}
+function onAct(e){
+ const ag=e.target.closest('[data-again]');if(ag){e.preventDefault();$('chans').classList.add('wait');load().catch(x=>JUJU.say(ag,x.say||'Not read'));return true}
+ const nw=e.target.closest('#new');if(nw){e.preventDefault();JUJU.go('new-vessel.html');return true}
+ const m=e.target.closest('[data-more]');if(m){e.preventDefault();const c=find(m.dataset.more);if(c)openCard(c);return true}
+ const d=e.target.closest('[data-del]');if(d){e.preventDefault();e.stopPropagation();const c=find(d.dataset.del);if(!c)return true;
+  if(!$('fcard').hidden)Kit.sheet('fcard').close();JUJU.deleteChannel(c).then(ok=>{if(ok)load()}).catch(x=>Kit.toast(x.say||'Not deleted'));return true}
+ const s=e.target.closest('[data-shelf]');if(s){e.preventDefault();JUJU.go('shelf.html?ch='+s.dataset.shelf);return true}
+ /* Settings or Set up: the New Vessel menu again; a channel that already made films is warned first */
+ const st=e.target.closest('[data-set]');if(st){e.preventDefault();const c=find(st.dataset.set);if(!c)return true;
+  /* skeleton altar u4 (Set up) goes to New Vessel; u3 (Settings) goes to this channel's Vessel, whose Change opens the settings */
+  const made=c.films||c.ready||0,go=()=>JUJU.go(unfinished(c)?'new-vessel.html?v='+c.slug:'vessel.html?ch='+encodeURIComponent(c.slug));if(!$('fcard').hidden)Kit.sheet('fcard').close();
+  if(!made||unfinished(c)){go();return true}
+  JUJU.confirm({title:`Change ${nameOf(c)}?`,go:'Open settings',stay:'Not now',lines:[`This channel already made ${made} ${made===1?'film':'films'}.`,'What you change shapes the next films. The films already made stay as they are.']}).then(ok=>{if(ok)go()});return true}
+ return false}
+/* a long-press lifts a face and shows its ⋯ (phone); the click that ends the press opens nothing */
+let timer=0,swallow=false;
+const lift=t=>{document.querySelectorAll('.tile.lifted').forEach(x=>{if(x!==t)x.classList.remove('lifted')});if(t)t.classList.add('lifted');lifted=t};
+$('chans').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile[data-ch]');if(!t||e.pointerType==='mouse'||e.target.closest('.more'))return;clearTimeout(timer);swallow=false;timer=setTimeout(()=>{swallow=true;lift(t);if(Kit.cue)try{Kit.cue('face lifting')}catch(x){}},450)});
+['pointerup','pointercancel','pointerleave'].forEach(k=>$('chans').addEventListener(k,()=>clearTimeout(timer)));
+$('chans').addEventListener('contextmenu',e=>{const t=e.target.closest('.tile[data-ch]');if(t){e.preventDefault();lift(t);swallow=true}});
+$('chans').addEventListener('click',e=>{if(swallow&&!e.target.closest('.more')){e.preventDefault();e.stopPropagation();swallow=false;return}swallow=false;
+ if(lifted&&!e.target.closest('.tile.lifted'))lift(null);onAct(e)},true);
+$('note').addEventListener('click',onAct);$('fcard').addEventListener('click',onAct);
+document.addEventListener('pointerdown',e=>{if(lifted&&!e.target.closest('.tile.lifted'))lift(null)});
+/* Find a channel (u18) and Clear (u19): the faces narrow as she types; no network call */
+$('q').addEventListener('input',draw);
+$('clear').addEventListener('click',e=>{e.preventDefault();$('q').value='';draw();$('q').focus()});
+/* Mine · <other> too (u11) */
+const setMine=v=>{if(mine===v)return;mine=v;try{localStorage.setItem('juju.mine',mine?'1':'0')}catch(e){}load().catch(x=>Kit.toast(x.say||'Not read'))};
+$('mine').addEventListener('click',()=>setMine(true));$('both').addEventListener('click',()=>setMine(false));
+JUJU.ready(()=>{load().catch(()=>{});JUJU.money&&JUJU.money()});
 })();
 </script>
 </body></html>

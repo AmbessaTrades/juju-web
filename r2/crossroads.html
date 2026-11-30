@@ -1,70 +1,150 @@
 <!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · Crossroads</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
 <style>
-/* Crossroads: the channel's ideas, already titled, as tall cards. One tap on a card makes that film. Its look and size come from the channel;
-   your own sentence is a quiet sheet. Layout only; every colour is a kit token. Server: /api/tap/channels/<slug>, POST /api/tap. */
+/* Crossroads 0.5 (mockups/v5/crossroads.html, PORT.json): the channel's ideas as a bend tree. The root is the film the channel learned
+   from (its first ref, stamped Rival) or the channel itself; each branch is one look of the channel's ideas, with its count; the open
+   branch's leaves are the ideas, already titled, each with its picture, the look it wears and Make. Every value comes from
+   /api/tap/channels/<slug> and /ideas; the hand of craft cards is not drawn (no wiring here yet, chart u28-u38). Drawings from Art5. */
 body{--focus-x:50%;--focus-y:40%}
-.ribbon{align-self:start;margin:4px 0 20px;padding:8px 28px 6px 16px;background:color-mix(in oklab,var(--act) 14%,var(--card));color:var(--bone);font:600 15px/1 "Spectral SC",serif;letter-spacing:.08em;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);box-shadow:inset 0 0 0 1px var(--act-lo)}
-.hand3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:8px 0 24px;max-width:1080px}
-.hand3.wait{visibility:hidden}
-.idea{position:relative;width:100%;aspect-ratio:auto;min-height:360px;padding:28px 24px 22px;display:flex;flex-direction:column;gap:16px}
-.idea .kind{font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--smoke)}
-.idea .ti{font:600 24px/1.22 "Spectral SC",serif;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
-.idea .go{margin-top:auto;display:flex;align-items:center;gap:10px;color:var(--act);font:600 15px/1 "Josefin Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.idea .go svg{width:20px;height:20px}
-.idea:first-child{filter:drop-shadow(0 0 22px var(--act-glow))}
-.idea:first-child::before{background:linear-gradient(135deg,var(--act-hi),var(--act) 40%,var(--act-lo))}
-.idea:not(:first-child){opacity:.86} .idea:hover{opacity:1;transform:translateY(-6px)}
+.tree5{position:relative;display:grid;column-gap:var(--sp7);row-gap:var(--sp4);align-content:start;padding:var(--sp4) 0 var(--sp7);
+ grid-template-columns:264px minmax(0,1fr);grid-template-areas:"roots open" "blist open" "foot open";grid-template-rows:auto auto 1fr}
+.tree5.wait{visibility:hidden}
+.tree5>*{position:relative;z-index:1}
+.roots{grid-area:roots;display:grid;gap:var(--sp3);align-content:start}
+.blist{grid-area:blist;display:grid;gap:var(--sp2);align-content:start}
+.blist .colh{display:none} /* v5: the branches hang on the root's stem, unlabelled */
+.openb{grid-area:open;display:grid;gap:var(--sp4);align-content:start;min-width:0}
+.foot5{grid-area:foot;display:grid;gap:var(--sp3);align-content:start;justify-items:start}
+.stem{display:contents}
+.colh{display:flex;align-items:center;gap:var(--sp3);min-height:32px}
+/* the boughs: plain connectors only (the leaves on them are Art5.leaf) */
+.boughs{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
+.boughs path{fill:none;stroke-linecap:round}
+.boughs .b0{stroke:var(--a5-shadow);opacity:calc(var(--a5-shadow-op) * .7);stroke-width:5}
+.boughs .b1{stroke:var(--m-wood);stroke-width:3.5}
+.boughs .b2{stroke:var(--m-hot);opacity:.35;stroke-width:1.2}
+/* the root: the rival film, or the channel itself */
+.root{display:grid;gap:var(--sp2);padding:var(--sp2) var(--sp2) var(--sp3);color:inherit;box-shadow:var(--sh1),0 0 0 2px var(--need) inset}
+.root .pic{aspect-ratio:16/9} .root .pic img{object-fit:cover}
+.root .v{display:grid;gap:var(--sp1);padding:0 var(--sp1)}
+.root .ttl{font:400 var(--f2)/1.3 var(--word);color:var(--bone);overflow-wrap:anywhere}
+.root .rmeta{display:flex;align-items:center;gap:var(--sp2);flex-wrap:wrap}
+.root .rmeta .stamp{position:static;transform:rotate(-3deg)}
+.root.me{grid-template-columns:72px minmax(0,1fr);align-items:center;box-shadow:var(--sh1),0 0 0 1.5px color-mix(in srgb,var(--act) 40%,var(--line)) inset}
+.root.me .fc{width:72px;height:72px} .root.me .fc svg{width:72px;height:72px}
+.ref{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--sp2);align-items:center;padding:var(--sp2)}
+.ref .pic{aspect-ratio:16/9} .ref .ttl{font:400 var(--f1)/1.3 var(--word);color:var(--bone);overflow-wrap:anywhere}
+/* a branch row: one look of the ideas, a leaf on the bough, its count */
+.brow{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:var(--sp3);align-items:center;min-height:56px;padding:var(--sp2) var(--sp4) var(--sp2) var(--sp2);border:0;border-radius:12px;background:none;color:var(--bone);cursor:pointer;text-align:left;font:inherit}
+.brow .lf{width:40px;height:40px} .brow .lf svg{width:40px;height:40px}
+.brow .lb{font:600 var(--f2)/1.2 var(--name);letter-spacing:.02em}
+.brow .n{color:var(--ash)}
+button.brow:hover{background:rgba(255,255,255,.04)}
+.brow[aria-current=true]{cursor:default;background:linear-gradient(90deg,color-mix(in srgb,var(--act) 14%,transparent),transparent);box-shadow:inset 3px 0 0 var(--act)}
+.brow[aria-current=true] .n{color:var(--act)}
+.openb .colh .nm{font-size:var(--f3)}
+.openb .colh .n{color:var(--ash)}
+/* the leaves: kit5's .leaf with the look chip, the title, Steer and Make */
+.lvs{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:var(--sp5);align-items:stretch;padding-top:var(--sp6)}
+.lvs>.empty5{grid-column:1/-1}
+.idea{position:relative;cursor:pointer;text-align:left;color:var(--bone)}
+.idea .pic img{object-fit:cover}
+.idea .pic .kind{left:auto;right:var(--sp2);top:var(--sp2)}
+.idea .pic .kind.chain{color:var(--act-hi)}
+.idea .tline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp2);align-items:start}
+.idea .ti{margin:0;font:700 var(--f3)/1.3 var(--word);letter-spacing:0;font-variant:normal;text-transform:none;color:var(--bone);overflow-wrap:anywhere}
+.idea .ti{cursor:text}
+.idea .tedit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp2);align-items:center}
+.idea .tedit-row .tedit{margin-top:0}
+.idea .tedit-row .tgo{min-height:48px;padding:0 var(--sp4);min-width:0;width:auto;white-space:nowrap}
+.idea .tline .quiet.sq{width:44px;min-height:44px}
+.idea .tline:has(.why){grid-template-columns:minmax(0,1fr) auto auto}
+.idea .tline .why{min-height:44px;padding:0 var(--sp2);color:var(--ash);font:600 var(--f1)/1 var(--word)}
+.idea .tline>.kind{grid-column:1/-1;justify-self:start;font:700 var(--f1)/1.2 var(--word);color:var(--ash)}
+.idea .tline>.kind.chain{color:var(--act)}
+.idea .grow{flex:1 1 0}
+.idea .pgroup{width:100%}
+.idea .pgroup .primary,.idea .pgroup .btn{min-width:0;min-height:56px;padding-left:var(--sp4);flex:1 1 auto}
+.idea .pgroup .btn{display:flex;align-items:center;justify-content:space-between;gap:var(--sp2);padding-right:var(--sp3)}
+.idea .pgroup .btn .cost{display:inline-flex;align-items:center;gap:var(--sp1);color:var(--ash);font:400 var(--f2)/1 var(--mono)}
+.idea .pgroup .btn .cost .ic,.idea .pgroup .btn .cost svg{width:16px;height:16px}
+/* no picture of its own yet: a hollow plate with the channel's own sigil (never a stand-in frame) */
+.idea .pic.hollow{display:grid;place-items:center;background:radial-gradient(ellipse at 40% 35%,color-mix(in srgb,var(--act) 8%,var(--well,#0A0F14)),var(--well,#0A0F14) 70%);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 4px 12px rgba(0,0,0,.45)}
+.idea .pic.hollow .mark{width:64px;height:64px;opacity:.75} .idea .pic.hollow .mark svg{width:64px;height:64px}
+.idea .lnode{position:absolute;left:calc(50% - 20px);top:-44px;width:40px;height:40px;z-index:3} .idea .lnode svg{width:40px;height:40px}
+.idea.top{box-shadow:var(--sh1),0 0 0 1.5px color-mix(in srgb,var(--act) 40%,var(--line)) inset}
 .idea.going{opacity:.6;pointer-events:none}
-.idea .pic{margin:-12px -10px 0;aspect-ratio:16/9;background:#000;overflow:hidden} .idea .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.idea.shut{cursor:not-allowed;opacity:.5;filter:grayscale(1)} .idea.shut:hover{transform:none;opacity:.5}
-.idea .go.dim{color:var(--ash);text-transform:none;letter-spacing:0;font:400 15px/1.2 "Lato",sans-serif} .idea .go .lock{width:16px;height:16px}
-.idea .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px} .idea .foot .go{margin-top:0} .idea .foot .tw{position:static;min-height:44px}
-.empty{display:grid;justify-items:center;gap:18px;padding:64px 16px;text-align:center;color:var(--ash)}
-.empty .emblem,.empty .lock{width:72px;height:72px;color:var(--smoke)}
-.empty b{font:600 24px/1.2 "Spectral SC",serif;color:var(--bone)}
-.more{align-self:start}
-/* sheets */
+.idea.shut{cursor:not-allowed;opacity:.55;filter:grayscale(1)}
+.idea .shutw{display:flex;align-items:center;gap:var(--sp2);min-height:56px;color:var(--ash);font:400 var(--f2)/1.2 var(--word)} .idea .shutw .lock{width:16px;height:16px}
+/* empty, working, failed */
+.empty5{grid-column:1/-1;display:grid;justify-items:center;gap:var(--sp5);padding:var(--sp6) 0;max-width:560px;margin:0 auto;text-align:center}
+.empty5 .cat{width:160px;height:160px;color:var(--cat)} .empty5 .cat svg{width:100%;height:100%}
+.empty5 .lock{width:72px;height:72px;color:var(--ash)}
+.empty5 .acts5{display:flex;gap:var(--sp3);flex-wrap:wrap;justify-content:center}
+.empty5 .hint{color:var(--ash)}
+.budrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp3);width:100%}
+.budleaf{display:grid;place-items:center;min-height:120px;border-radius:var(--r);border:2px dashed color-mix(in srgb,var(--m-leaf) 60%,transparent);background:color-mix(in srgb,var(--m-leaf) 6%,transparent)}
+.budleaf svg{width:56px;height:56px}
+.banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--sp4);align-items:center;padding:var(--sp4);width:100%;text-align:left}
+.banner .sealsm svg{width:48px;height:48px}
+.banner .v{display:grid;gap:var(--sp1)}
+/* sheets (the shell draws the sheet; its contents in v5's parts) */
 .sheet h2{margin:0 0 16px}
-.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.lk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;min-height:60px;padding:6px 10px 6px 6px;border:2px solid var(--line);background:var(--lift);color:var(--bone);cursor:pointer;text-align:left;font:600 16px/1.2 "Spectral SC",serif}
-.lk img{width:72px;aspect-ratio:16/9;object-fit:cover;display:block}
-.lk .ph{width:72px;aspect-ratio:16/9;display:grid;place-items:center;background:#000;color:var(--smoke)} .lk .ph svg{width:22px;height:22px}
-.lk.on{border-color:var(--act);box-shadow:0 0 14px var(--act-glow)}
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp3)}
+.lk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--sp3);align-items:center;min-height:60px;padding:4px 12px 4px 4px;border:0;border-radius:var(--r-s);color:var(--bone);cursor:pointer;text-align:left;font:600 16px/1.2 "Spectral SC",serif}
+.lk img{width:72px;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px}
+.lk .ph{width:72px;aspect-ratio:16/9;display:grid;place-items:center;background:#000;color:var(--smoke);border-radius:6px} .lk .ph svg{width:24px;height:24px}
+.lk.on{box-shadow:inset 0 0 0 2px var(--act),0 0 16px var(--act-glow)}
 .lk[disabled]{cursor:not-allowed;opacity:.45;filter:grayscale(1)}
-.lk small{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--ash);font:400 13px/1.2 "Lato",sans-serif} .lk small .lock{width:13px;height:13px}
-#brand .sheetfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:16px -28px calc(-24px - env(safe-area-inset-bottom));padding:12px 28px calc(14px + env(safe-area-inset-bottom));background:var(--panel-b);z-index:2}
-@media (max-width:760px){#brand .sheetfoot{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
-.sizes{display:flex;gap:8px;margin-top:18px} .sizes .btn{flex:1} .sizes .btn.on{color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
-.say{width:100%;min-height:96px;resize:vertical;padding:14px 16px;background:var(--a-well);color:var(--bone);border:2px solid var(--line-hi);font:400 20px/1.4 "Spectral",serif}
-.say:focus{outline:none;border-color:var(--act)}
+.lk small{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--ash);font:400 13px/1.2 "Lato",sans-serif} .lk small .lock{width:12px;height:12px}
+#brand .sheetfoot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:16px -28px calc(-24px - env(safe-area-inset-bottom));padding:12px 28px calc(16px + env(safe-area-inset-bottom));background:var(--panel-b);z-index:2}
+@media (max-width:760px){#brand .sheetfoot{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+.sizes{display:flex;gap:8px;margin-top:16px} .sizes .btn{flex:1} .sizes .btn.on{color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
+.say{width:100%;min-height:96px;resize:vertical;padding:12px 16px;border-radius:12px;background:var(--well,var(--a-well));color:var(--bone);border:0;box-shadow:inset 0 0 0 1.5px var(--line-hi),inset 0 2px 4px rgba(0,0,0,.35);font:400 20px/1.4 "Spectral",serif}
+.say:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act)}
 .sheetfoot{display:flex;justify-content:flex-end;margin-top:16px}
-.idea.nopic{min-height:0} .idea.nopic .ti{font-size:24px}
-.empty .hint{color:var(--ash);font:400 14px/1.3 "Josefin Sans",sans-serif}
-.steer{width:100%;min-height:48px;margin-top:12px;padding:0 14px;background:var(--a-well);color:var(--bone);border:0;border-bottom:2px solid var(--line);font:italic 400 17px/1 "Spectral",serif}
-.steer:focus{outline:none;border-color:var(--act)} .steer::placeholder{color:var(--smoke);opacity:1}
-.idea .tw{position:absolute;right:10px;top:10px;min-height:44px;padding:0 10px;font-size:13px;color:var(--smoke)} .idea .tw:hover{color:var(--bone)}
-#stitle{font:600 20px/1.25 "Spectral SC",serif;margin:0 0 4px}
+.steer{width:100%;min-height:48px;margin-top:12px;padding:0 16px;border-radius:12px;background:var(--well,var(--a-well));color:var(--bone);border:0;box-shadow:inset 0 0 0 1.5px var(--line-hi);font:italic 400 17px/1 "Spectral",serif}
+.steer:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act)} .steer::placeholder{color:var(--ash);opacity:1}
+#stitle{font:600 20px/1.25 "Spectral SC",serif;margin:0 0 4px;padding-right:48px}
+/* phone: the root as a strip, the open branch on a stem, its top leaf, the other branches folded below */
 @media (max-width:760px){
- #lookbtn{display:none} .deck .aside{display:flex;gap:4px}
- .hand3{grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:16px}
- .idea{min-height:0;padding:20px 18px 16px;gap:10px} .idea .ti{font-size:20px;-webkit-line-clamp:4}
- .idea:hover{transform:none}
+ #lookbtn{display:none}
+ .tree5{display:block;padding:var(--sp3) 0 var(--sp6)}
+ .boughs{display:none}
+ .roots .ref,.roots .colh{display:none}
+ .root:not(.me){grid-template-columns:120px minmax(0,1fr);align-items:center;padding:var(--sp2)}
+ .stem{display:block;position:relative;padding-left:var(--sp6);margin-top:var(--sp2)}
+ .stem::before{content:"";position:absolute;left:18px;top:-8px;bottom:var(--sp5);width:3px;border-radius:2px;background:linear-gradient(90deg,var(--m-hot) -60%,var(--m-wood) 40%,color-mix(in srgb,var(--m-wood) 60%,#000));box-shadow:2px 1px 3px rgba(0,0,0,.4)}
+ .openb{gap:var(--sp3)} .openb .colh{min-height:0;padding-top:var(--sp3)}
+ .lvs{grid-template-columns:minmax(0,1fr);gap:var(--sp4);padding-top:0}
+ .idea .lnode{left:-36px;top:var(--sp3);width:32px;height:32px} .idea .lnode svg{width:32px;height:32px}
+ .blist{margin-top:var(--sp3);gap:var(--sp2)}
+ .blist .colh,.blist .brow[aria-current=true]{display:none}
+ .brow{margin-left:calc(var(--sp6) * -1);grid-template-columns:32px minmax(0,1fr) auto;padding-left:0}
+ .brow .lf{width:32px;height:32px;margin-left:var(--sp1)} .brow .lf svg{width:32px;height:32px}
+ .foot5{margin-top:var(--sp4);display:flex;flex-wrap:wrap;gap:var(--sp2)}
+ .empty5{padding:var(--sp5) 0}
+ .empty5 .cat{width:120px;height:120px}
+ .banner{display:flex;flex-direction:column;align-items:center;gap:var(--sp3);text-align:center} .banner .v{justify-items:center}
+ .budleaf{min-height:72px} .budleaf svg{width:40px;height:40px}
  .looks{grid-template-columns:minmax(0,1fr)}
 }
-.kind.chain{color:var(--act)}
 </style></head>
 <body data-skin="nocturne" data-room="crossroads" data-title="Crossroads" data-back="altar.html" data-back-label="Altar">
-<main>
- <span class="ribbon">Ideas</span>
- <div class="hand3 wait" id="hand" role="list" aria-label="Ideas"></div>
- <button class="btn bare more" id="more" hidden>More ideas</button>
+<main class="v5">
+ <div class="tree5 wait" id="tree">
+  <section class="roots" id="roots"></section>
+  <div class="stem">
+   <section class="openb" id="openb"><div class="colh" id="openh"></div><div class="lvs" id="hand" role="list" aria-label="Ideas"></div></section>
+   <section class="blist" id="blist"></section>
+  </div>
+  <section class="foot5" id="foot"><button class="btn more" id="more" hidden>More ideas</button><button class="quiet" id="own" data-open="mine"><i data-ic="pen"></i>Your own</button><button class="quiet only-phone" data-open="brand">Look</button></section>
+ </div>
 </main>
-<div data-tools><button class="btn bare" id="lookbtn" data-open="brand">Look</button><button class="btn bare" id="setbtn">Settings</button></div>
-<footer class="deck"><div class="aside"><button class="btn bare" id="own" data-open="mine">Your own</button><button class="btn bare only-phone" data-open="brand">Look</button><button class="btn bare only-phone" data-set>Settings</button></div><button class="primary" id="go">Make</button></footer>
+<div data-tools><button class="btn" id="lookbtn" data-open="brand">Look</button></div>
 <section class="sheet" id="brand" hidden aria-label="Look">
  <h2 class="h2">Look</h2>
- <div class="looks" id="looks" role="radiogroup" aria-label="Look"></div>
+ <div class="looks v5" id="looks" role="radiogroup" aria-label="Look"></div>
  <div class="sizes" id="sizes" role="radiogroup" aria-label="Size"></div>
  <div id="lens"></div>
  <div class="sheetfoot"><button class="btn need" data-close>Done</button></div>
@@ -81,75 +161,162 @@ body{--focus-x:50%;--focus-y:40%}
  <input class="steer" id="steer" maxlength="200" autocomplete="off" aria-label="Steer" placeholder="told as the Tamil tradition tells it">
  <div class="sheetfoot"><button class="btn need" id="makesteer">Make</button></div>
 </section>
+<section class="sheet" id="whysheet" hidden aria-label="Why">
+ <h2 class="h2">Why</h2>
+ <div id="whybody"></div>
+ <div class="sheetfoot"><button class="btn need" data-close>Done</button></div>
+</section>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),esc=JUJU.esc,slug=Flow.ch();
 if(!slug){Flow.need('crossroads');return}
-let ch=null,page=0;
+let ch=null,page=0,branch=null,finding=false,failed=false;
+const phone=()=>innerWidth<761,per=()=>phone()?1:2;
 const kindName=k=>(ch.systems.find(s=>s.kind===k)||{}).name||'';
-const shown=()=>ch.ideas.slice(page*3,page*3+3);
-/* an idea card: its thumbnail when the Channels lane drew one; a locked one is greyed and says where it opens */
-const fallback=()=>ch.thumb||ch.avatar||'';
-/* only Juju's own thumbnail for this idea, else the channel's own picture; never one stand-in frame repeated on every card (Ambi, 26 Nov) */
-const pic=x=>x.thumb?`<img src="${esc(x.thumb)}" alt="">`:fallback()?`<img src="${esc(fallback())}" alt="">`:'';
-const card=(x,i)=>{const n=page*3+i,lk=x.locked||ch.locked,pc=pic(x);return `<button class="card idea${lk?' shut':''}${pc?'':' nopic'}" role="listitem" data-i="${n}" style="--n:${i}"${lk?' disabled aria-disabled="true"':''}>${pc?`<span class="pic">${pc}</span>`:''}<span class="kind${x.chain?' chain':''}" data-d>${x.chain?esc('Follows your hit · '+x.chain+'%'):esc(kindName(x.kind))}</span><span class="ti" data-d>${esc(x.title)}</span><span class="foot">${lk?`<span class="go dim">${Flow.lock}Opens in High Juju</span>`:`<span class="go">${Art.glyph('go')}Make</span><span class="btn bare tw" role="button" data-steer="${n}">Steer</span>`}</span></button>`};
+/* the branches: one per look the ideas wear (an idea that follows a hit is its own branch), in the order the ideas came */
+const keyOf=x=>x.chain?'chain':'k:'+(x.kind||'');
+const nameOf=k=>k==='chain'?'Follows your hit':kindName(k.slice(2))||'Ideas';
+function branches(){const m=new Map();ch.ideas.forEach((x,i)=>{const k=keyOf(x);if(!m.has(k))m.set(k,[]);m.get(k).push(i)});return [...m].map(([k,ix])=>({k,ix,name:nameOf(k)}))}
+const openB=()=>{const B=branches();return B.find(b=>b.k===branch)||B[0]||null};
+const shown=()=>{const b=openB();return b?b.ix.slice(page*per(),page*per()+per()):[]};
+/* the picture of a leaf: Juju's own thumbnail for the idea, else one of its look's real example stills (GET /api/tap/looks, examples[].thumb),
+   so a card never sits on a blank panel; the example is chosen by the leaf's place, so one still is not repeated down the branch (Ambi, 26 Nov) */
+let looks=[],left=null; /* left: the money left (GET /api/money), read with the channel */
+const usd=v=>'$'+Number(v).toFixed(2);
+const lookPic=(kind,i)=>{const L=looks.find(l=>l.kind===kind&&!l.locked&&(l.examples||[]).length);if(!L)return '';const e=L.examples[i%L.examples.length];return e&&e.thumb||''};
+const mins=()=>Flow.minutes(ch.minutes);
+/* the root: the first film the channel learned from (a real ref: its picture, title, channel), else the channel itself */
+function drawRoots(){const refs=(ch.refs||[]).filter(r=>r&&r.title);
+ const face=ch.avatar?`data-pic="${esc(ch.avatar)}"`:`data-seed="${esc(ch.handle||slug)}"`;
+ let h='';
+ if(refs.length){const r=refs[0];h+=`<div class="colh"><span class="meta">Rival</span></div><div class="root s1">${r.thumb?`<span class="pic"><img src="${esc(r.thumb)}" alt=""></span>`:''}<span class="v"><span class="ttl" data-d>${esc(r.title)}</span><span class="rmeta"><span class="stamp">Rival</span><span class="meta" data-d>${esc(r.channel||'')}${r.views?` · ${JUJU.n?JUJU.n(r.views):Number(r.views).toLocaleString('en')} views`:''}</span></span></span></div>`;
+  h+=refs.slice(1,3).map(x=>`<div class="ref s1">${x.thumb?`<span class="pic"><img src="${esc(x.thumb)}" alt=""></span>`:'<span></span>'}<span class="v"><span class="ttl" data-d>${esc(x.title)}</span><span class="meta" data-d>${esc(x.channel||'')}</span></span></div>`).join('')}
+ else h+=`<div class="root me s1"><span class="fc" data-a5="face" data-state="${ch.making?'pot':'live'}" ${face} data-size="72"></span><span class="v"><span class="ttl" data-d>${esc(ch.name||ch.handle||'')}</span><span class="meta" data-d>${esc(ch.niche||ch.look||'')}</span></span></div>`;
+ $('roots').innerHTML=h}
+function drawBranches(B,ob){
+ $('blist').innerHTML=B.length?`<div class="colh"><span class="meta">Ways to bend it</span></div>`+B.map(b=>{const on=ob&&b.k===ob.k;
+  const inner=`<span class="lf" data-a5="leaf" data-state="${on?'chosen':'grown'}" data-size="40"></span><span class="lb" data-d>${esc(b.name)}</span><span class="n" data-d>${b.ix.length}</span>`;
+  return on?`<div class="brow" aria-current="true">${inner}</div>`:`<button class="brow" data-br="${esc(b.k)}" aria-expanded="false">${inner}</button>`}).join(''):'';
+ $('openh').innerHTML=ob?`<h2 class="nm" data-d>${esc(ob.name)}</h2><span class="meta n" data-d>${ob.ix.length}</span>`:''}
+/* a leaf: its picture with the look it wears, its title, Steer, Make (the first open leaf carries the room's one main action, #go) */
+/* the price on a Make button is the most the film may cost (crossroads.json u2, u14; app.json R2): the worst case the hold and the
+  402 check use (sw.js, tap.rs), one figure on the button and in the confirm, never "about X, never more than Y" */
+const most=x=>x?(x.worst_usd??x.price_usd??null):null;
+/* Your own is made in the channel's first kind (sw.js and tap.rs POST /api/tap with no kind): its price is that kind's, from the ideas */
+const ownPrice=()=>{const k=(ch&&ch.kinds||[])[0],i=(ch&&ch.ideas||[]).find(x=>x.kind===k&&most(x)!=null);return i?{price_usd:i.price_usd,worst_usd:i.worst_usd}:null};
+const short=x=>x.price_usd!=null&&x.worst_usd!=null&&left!=null&&left<x.worst_usd;
+function leaf(n,k,goAt){const x=ch.ideas[n],lk=x.locked||ch.locked,p=x.thumb||lookPic(x.kind,n),top=k===0;
+ const kind=`<span class="tag look kind${x.chain?' chain':''}" data-d>${esc(x.chain?'Follows your hit · '+x.chain+'%':kindName(x.kind))}</span>`;
+ const make=lk?`<span class="shutw">${Flow.lock}Opens in High Juju</span>`:
+  /* the price is the idea's own (price_usd: the most the film may cost; worst_usd: its worst case), read from the one price table; with less
+     money left than the worst case the button says why and orders nothing (chart crossroads u2, u17) */
+  short(x)?`<div class="pgroup"><button class="btn" data-short="${n}" aria-disabled="true"><span class="lbl">Not enough money left</span><span class="cost"><span data-d>${usd(left)} left</span></span></button></div>`:
+  `<div class="pgroup"><button class="${n===goAt?'primary':'btn'}" ${n===goAt?'id="go" ':''}data-make="${n}"><span class="lbl">${most(x)!=null?'Make · '+usd(most(x)):'Make'}</span><span class="cost"><i data-ic="clock"></i><span data-d>${mins()} min</span></span></button></div>`;
+ return `<article class="leaf idea s1${top?' top':''}${lk?' shut':''}" role="listitem" data-i="${n}" style="--n:${k}"${lk?' aria-disabled="true"':''}>
+  <span class="lnode" data-a5="leaf" data-state="${top?'chosen':'grown'}" data-size="40"></span>
+  <div class="pic${p?'':' hollow'}">${p?`<img src="${esc(p)}" alt="">`:`<span class="mark" data-a5="sigil" data-seed="${esc(ch.handle||slug)}" data-size="64"></span>`}${kind}</div>
+  <div class="tline"><h3 class="nm ti" data-d>${esc(x.title)}</h3>${lk?'':`<button class="quiet sq tw" data-edit="${n}" aria-label="Edit the title" title="Edit the title"><i data-ic="pen"></i></button><button class="quiet why" data-why="${n}" aria-label="Why" title="Why">Why</button>`}</div>
+  <span class="grow"></span>${make}</article>`}
+const cat=()=>`<span class="cat" aria-hidden="true">${window.Art5&&Art5.cat?Art5.cat():''}</span>`;
+function emptyBlock(){
+ if(finding)return `<div class="empty5">${cat()}<h2 class="rm">Juju is finding ideas for this channel</h2><span class="hint">About a minute</span>
+  <div class="budrow"><div class="budleaf"><span data-a5="leaf" data-state="bud" data-size="56"></span></div><div class="budleaf"><span data-a5="leaf" data-state="bud" data-size="56"></span></div></div>
+  <span class="state work">Finding ideas</span></div>`;
+ const bad=failed?`<div class="banner s1"><span class="sealsm" data-a5="seal" data-state="red" data-size="48"></span><div class="v"><span class="nm" style="font-size:var(--f2)">No new ideas came back.</span></div><button class="btn" id="find" type="button"><i data-ic="refresh"></i>Try again</button></div>`:'';
+ return `<div class="empty5">${cat()}<h2 class="rm">No ideas yet</h2>${bad||'<div class="acts5"><button class="btn" id="find" type="button"><i data-ic="refresh"></i>Find ideas</button></div>'}</div>`}
+let goTo=null; /* what #go does when it is not on a leaf */
 function draw(){
- Flow.head(ch);if(!document.querySelector('.head .chan.pick'))Flow.switcher('crossroads',slug);const l=shown(),h=$('hand');
- if(ch.locked&&!l.length){h.innerHTML=`<div class="empty">${Flow.lock}<b data-d>${esc(ch.look||'')}</b><span>Opens in High Juju</span></div>`;$('go').textContent='Shelf';$('own').hidden=true}
- else if(ch.locked){h.innerHTML=l.map(card).join('');$('go').textContent='Shelf';$('own').hidden=true}
- /* a vessel with no look yet still shows the ideas Juju found for it: each idea carries its own look; with none, Find ideas or a look */
- else if(!ch.kinds.length&&!l.length){h.innerHTML=`<div class="empty">${Art.emblem('crossroads')}<b>${finding?'Juju is finding ideas for this channel':'No ideas yet'}</b>${finding?'<span class="hint">About a minute</span>':'<button class="btn need" id="find" type="button">Find ideas</button>'}</div>`;$('go').textContent='Pick a look';$('own').hidden=true}
- else if(!ch.kinds.length){h.innerHTML=l.map(card).join('');$('go').textContent='Make';$('own').hidden=true}
- /* no ideas yet: Juju looks for them on a tap (ju ideas, about a minute and a tenth of a cent), or the person writes their own */
- else if(!l.length){h.innerHTML=`<div class="empty">${Art.emblem('crossroads')}<b>${finding?'Juju is finding ideas for this channel':'No ideas yet'}</b>${finding?'<span class="hint">About a minute</span>':'<button class="btn need" id="find" type="button">Find ideas</button>'}</div>`;$('go').textContent='Your own'}
- else{h.innerHTML=l.map(card).join('');$('go').textContent='Make';$('own').hidden=false}
- $('more').hidden=ch.ideas.length<=3||ch.locked;
- h.classList.remove('wait');Kit.deal&&Kit.deal(h);drawBrand()}
+ {const o=ownPrice(),b=$('makeown');if(b)b.textContent=o?'Make my idea · '+usd(most(o)):'Make my idea'} /* crossroads.json u14 */
+ Flow.head(ch);if(!document.querySelector('.head .chan.pick'))Flow.switcher('crossroads',slug);
+ const B=branches(),ob=openB();if(ob)branch=ob.k;const l=shown(),h=$('hand');
+ drawRoots();drawBranches(B,ob);goTo=null;$('foot').querySelector('#go')?.remove();
+ const goAt=l.find(n=>!(ch.ideas[n].locked||ch.locked));
+ if(ch.locked&&!l.length){h.innerHTML=`<div class="empty5">${Flow.lock}<h2 class="rm" data-d>${esc(ch.look||'')}</h2><span class="hint">Opens in High Juju</span><button class="primary" id="go">Shelf</button></div>`;goTo='shelf';$('own').hidden=true}
+ else if(!l.length){
+  /* a vessel with no look yet and no ideas: Find ideas, or pick a look; with a look: Find ideas, or the person writes their own */
+  h.innerHTML=emptyBlock();const noLook=!ch.kinds.length;
+  h.firstElementChild.insertAdjacentHTML('beforeend',`<button class="primary" id="go">${noLook?'Pick a look':'Your own'}</button>`);goTo=noLook?'look':'own';$('own').hidden=true}
+ else{h.innerHTML=l.map((n,k)=>leaf(n,k,goAt)).join('');$('own').hidden=!!ch.locked||!ch.kinds.length}
+ if(ch.locked&&l.length&&!$('go')){$('foot').insertAdjacentHTML('afterbegin','<button class="primary" id="go">Shelf</button>');goTo='shelf'}
+ const all=ob?ob.ix.length:0;$('more').hidden=all<=per()||ch.locked;
+ $('tree').classList.remove('wait');Kit.deal&&Kit.deal(h);drawBrand();requestAnimationFrame(bough)}
+/* the boughs between root, branches and leaves (desktop) */
+function bough(){const t=$('tree');t.querySelector(':scope>.boughs')?.remove();if(phone())return;const R=t.getBoundingClientRect();
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','boughs');svg.setAttribute('aria-hidden','true');svg.setAttribute('width',R.width);svg.setAttribute('height',R.height);let d='';
+ const P=(e,s)=>{const r=e.getBoundingClientRect();return s==='r'?[r.right-R.left,r.top-R.top+Math.min(r.height/2,64)]:[r.left-R.left,r.top-R.top+r.height/2]};
+ const C=(a,b)=>{const mx=(a[0]+b[0])/2;return `M${a[0]} ${a[1]}C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`};
+ const root=t.querySelector('.root'),rows=[...t.querySelectorAll('.brow')],openRow=t.querySelector('.brow[aria-current=true]'),lvs=[...t.querySelectorAll('#hand>.idea')].filter(e=>e.offsetParent);
+ if(root&&rows.length){const rr=root.getBoundingClientRect(),x=rr.left-R.left+28,last=P(rows[rows.length-1],'l');d+=`M${x} ${rr.bottom-R.top}V${last[1]}`}
+ if(openRow&&lvs.length){const cs=lvs.map(l=>{const b=l.getBoundingClientRect();return [b.left-R.left+b.width/2,b.top-R.top-24]});const a=P(openRow,'r'),y=cs[0][1];
+  d+=`M${a[0]} ${a[1]}C${a[0]+48} ${a[1]} ${cs[0][0]-120} ${y} ${cs[0][0]-40} ${y}H${cs[cs.length-1][0]}`;cs.forEach(c=>{d+=`M${c[0]} ${y}V${c[1]+16}`})}
+ if(!d)return;svg.innerHTML=`<path class="b0" d="${d}" transform="translate(2 2)"/><path class="b1" d="${d}"/><path class="b2" d="${d}" transform="translate(-.8 -.8)"/>`;t.prepend(svg)}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>ch&&draw(),150)});
 function drawBrand(){
- $('looks').innerHTML=ch.systems.map(s=>`<button class="lk${s.id===ch.system?' on':''}" role="radio" aria-checked="${s.id===ch.system}" data-s="${esc(s.id)}"${s.locked?' disabled aria-disabled="true"':''}>${s.themes&&s.themes[0]?`<img src="/api/tap/themes/${esc(s.themes[0])}.jpg" alt="" onerror="this.outerHTML='<span class=ph></span>'">`:`<span class="ph">${s.locked?Flow.lock:''}</span>`}<span><span data-d>${esc(s.name)}</span>${s.locked?`<small>${Flow.lock}Opens in High Juju</small>`:''}</span></button>`).join('');
+ $('looks').innerHTML=ch.systems.map(s=>`<button class="lk s1${s.id===ch.system?' on':''}" role="radio" aria-checked="${s.id===ch.system}" data-s="${esc(s.id)}"${s.locked?' disabled aria-disabled="true"':''}>${s.themes&&s.themes[0]?`<img src="/api/tap/themes/${esc(s.themes[0])}.jpg" alt="" onerror="this.outerHTML='<span class=ph></span>'">`:`<span class="ph">${s.locked?Flow.lock:''}</span>`}<span><span data-d>${esc(s.name)}</span>${s.locked?`<small>${Flow.lock}Opens in High Juju</small>`:''}</span></button>`).join('');
  $('sizes').innerHTML=ch.sizes.map(h=>`<button class="btn${h===ch.export?' on':''}" role="radio" aria-checked="${h===ch.export}" data-h="${h}">${Flow.size(h)}</button>`).join('');
- /* the length sent to the film program as --minutes; with none set it makes 2 (lead, 26 Nov). 20 and 28 are long films, slower. */
- /* the channel's length, on its Look sheet and on the make sheet; every make sends it */
- const pick=x=>JUJU.patch('/api/tap/channels/'+slug,{minutes:x}).then(()=>{ch.minutes=x;drawBrand()}).catch(e=>JUJU.say($('lens'),e.say));
+ /* the channel's length, on its Look sheet and on the make sheet; every make sends it (lead, 26 Nov) */
+ const pick=x=>JUJU.patch('/api/tap/channels/'+slug,{minutes:x}).then(()=>{ch.minutes=x;drawBrand();draw()}).catch(e=>JUJU.say($('lens'),e.say));
  Flow.lenpick($('lens'),ch.minutes,pick);Flow.lenpick($('lens2'),ch.minutes,pick)}
-let finding=false;
-async function load(){ch=await JUJU.get('/api/tap/channels/'+slug);try{const I=await JUJU.get('/api/tap/channels/'+slug+'/ideas');if(I.running&&!finding){finding=true;watchIdeas()}}catch(e){}draw()}
+async function load(){ch=await JUJU.get('/api/tap/channels/'+slug);try{looks=(await JUJU.get('/api/tap/looks')).looks||[]}catch(e){}try{left=(await JUJU.get('/api/money')).left??null}catch(e){left=null}try{const I=await JUJU.get('/api/tap/channels/'+slug+'/ideas');failed=!!I.failed&&!I.running;if(I.running&&!finding){finding=true;watchIdeas()}}catch(e){}draw()}
 function watchIdeas(){JUJU.poll('/api/tap/channels/'+slug+'/ideas',I=>{if(!I.running){finding=false;load();return false}return true},{every:5000,fail:()=>{}})}
-document.addEventListener('click',e=>{const f=e.target.closest('#find');if(!f)return;JUJU.once(f,async()=>{await JUJU.post('/api/tap/channels/'+slug+'/ideas');finding=true;draw();watchIdeas()})});
-async function make(body,at){
+document.addEventListener('click',e=>{const f=e.target.closest('#find');if(!f)return;JUJU.once(f,async()=>{await JUJU.post('/api/tap/channels/'+slug+'/ideas');finding=true;failed=false;draw();watchIdeas()})});
+async function make(body,x){
  /* Ambi 26 Nov: say it starts a whole film, and that another one is already cooking, before anything starts */
- const fl=(await JUJU.get('/api/tap/films').catch(()=>({films:[]}))).films||[],mins=Flow.minutes(ch.minutes),busy=fl.filter(f=>f.state==='running').length,first=!fl.some(f=>f.state==='done'&&f.here);
+ const fl=(await JUJU.get('/api/tap/films').catch(()=>({films:[]}))).films||[],m=mins(),busy=fl.filter(f=>f.state==='running').length;
  const ok=await JUJU.confirm({title:'Make this film?',go:'Make it',stay:'Not now',lines:[{text:body.sentence||'',cls:'t'},
-  `About ${mins} minutes long. Juju writes it, voices it, draws the maps and cuts it, by itself.`,
-  `It takes about ${JUJU.makeMinutes(mins)} minutes and spends from the money set aside.`,
-  first?'The first film on this phone downloads about 600 MB of maps once. Use Wi-Fi.':null,
+  `About ${m} minutes long. Juju writes it, voices it, draws the maps and cuts it, by itself.`,
+  most(x)!=null?`It takes about ${JUJU.makeMinutes(m)} minutes and costs at most ${usd(most(x))}, the price on the button.`:`It takes about ${JUJU.makeMinutes(m)} minutes and spends from the money set aside.`,
   busy?{text:`${busy===1?'A film is':busy+' films are'} already being made. This one starts when ${busy===1?'it is':'they are'} done.`,cls:'warn'}:null]});
  if(!ok)return;
- const r=await JUJU.post('/api/tap',Object.assign({channel:slug,minutes:Flow.minutes(ch.minutes),test:Flow.TEST||undefined},body));Kit.finish($('go'),'Making it');const on=()=>JUJU.go('cauldron.html?ch='+slug+'&f='+encodeURIComponent(r.film));if(r.say){Kit.toast(r.say);setTimeout(on,2600)}else on();return r}
+ /* a dropped connection does not say whether Juju took the order: the words say so, and point to the Cauldron (never "sent" or "held" as a guess) */
+ /* a dropped connection does not say whether Juju took the order: the words say so, and point to the Cauldron (never "sent" or "held" as a guess) */
+ const r=await JUJU.post('/api/tap',Object.assign({channel:slug,minutes:m,test:Flow.TEST||undefined},body)).catch(e=>{
+  if(e.error==='offline')e.say='Not known if it was sent: the connection dropped before Juju answered. Check the Cauldron before you try again.';
+  else if(e.error==='slow')e.say='No answer from Juju in time, so it may or may not have gone. Check the Cauldron before you try again.';
+  throw e});if($('go'))Kit.finish($('go'),'Making it');const on=()=>JUJU.go('cauldron.html?ch='+slug+'&f='+encodeURIComponent(r.film));if(r.say){Kit.toast(r.say);setTimeout(on,2600)}else on();return r}
 let steering=null;
-/* Settings: back to the channel's whole New Vessel menu (looks, Absorb, Describe, Learn from a film), warned when films were made (Ambi 28 Nov) */
-document.addEventListener('click',e=>{if(!e.target.closest('#setbtn,[data-set]')||!slug)return;const go=()=>JUJU.go('new-vessel.html?v='+slug);
- const made=((ch&&ch.films)||0)||((ch&&ch.ready)||0);if(!made){go();return}
- JUJU.confirm({title:'Change this channel?',go:'Open settings',stay:'Not now',lines:[`It already made ${made} ${made===1?'film':'films'}.`,'What you change shapes the next films. The films already made stay as they are.']}).then(ok=>{if(ok)go()})});
-function makeIdea(i,btn,steer){const x=ch.ideas[i];if(!x)return;btn&&btn.classList.add('going');
- return JUJU.once(btn||$('go'),()=>make({kind:x.kind,sentence:x.sentence,theme:x.theme,steer:steer||undefined}),{at:$('go'),done:()=>{btn&&btn.classList.remove('going')}})}
-$('hand').addEventListener('click',e=>{const t=e.target.closest('[data-steer]');if(t){e.stopPropagation();steering=+t.dataset.steer;$('stitle').textContent=ch.ideas[steering].title;$('steer').value='';Kit.sheet('steerer').open();setTimeout(()=>$('steer').focus(),60);return}
- const b=e.target.closest('[data-i]');if(b)makeIdea(+b.dataset.i,b)});
-$('makesteer').addEventListener('click',()=>{if(steering==null)return;makeIdea(steering,$('makesteer'),$('steer').value.trim())});
+/* no Settings on the Crossroads: the Vessel owns them (crossroads.json, desktop/phone note 8; resweep r2-2 fault 8) */
+/* u10 Why: the root the leaf was bent from (its first real ref, stamped Rival) with its views; the channel's own usual is not measured yet */
+function showWhy(n){const x=ch.ideas[n],ref=(ch.refs||[]).find(r=>r&&r.title);if(!x)return;
+ $('whybody').innerHTML=ref?`<div class="root s1">${ref.thumb?`<span class="pic"><img src="${esc(ref.thumb)}" alt=""></span>`:''}<span class="v"><span class="ttl" data-d>${esc(ref.title)}</span><span class="rmeta"><span class="stamp">Rival</span><span class="meta" data-d>${esc(ref.channel||'')}${ref.views?` · ${Number(ref.views).toLocaleString('en')} views`:''}</span></span></span></div><p class="hint">Bent from this film into <span data-d>${esc(x.title)}</span>. Its views against its channel's usual are not measured yet.</p>`
+  :`<p class="hint">Juju bent this one from the channel itself: there is no film to show.</p>`;
+ Kit.sheet('whysheet').open()}
+function makeIdea(i,card,steer,at,sentence){const x=ch.ideas[i];if(!x)return;card&&card.classList.add('going');
+ /* Not now, the ×, the veil or Escape answer no order: the card is dimmed only while a film is really being sent (28 Nov) */
+ return JUJU.once(at||card,()=>make({kind:x.kind,sentence:sentence||x.sentence,theme:x.theme,steer:steer||undefined},x),{at:at||card,done:()=>{card&&card.classList.remove('going')}})
+  .then(r=>{if(!r&&card&&!card.dataset.sending)card.classList.remove('going');return r})}
+$('hand').addEventListener('click',e=>{const wy=e.target.closest('[data-why]');if(wy){e.stopPropagation();showWhy(+wy.dataset.why);return}
+ /* the pencil on a leaf is Edit (crossroads.json u5): the title becomes a text box, nothing saved, the price unchanged (resweep r2-2 fault 6) */
+ const t=e.target.closest('[data-edit]');if(t){e.stopPropagation();editTitle(t.closest('.idea[data-i]'));return}
+ if(e.target.closest('#go,#find,.empty5'))return;
+ const sh=e.target.closest('[data-short]');if(sh){const x=ch.ideas[+sh.dataset.short];JUJU.say(sh,`Only ${usd(left)} is left. This film may cost up to ${usd(x.worst_usd)}.`);return}
+ /* only the leaf's own Make orders (chart crossroads u2); a tap on the title opens the title to edit (u5), never an order */
+ const ti=e.target.closest('.idea .ti');if(ti){editTitle(ti.closest('.idea[data-i]'));return}
+ const mk=e.target.closest('[data-make]');if(!mk)return;const b=mk.closest('.idea[data-i]');if(!b||b.classList.contains('shut'))return;makeIdea(+b.dataset.i,b,undefined,mk)});
+/* u5: the title becomes a text box with the same words; Go orders the edited title word for word; nothing is saved until Go */
+function editTitle(card){if(!card||card.classList.contains('shut')||card.querySelector('.tedit'))return;const i=+card.dataset.i,x=ch.ideas[i],h=card.querySelector('.tline');if(!x||!h)return;
+ const box=document.createElement('input');box.className='steer tedit';box.maxLength=200;box.autocomplete='off';box.value=x.title||'';box.setAttribute('aria-label','Title');
+ const go=document.createElement('button');go.type='button';go.className='primary tgo';go.innerHTML=`<span class="lbl">${most(x)!=null?'Go · '+usd(most(x)):'Go'}</span>`; /* u5/u6: Go · <price>, the same most as the leaf's Make */
+ const row=document.createElement('div');row.className='tedit-row';row.append(box,go);h.replaceWith(row);box.focus();box.select(); /* the whole title line becomes the box, so it has the card's width */
+ const back=()=>{if(row.isConnected)row.replaceWith(h)};
+ box.addEventListener('keydown',k=>{if(k.key==='Escape'){k.preventDefault();back()}if(k.key==='Enter'){k.preventDefault();go.click()}});
+ go.addEventListener('click',()=>{const s=box.value.trim();if(s.length<3){JUJU.say(go,'One sentence');box.focus();return}makeIdea(i,card,undefined,go,s)})}
+$('blist').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;Kit.press&&Kit.press(b);branch=b.dataset.br;page=0;draw()});
+$('makesteer').addEventListener('click',()=>{if(steering==null)return;makeIdea(steering,$('hand').querySelector(`.idea[data-i="${steering}"]`),$('steer').value.trim(),$('makesteer'))});
 $('steer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('makesteer').click()}});
-$('go').addEventListener('click',()=>{
- if(ch.locked)return JUJU.go('shelf.html?ch='+slug);
- if(!ch.kinds.length)return Kit.sheet('brand').open();
- const l=shown();if(!l.length)return Kit.sheet('mine').open();
- makeIdea(page*3,$('hand').querySelector('[data-i]'))});
-$('more').addEventListener('click',()=>{page=(page+1)%Math.ceil(ch.ideas.length/3);draw()});
+document.addEventListener('click',e=>{const g=e.target.closest('#go');if(!g||!ch)return;
+ if(goTo==='shelf'||ch.locked)return JUJU.go('shelf.html?ch='+slug);
+ if(goTo==='look')return Kit.sheet('brand').open();
+ if(goTo==='own')return Kit.sheet('mine').open();
+ const card=g.closest('.idea[data-i]');if(card)makeIdea(+card.dataset.i,card,undefined,g)});
+$('more').addEventListener('click',()=>{const b=openB();if(!b)return;page=(page+1)%Math.ceil(b.ix.length/per());draw()});
 $('looks').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;Kit.press(b);
- JUJU.once(b,async()=>{await JUJU.patch('/api/tap/channels/'+slug,{system:b.dataset.s});page=0;await load()})});
+ JUJU.once(b,async()=>{await JUJU.patch('/api/tap/channels/'+slug,{system:b.dataset.s});page=0;branch=null;await load()})});
 $('sizes').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;Kit.press(b);
  JUJU.once(b,async()=>{await JUJU.patch('/api/tap/channels/'+slug,{export:+b.dataset.h});await load()})});
 $('makeown').addEventListener('click',()=>{const s=$('say').value.trim();if(s.length<3){JUJU.say($('makeown'),'One sentence');$('say').focus();return}
- JUJU.once($('makeown'),()=>make({sentence:s,steer:$('ownsteer').value.trim()||undefined}))});
-JUJU.ready(()=>{load().catch(e=>{$('hand').classList.remove('wait');JUJU.say($('go'),e.say)});JUJU.money&&JUJU.money()});
+ JUJU.once($('makeown'),()=>make({sentence:s,steer:$('ownsteer').value.trim()||undefined},ownPrice()))});
+JUJU.ready(()=>{load().catch(e=>{$('tree').classList.remove('wait');JUJU.say($('own'),e.say)});JUJU.money&&JUJU.money()});
 })();
 </script>
 </body></html>

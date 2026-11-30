@@ -1,32 +1,39 @@
 <!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · The Gate</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script>
 <style>
-/* Room layout only; every colour is a kit token. The PIN row is four circles in the page itself: no code adds one. */
+/* The Gate, 0.5 (mockups/v5 shell and kit5 parts): medallion faces to pick, a carved keypad card, the cat in its arch. Every colour is a kit token;
+   layout here only. The PIN row is four sockets in the page itself: no code adds one. Hooks the journeys press are unchanged (#pin, #say, #lab, #keys, #enter, #door, .people .row). */
 body[data-room="gate"] .rail .door,body[data-room="gate"] .rail .who,body[data-room="gate"] .chip.tank{display:none}
 .floor{display:grid;grid-template-columns:minmax(0,472px) minmax(0,400px);grid-template-rows:auto auto;justify-content:center;align-content:center;gap:32px 88px}
 .crown{grid-column:1;justify-self:center;color:var(--bone)}
-.lock{grid-column:1;grid-row:2;display:grid;gap:16px;align-content:start}
+.lock{grid-column:1;grid-row:2;display:grid;gap:16px;align-content:start;position:relative;padding:24px}
+.lock .cn{position:absolute;width:30px;height:30px;pointer-events:none;z-index:2;background:var(--frame);-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%}
+.lock .cn.tl{top:-1px;left:-1px}.lock .cn.tr{top:-1px;right:-1px;transform:scaleX(-1)}.lock .cn.bl{bottom:-1px;left:-1px;transform:scaleY(-1)}.lock .cn.br{bottom:-1px;right:-1px;transform:scale(-1)}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.people .row{grid-template-columns:48px 1fr;min-height:64px;padding:8px;-webkit-mask:none;mask:none}
+.people .row{grid-template-columns:72px 1fr;min-height:88px;padding:8px 12px;-webkit-mask:none;mask:none;border-radius:12px}
 .people .row:hover{transform:none}
-.people .row .tile{width:48px;height:48px;font:600 20px/1 "Spectral SC",serif;color:var(--bone)}
-.people .row.on .tile{color:var(--act)}
+body[data-room="gate"] .row::before{width:0;background:none} /* the lit ring (.row.on) marks the pick; kit2's side stripe is collapsed on this room only */
+.people .row .tile{width:72px;height:72px;display:grid;place-items:center}
+.people .row .tile svg.a5{display:block;width:72px;height:72px}
+.people .row .name{font:600 20px/1.1 "Spectral SC",serif;color:var(--bone);letter-spacing:.03em}
+.people .row.on{box-shadow:inset 0 0 0 2px var(--act),inset 12px 16px 24px rgba(0,0,0,.4)}
+.people .row.on .name{color:var(--act)}
 .set{display:grid;gap:16px;justify-items:center;padding:8px 0}
-.set .lab{min-height:16px}
+.set .lab{min-height:16px;font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
 .pin{display:flex;gap:24px;justify-content:center}
-.pin i{width:32px;height:32px;border-radius:50%;border:3px solid var(--smoke);background:var(--a-well);transition:background .12s,border-color .12s,box-shadow .12s}
+.pin i{width:32px;height:32px;border-radius:50%;border:3px solid var(--smoke);background:var(--a-well);box-shadow:inset 0 3px 6px rgba(0,0,0,.5);transition:background .12s,border-color .12s,box-shadow .12s}
 .pin i.full{background:var(--bone);border-color:var(--bone)}
 .pin.good i{background:var(--act);border-color:var(--act);box-shadow:0 0 16px var(--act-glow)}
 .pin.bad i{background:var(--stop);border-color:var(--stop)}
 .pin.bad{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.line{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;margin:0}
+.line{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;margin:0;text-align:center}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .keys .btn{min-height:56px;font:600 24px/1 "Spectral SC",serif;letter-spacing:0;padding:0 0 3px}
 .keys .btn.word{font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.1em}
-.keys .btn[disabled]{opacity:.45}
+.keys .btn[disabled]{color:var(--ash)}
 #say .hint{color:var(--ash)}
-.primary.off{opacity:.38;filter:grayscale(1);box-shadow:none;cursor:not-allowed}
+.primary.off{filter:grayscale(1);box-shadow:none;cursor:not-allowed}
 .primary.off::before,.primary.off::after{opacity:.3}
 .arch{grid-column:2;grid-row:2;display:grid;grid-template-rows:1fr auto;justify-items:center}
 .arch .niche{width:100%;--arch:200px;--cw:248px}
@@ -45,20 +52,24 @@ body[data-room="gate"] .rail .door,body[data-room="gate"] .rail .who,body[data-r
   .arch{order:-1}
   .arch .niche{width:144px;height:104px;--arch:72px;--cw:80px}
   .arch .ledge{width:176px;height:16px}
-  .lock.panel{padding:24px 16px 16px}
+  .lock{padding:24px 16px 16px}
   /* all twelve keys and Enter on one 390x844 screen: the deck's height kept free below, the keypad tighter (lead, 26 Nov) */
   body[data-room="gate"] .main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .floor{gap:12px} .arch .niche{width:120px;height:84px;--arch:60px;--cw:66px} .arch .ledge{width:150px;height:12px}
-  .lock.panel{padding:18px 14px 12px} .keys{gap:6px} .keys .btn{min-height:46px;font-size:22px}
+  .lock{padding:12px 14px 8px} .keys{gap:8px} .keys .btn{min-height:56px;font-size:22px}
+  .people .row{grid-template-columns:56px 1fr;min-height:64px;padding:6px 8px}
+  .people .row .tile{width:56px;height:56px} .people .row .tile svg.a5{width:56px;height:56px}
+  .people .row .name{font-size:17px}
 }
 </style></head>
 <body data-skin="nocturne" data-room="gate" data-mark="gate" data-title="The Gate">
-<main>
+<main class="v5" data-main="pick">
  <h2 class="crown" aria-label="Juju">JUJU</h2>
- <section class="lock panel focus" data-frame="crest">
+ <section class="lock s2 focus" data-frame="crest">
+  <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
   <div class="people" role="group" aria-label="Who is here">
-   <button class="row on" data-who="ambi" aria-pressed="true"><span class="tile">A</span><b class="name">Ambi</b></button>
-   <button class="row" data-who="mumu" aria-pressed="false"><span class="tile">M</span><b class="name">Mumu</b></button>
+   <button class="row on" data-who="ambi" aria-pressed="true"><span class="tile"><span data-a5="face" data-state="asleep" data-seed="@ambi" data-size="72"></span></span><b class="name">Ambi</b></button>
+   <button class="row" data-who="mumu" aria-pressed="false"><span class="tile"><span data-a5="face" data-state="asleep" data-seed="@mumu" data-size="72"></span></span><b class="name">Mumu</b></button>
   </div>
   <div class="set"><span class="lab" id="lab"></span>
    <div class="pin" id="pin" role="img" aria-label="PIN, 0 of 4"><i></i><i></i><i></i><i></i></div></div>
@@ -74,37 +85,37 @@ body[data-room="gate"] .rail .door,body[data-room="gate"] .rail .who,body[data-r
 const $=id=>document.getElementById(id);
 const CORE=['make','shelf','altar','crossroads','cauldron','pact','conjuring','spell-strip','publish-kit'];
 /* sess: the server's answer or null. first: the new PIN while it is typed again. bad: the refusal's words. */
-let sess=null,dead=null,who='ambi',typed='',first='',busy=false,bad='',until={},clock=null;
+let sess=null,dead=null,who=null,typed='',first='',busy=false,bad='',until={},clock=null;
 /* where to after the Gate: only a core room of this app */
-const next=()=>{try{const u=new URL(JUJU.param('next')||'',location.href),m=u.pathname.match(/^\/r2\/([a-z-]+)\.html$/);if(u.origin===location.origin&&m&&CORE.includes(m[1]))return u.pathname+u.search}catch(e){}return 'altar.html'};
+const next=()=>{try{const u=new URL(JUJU.param('next')||'',location.href),m=u.pathname.match(/^(?:\/[A-Za-z0-9_-]+)*\/r2\/([a-z-]+)\.html$/);if(u.origin===location.origin&&m&&CORE.includes(m[1]))return u.pathname+u.search}catch(e){}return 'altar.html'};
 const me=()=>sess&&(sess.people||[]).find(p=>p.id===who);
 const left=()=>Math.max(0,Math.ceil(((until[who]||0)-Date.now())/1000));
 /* off | mac | set | again | wait | enter */
 /* the setup code field the web app and the APK add (phone.js) while a first PIN is set through the Door */
 const code=()=>document.getElementById('jujuCode');
-const mode=()=>{const p=me();if(!p)return 'off';if(p.pin==='none')return sess.here==='mac'||code()?(first?'again':'set'):'mac';return left()?'wait':'enter'};
+const mode=()=>{if(!who)return 'pick';const p=me();if(!p)return 'off';if(p.pin==='none')return sess.here==='mac'||code()?(first?'again':'set'):'mac';return left()?'wait':'enter'};
 /* the next step in plain words, for every state (Ambi could not tell what the Gate wanted, 26 Nov) */
-const next_step=m=>m==='set'?(code()&&!code().value.trim()?'Type the setup code Ambi gave you':typed.length<4?'Tap 4 numbers for your new PIN':'')
+const next_step=m=>m==='set'?(busy?'Setting your PIN':code()&&!code().value.trim()?'Type the setup code Ambi gave you':typed.length<4?'Tap 4 numbers for your new PIN':'')
  :m==='again'?'Tap the same 4 again':m==='enter'?(typed.length<4?'Tap your 4 numbers':''):m==='mac'?'Set your PIN on the Mac first':'';
 /* a refusal in plain words */
-const plain=e=>/match|not the same/i.test(e.say||'')||e.error==='mismatch'?"Those didn't match, start again":/code/i.test(e.error||'')||/code/i.test(e.say||'')?'Wrong code':e.say||'Failed';
+const plain=e=>/match|not the same/i.test(e.say||'')||e.error==='mismatch'?"Those didn't match, start again":/no setup code|not set/i.test((e.error||'')+' '+(e.say||''))?'Ambi has not set the setup code yet. Ask Ambi to set it, then try again':/code/i.test(e.error||'')||/code/i.test(e.say||'')?'Wrong setup code. Check it with Ambi and type it again':e.say||'Failed';
 const open=()=>['set','again','enter'].includes(mode())&&!busy;
 
 function draw(){
  const m=mode(),pin=$('pin'),say=$('say'),enter=$('enter');
  [...pin.children].forEach((c,i)=>c.classList.toggle('full',i<typed.length));
  pin.setAttribute('aria-label','PIN, '+typed.length+' of 4');
- $('lab').textContent=m==='set'?'New PIN':m==='again'?'Again':'';
+ $('lab').textContent=m==='pick'?'Who is it?':m==='set'?'Choose 4 numbers':m==='again'?'Once more':m==='enter'?'Your 4 numbers':'';
  document.querySelectorAll('.people .row').forEach(r=>{const on=r.dataset.who===who;r.classList.toggle('on',on);r.setAttribute('aria-pressed',on)});
  document.querySelectorAll('#keys .btn').forEach(b=>b.disabled=!open());
- if(m==='wait')say.innerHTML=`<span class="say need">Wait</span> <b class="say need num" data-d>${left()}</b>`;
+ if(m==='wait')say.innerHTML=`<span class="say need">Locked for</span> <b class="say need num" data-d>${Math.floor(left()/60)}:${String(left()%60).padStart(2,'0')}</b>`;
  else if(m==='mac')say.innerHTML='<span class="say need">Mac only</span>';
  else{const t=dead||bad||next_step(m);say.innerHTML=t?`<span class="say ${dead||bad?'stop':'hint'}"></span>`:'';if(say.firstChild)say.firstChild.textContent=t}
  const retry=m==='off'&&dead;
  enter.textContent=retry?'Try again':'Enter';
  /* while the digits are on their way Enter stays lit: the kit's busy light, and api.js takes no second press */
  /* Enter never looks pressable while it cannot go; a press then says the next step instead of doing nothing */
- const can=retry||typed.length===4&&(m==='enter'||m==='again')&&!pin.classList.contains('bad');
+ const can=retry||typed.length===4&&(m==='enter'||m==='again'||m==='set')&&!pin.classList.contains('bad'); /* set too: after Offline the four new digits are sent again */
  enter.disabled=false;enter.classList.toggle('off',!can);enter.setAttribute('aria-disabled',String(!can));
 }
 /* the waits count down by themselves, whoever is picked; at nothing the keys come back */
@@ -114,6 +125,8 @@ async function load(){
  try{const s=await JUJU.get('/api/session');
   if(s.who){JUJU.go(next());return}
   sess=s;dead=null;(s.people||[]).forEach(p=>{until[p.id]=p.wait_s?Date.now()+p.wait_s*1000:0});
+  /* the names come from the Door's own people list (the chart's data_shown), not from the page */
+  document.querySelectorAll('.people .row').forEach(r=>{const p=(s.people||[]).find(x=>x.id===r.dataset.who);if(p&&p.name)r.querySelector('.name').textContent=p.name});
   if(Object.values(until).some(Boolean))tick()}
  catch(e){sess=null;dead=e.say||'Failed'}
  draw()}
@@ -126,7 +139,7 @@ function send(){
  if(busy||typed.length!==4)return;
  const m=mode();
  if(m==='set'&&code()&&code().value.trim().length<8){bad='Type the setup code first';typed='';draw();code().focus();return}
- if(m==='set'){first=typed;busy=true;draw();JUJU.once($('enter'),()=>JUJU.post('/api/session/pin',{who,pin:typed,again:typed}),{done:e=>{refused(e);return true}}).then(a=>{if(a&&a.who)welcome()});return} /* Ambi 26 Nov: one PIN entry, not two */
+ if(m==='set'){busy=true;draw();JUJU.once($('enter'),()=>JUJU.post('/api/session/pin',{who,pin:typed,again:typed}),{done:e=>{refused(e);return true}}).then(a=>{if(a&&a.who)welcome()});return} /* Ambi 26 Nov: one PIN entry, not two */
  if(m!=='again'&&m!=='enter')return;
  busy=true;draw();
  JUJU.once($('enter'),()=>m==='again'?JUJU.post('/api/session/pin',{who,pin:first,again:typed}):JUJU.post('/api/session',{who,pin:typed}),{done:e=>{refused(e);return true}})
@@ -139,7 +152,8 @@ function refused(e){
  const pin=$('pin');pin.classList.add('bad');bad=plain(e);draw();
  setTimeout(async()=>{
   pin.classList.remove('bad');typed='';first='';busy=false;
-  if(e.error==='wait'){until[who]=Date.now()+(e.wait_s||60)*1000;bad='';tick()}
+  /* the Door's PIN lock (apps/door/src/space.js:190): 429 locked with no wait_s is the 15-minute lock (rules.js LIMITS.lockMs) */
+  if(e.error==='wait'||e.error==='locked'){until[who]=Date.now()+(e.wait_s||(e.error==='locked'?900:60))*1000;bad='';tick()}
   if(['no_pin','already_set','mac_only'].includes(e.error)){const b=bad;await load();bad=b}
   draw()},480)}
 
@@ -148,7 +162,7 @@ JUJU.ready(()=>{
   `<button class="btn word" data-k="clear">Clear</button><button class="btn" data-k="0">0</button><button class="btn word" data-k="del" aria-label="Delete one">${Art.glyph('back')}</button>`;
  $('keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;k==='del'?back():k==='clear'?clear():digit(k)});
  document.querySelectorAll('.people .row').forEach(r=>r.addEventListener('click',()=>{if(busy)return;who=r.dataset.who;typed='';first='';bad='';Kit.press(r);draw()}));
- document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;if(/^[0-9]$/.test(e.key))digit(e.key);else if(e.key==='Backspace')back();else if(e.key==='Enter'&&!e.target.closest('button'))send()});
+ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(/^[0-9]$/.test(e.key))digit(e.key);else if(e.key==='Backspace')back();else if(e.key==='Enter'&&!e.target.closest('button'))send()});
  $('enter').addEventListener('click',()=>{if($('enter').classList.contains('off')){if(bad||dead)return;const m=mode(),t=next_step(m)||(m==='set'?'Tap 4 numbers for your new PIN':'');bad='';draw();const sy=$('say');if(t){sy.innerHTML='<span class="say need"></span>';sy.firstChild.textContent=t;sy.firstChild.animate([{opacity:.3},{opacity:1}],{duration:300})}return}
   if(!sess)JUJU.once($('enter'),load);else send()});
  /* the code field, when the web app or the APK adds it, moves the words on as it is typed */

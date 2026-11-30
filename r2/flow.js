@@ -4,14 +4,22 @@
 const esc=s=>JUJU.esc(s),ok=s=>/^[a-z0-9-]{1,47}$/.test(s||'');
 const F=window.Flow={};
 {const st=document.createElement('style');st.textContent=`@media (max-width:760px){
- .head{gap:8px} .head .seal-mark{display:none} .head .back{display:none}
+ .head{gap:8px} .head .seal-mark:not(.hface){display:none} .head .back{display:none}
  .head .title{white-space:nowrap;font-size:21px} .head .place{min-width:0;flex:1 1 auto}
- .head .chan{white-space:normal;font-size:11px;line-height:1.25;letter-spacing:.08em}
+ .head .chan{white-space:normal;font-size:12px;line-height:1.25;letter-spacing:.08em}
  .head .tools{gap:6px;flex:none} .chip.mode{white-space:nowrap;height:40px;min-width:0;padding:0 8px;font-size:12px}
  .chip.tank{white-space:nowrap;flex:none;height:40px;padding:0 8px}
  .deck .aside .phone-off{display:none}}`;document.head.append(st)}
 /* the channel in hand: ?ch=, else the last one opened */
-F.ch=()=>{let c=JUJU.param('ch');try{if(ok(c))localStorage.setItem('juju.ch',c);else c=localStorage.getItem('juju.ch')}catch(e){}return ok(c)?c:''};
+/* a ?ch= is kept as the channel in hand only once the Door knows it; an unknown one (404) is dropped from this device and from
+   every door, and the room says so (fixes.json shell r1-6: ?ch=nope-slug was kept and carried by every door, the room said nothing) */
+let asked='';
+const known=c=>JUJU.get('/api/tap/channels/'+encodeURIComponent(c)).then(()=>{try{localStorage.setItem('juju.ch',c)}catch(e){}},e=>{if(e.status!==404)return;
+ try{if(localStorage.getItem('juju.ch')===c)localStorage.removeItem('juju.ch')}catch(x){}
+ JUJU.ready(()=>{document.querySelectorAll('a.door[href*="ch="]').forEach(a=>{const u=new URL(a.href,location.href);u.searchParams.delete('ch');a.setAttribute('href',u.pathname.split('/').pop()+u.search)});
+  if(document.getElementById('nochan'))return;const m=document.querySelector('main')||document.querySelector('.deck')||document.body;
+  m.insertAdjacentHTML('afterbegin','<p id="nochan" role="alert" style="margin:0 0 12px;padding:12px 16px;border:2px solid var(--need);background:var(--lift);color:var(--bone);font:600 17px/1.3 \'Josefin Sans\',sans-serif">That channel is not here. <a href="altar.html" style="color:var(--act)">Altar</a></p>')})});
+F.ch=()=>{let c=JUJU.param('ch');if(ok(c)){if(asked!==c){asked=c;known(c)}return c}try{c=localStorage.getItem('juju.ch')}catch(e){}return ok(c)?c:''};
 F.lock='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1.5c.8 0 1.5.7 1.5 1.5v9c0 .8-.7 1.5-1.5 1.5h-13C4.7 22 4 21.3 4 20.5v-9C4 10.7 4.7 10 5.5 10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/></svg>';
 F.clock=s=>s==null?'':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 F.size=h=>h===1440?'2K':h?h+'p':'';
@@ -26,9 +34,14 @@ F.lazy=root=>{if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isInte
 /* Every door opens at any time (Ambi, 26 Nov, ADR 0027 item 73: "what's the point of the menu then"). A room with no channel
    in hand opens the last one used, or the first; Cauldron alone may show every channel. */
 F.first=async()=>{try{const a=await JUJU.get('/api/tap/channels');return (a.channels[0]||{}).slug||''}catch(e){return ''}};
-F.need=room=>{F.first().then(c=>location.replace(c?room+'.html?ch='+c:'altar.html'))};
+/* with no channel at all the room stays and shows its empty state with New vessel (fixes.json shell r1-1/r1-6/r1-9: the Shelf
+   jumped to the Altar after 1.5-2 s with no word) */
+const EMPTY={shelf:'No finished films yet'};
+F.need=room=>{F.first().then(c=>{if(c){location.replace(room+'.html?ch='+c);return}
+ JUJU.ready(()=>{const at=document.getElementById('feed')||document.querySelector('main')||document.body;at.classList.remove('wait');
+  at.innerHTML=`<section class="shempty s1" data-part="empty"><h2 class="nm">${EMPTY[room]||'No channel yet'}</h2><a class="btn" href="new-vessel.html">New vessel</a></section>`})})};
 /* the channel switcher: the channel's name in the head opens a list of every channel; a pick opens this room on it */
-const SW=document.createElement('style');SW.textContent=`.head .chan.pick{cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:4px 0;display:inline-flex;align-items:center;gap:6px;text-align:left}
+const SW=document.createElement('style');SW.textContent=`.head .chan.pick{cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:4px 0;display:inline-flex;align-items:center;gap:8px;text-align:left}
 .head .chan.pick::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.7}
 #chsw .rows{display:grid;gap:8px} #chsw a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:56px;padding:6px 12px;border:2px solid var(--line);background:var(--lift);color:var(--bone);text-decoration:none;font:600 17px/1.2 "Spectral SC",serif}
 #chsw a.on{border-color:var(--act)} #chsw a img,#chsw a .e{width:40px;height:40px;border-radius:50%;object-fit:cover} #chsw a .e svg{width:40px;height:40px}`;document.head.append(SW);
@@ -44,7 +57,7 @@ F.switcher=(room,cur,all)=>{const c=document.querySelector('.head .chan');if(!c)
    The server runs ju mend <film> --file <words> (contract: juju-maps/make/CONTRACT.md); "Use this one" runs the same words again with --apply. */
 const MEND_BUILT=true;
 const TC=document.createElement('style');TC.textContent=`.tell-tab{position:fixed;right:0;top:50%;z-index:33;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 10px;border:2px solid var(--act);border-right:0;background:var(--card);color:var(--act);font:600 15px/1 "Spectral SC",serif;letter-spacing:.08em;cursor:pointer}
-.tell{position:fixed;right:0;top:0;bottom:0;z-index:34;width:min(360px,100%);display:flex;flex-direction:column;gap:12px;padding:24px 20px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--panel-a),var(--panel-b));border-left:2px solid var(--line-hi);color:var(--bone);animation:tellin .22s cubic-bezier(.2,.9,.25,1.05)}
+.tell{position:fixed;right:0;top:0;bottom:0;z-index:34;width:min(360px,100%);display:flex;flex-direction:column;gap:12px;padding:24px 20px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--panel-a),var(--panel-b));border-left:2px solid var(--line-hi);color:var(--bone);animation:tellin .22s cubic-bezier(.16,1,.3,1)}
 @keyframes tellin{from{transform:translateX(100%)}to{transform:none}}
 .tell h3{font:600 22px/1.15 "Spectral SC",serif;padding-right:48px} .tell .x{position:absolute;right:10px;top:12px;width:44px;height:44px;font:400 28px/1 "Lato",sans-serif;color:var(--bone)}
 .tell .log{flex:1;overflow:auto;display:grid;align-content:start;gap:10px;font:400 15px/1.4 "Lato",sans-serif}
@@ -75,8 +88,11 @@ F.tell=(sheetId,film)=>{let tab=document.querySelector('.tell-tab'),box=document
   box.addEventListener('click',e=>{const u=e.target.closest('[data-use]');if(!u||!F.tell.film)return;
    JUJU.once(u,async()=>{const r=await JUJU.post('/api/tap/films/'+encodeURIComponent(F.tell.film.id)+'/mend',{mend:u.dataset.use,apply:true});F.tell.draw({said:F.tell.last&&F.tell.last.said,state:'running',say:r.say,using:true});F.tell.watch();return r},
     {done:x=>{F.tell.line('ju need',x.say||'Failed');return true}})})}
- F.tell.film=film;F.tell.last=null;box.querySelector('.log').innerHTML='';box.classList.remove('wide');box.hidden=true;tab.hidden=false;
+ /* offered only once the program answers the mend route for this film: the web and the phone answer it "Not built yet" (501), and a
+    Send that can only say so is not offered (28 Nov) */
+ F.tell.film=film;F.tell.last=null;box.querySelector('.log').innerHTML='';box.classList.remove('wide');box.hidden=true;tab.hidden=true;
  if(MEND_BUILT&&film)JUJU.get('/api/tap/films/'+encodeURIComponent(film.id)+'/mend').then(v=>{if(F.tell.film!==film)return;
+  const sh=document.getElementById(sheetId);if(sh&&sh.hidden)return;tab.hidden=false;
   if(!v.mendable){F.tell.line('ju','Juju cannot change this film yet.');box.querySelector('form').hidden=true;return}box.querySelector('form').hidden=false;
   /* only a mend still running is shown when a film opens; a finished one belongs to the moment it was asked for */
   if(v.state==='running'){F.tell.draw(v);F.tell.watch()}}).catch(()=>{});
@@ -113,7 +129,7 @@ F.lenpick=(el,m,pick)=>{let v=F.minutes(m);
  r.addEventListener('input',()=>show(+r.value));
  r.addEventListener('change',()=>pick(+r.value));
  const t=el.querySelector('.test');if(t)t.addEventListener('click',()=>{show(2);pick(2)})};
-F.head=c=>{if(!c)return;JUJU.chan(F.who(c));document.title='Juju · '+(document.body.dataset.title||'')};
+F.head=c=>{if(!c)return;JUJU.chan(F.who(c));JUJU.face(c);document.title='Juju · '+(document.body.dataset.title||'')};
 /* the film player sheet: one film plays; its picture, its title and one action */
 F.ago=t=>{if(!t)return'';const d=Date.now()/1000-t;return d<3600?Math.max(1,Math.round(d/60))+' min ago':d<86400?Math.round(d/3600)+' h ago':Math.round(d/86400)+' d ago'};
 })();

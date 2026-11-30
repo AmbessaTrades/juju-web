@@ -8,64 +8,64 @@
    .picks      a row of small exclusive choices with nothing chosen at the start (refund days, $7/$9) */
 body{--focus-x:30%;--focus-y:46%}
 .floor{padding-bottom:12px}
-.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
 .altar-of{display:grid;justify-items:center;gap:0}
 .altar-of .niche{width:min(100%,330px);height:330px;--arch:165px;padding-bottom:6px}
 .altar-of .niche .art.chest{width:86%;height:auto}
 .altar-of .ledge{width:min(100%,360px)}
 .altar-of .objname{margin-top:16px;font-size:22px}
 .altar-of .objstate{margin-top:8px}
-.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;position:relative;width:100%}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px;position:relative;width:100%}
 .ladder::before{content:"";position:absolute;left:12.5%;right:12.5%;top:23px;height:2px;background:var(--line)}
-.ladder button{position:relative;display:grid;justify-items:center;gap:8px;min-height:64px;padding:12px 2px 6px;border:0;background:none;color:var(--ash);cursor:pointer;font:600 13px/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ladder button{position:relative;display:grid;justify-items:center;gap:8px;min-height:64px;padding:12px 2px 6px;border:0;background:none;color:var(--ash);cursor:pointer;font:600 var(--f1)/1 var(--word);letter-spacing:.1em;text-transform:uppercase}
 .ladder button .pip{width:26px;height:26px;background:var(--panel-b);box-shadow:0 0 0 6px var(--panel-b);border-radius:50%}
 .ladder button[aria-current]{color:var(--bone)} .ladder button[aria-current] .pip{filter:drop-shadow(0 0 8px rgba(245,185,66,.5))}
 .ladder button:hover{color:var(--bone)}
-.side{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);min-width:0}
-.side .h2{margin-top:6px}
-.facts{display:grid;gap:2px;margin-top:16px}
-.facts div{display:flex;align-items:baseline;gap:10px;padding:6px 0;font-size:15.5px}
+.side{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);min-width:0}
+.side .h2{margin-top:8px}
+.facts{display:grid;gap:4px;margin-top:16px}
+.facts div{display:flex;align-items:baseline;gap:12px;padding:6px 0;font-size:15.5px}
 .facts .k{color:var(--ash)} .facts .fill{flex:1;min-width:12px;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
 .facts .v{font-weight:700;text-align:right} .facts .v.ok{color:var(--work)} .facts .v.wait{color:var(--smoke);font-weight:400}
 .kinds .row{min-height:58px;padding-top:6px;padding-bottom:6px}
 .kinds .row .sub{display:none} .kinds .row.on .sub{display:block}
 .kinds .row .tile{width:46px;height:46px}
-.kinds{gap:6px}
-.kinds .row .val{font-family:"JetBrains Mono",monospace;font-size:14.5px;color:var(--ash)}
-.kinds .row .why{display:block;margin-top:4px;font:600 12.5px/1.3 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--need)}
+.kinds{gap:8px}
+.kinds .row .val{font-family:var(--mono);font-size:14.5px;color:var(--ash)}
+.kinds .row .why{display:block;margin-top:4px;font:600 var(--f1)/1.3 var(--word);letter-spacing:.1em;text-transform:uppercase;color:var(--need)}
 .kinds .tile .emblem{width:26px;height:26px}
-.parts{display:grid;gap:10px;margin-top:14px}
+.parts{display:grid;gap:12px;margin-top:16px}
 .parts .status{justify-content:space-between}
 .parts .status .num{color:var(--bone)}
-.settings{display:grid;gap:16px;margin-top:6px}
-.setline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.settings{display:grid;gap:16px;margin-top:8px}
+.setline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .setline:first-child{border-top:0}
-.setline .k{font-weight:700} .setline .k small{display:block;font-weight:400;font-size:13.5px;color:var(--ash);margin-top:2px}
-.picks{display:inline-flex;gap:6px;flex-wrap:wrap}
+.setline .k{font-weight:700} .setline .k small{display:block;font-weight:400;font-size:var(--f1);color:var(--ash);margin-top:4px}
+.picks{display:inline-flex;gap:8px;flex-wrap:wrap}
 .picks .btn{min-width:64px;padding:0 14px 3px}
 .picks .btn.on{color:var(--on-act);background:linear-gradient(180deg,var(--act-hi) -60%,var(--act) 60%,var(--act-lo))} .picks .btn.on::after{box-shadow:none}
 .picks .btn[disabled]{opacity:.45}
-.clicks{display:grid;gap:8px;margin-top:10px}
+.clicks{display:grid;gap:8px;margin-top:12px}
 .clicks .row{cursor:default} .clicks .row:hover{transform:none}
 .longpress{position:relative;overflow:hidden}
 .longpress .fillbar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--hot);opacity:.85;pointer-events:none}
 .longpress.holding .fillbar{width:100%;transition:width 1s linear}
 .btn.longpress .fillbar{background:var(--stop)}
-.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .pages .plate{aspect-ratio:3/4;min-height:0}
-.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .reasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.field,textarea.field{width:100%;min-height:52px;padding:12px 14px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.45 "Lato",sans-serif;resize:vertical}
+.field,textarea.field{width:100%;min-height:52px;padding:12px 14px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.45 var(--word);resize:vertical}
 textarea.field{min-height:120px}
-.count{margin-top:8px;font:600 14px/1.3 "Lato",sans-serif;color:var(--ash)} .count.over{color:var(--stop-hi)}
-.shop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.count{margin-top:8px;font:600 14px/1.3 var(--word);color:var(--ash)} .count.over{color:var(--stop-hi)}
+.shop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
 .shop .plate.phone{aspect-ratio:9/16;min-height:0} .shop .plate.desk{aspect-ratio:16/10;min-height:0}
-.sentences{display:grid;gap:8px;margin-top:14px}
+.sentences{display:grid;gap:8px;margin-top:16px}
 .sentences .field{min-height:48px}
 .refused{font-size:14px;color:var(--stop-hi);min-height:0}
 .asks{display:grid;gap:8px;margin-top:12px}
-.note{margin-top:10px}
-.links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.note{margin-top:12px}
+.links{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .links .tree .emblem{width:22px;height:22px}
 .tagd{position:absolute;right:22px;top:22px}
 .panel .h2{padding-right:90px}
@@ -75,14 +75,15 @@ textarea.field{min-height:120px}
 .clicks .row{grid-template-columns:56px minmax(0,1fr) auto}
 .facts .k .pip{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:8px}
 @media (max-width:760px){
-  .stage{grid-template-columns:minmax(0,1fr);gap:18px}
+  main{padding-bottom:96px}
+  .stage{grid-template-columns:minmax(0,1fr);gap:16px}
   .altar-of .niche{width:184px;height:168px;--arch:92px}
   .altar-of .ledge{width:214px;height:16px}
   .panel.focus{padding-top:20px;padding-bottom:12px}
   .altar-of .objname{font-size:20px;margin-top:12px}
   .ladder{margin-top:16px}
   .ladder button{font-size:12px;letter-spacing:.06em}
-  .kinds{display:flex;overflow-x:auto;gap:10px;margin:0 -16px;padding:0 16px 6px;scroll-snap-type:x mandatory}
+  .kinds{display:flex;overflow-x:auto;gap:12px;margin:0 -16px;padding:0 16px 6px;scroll-snap-type:x mandatory}
   .kinds .row{flex:0 0 78%;scroll-snap-align:start;-webkit-mask:none;mask:none;padding-right:14px;grid-template-columns:46px minmax(0,1fr)}
   .kinds .row .val{grid-column:2;justify-self:start;margin-top:-4px}
   .kinds .row .sub{display:block}
@@ -92,6 +93,7 @@ textarea.field{min-height:120px}
   .links .tree .w{display:none}
   .tagd{right:16px;top:16px}
 }
+.head .place{flex:1 1 auto;min-width:0}
 </style></head>
 <body data-skin="nocturne" data-room="offering" data-title="The Offering" data-channel="Library of Tehuti" data-chan-state="need" data-back="vessel.html" data-back-label="Vessel" data-tank="asleep" data-who="A">
 <main>
@@ -109,16 +111,16 @@ textarea.field{min-height:120px}
 <div data-tools><button class="chip" data-open="asked" data-u="u3" aria-label="What viewers asked"><span data-art="emblem" data-name="offering"></span><span class="lbl">Asks</span></button></div>
 <footer class="deck"><div class="aside" id="aside"></div><button class="primary" id="go">Make a film</button></footer>
 
-<section class="sheet" id="four" hidden><h3>Four states</h3><p class="small">Moved by facts only</p><div class="rows" id="fourrows" style="margin-top:14px"></div></section>
-<section class="sheet" id="kindsheet" hidden><h3>Six kinds</h3><p class="small">Prices in CAD</p><div class="rows" id="kindrows" data-pick style="margin-top:14px" data-u="u4"></div></section>
+<section class="sheet" id="four" hidden><h3>Four states</h3><p class="small">Moved by facts only</p><div class="rows" id="fourrows" style="margin-top:16px"></div></section>
+<section class="sheet" id="kindsheet" hidden><h3>Six kinds</h3><p class="small">Prices in CAD</p><div class="rows" id="kindrows" data-pick style="margin-top:16px" data-u="u4"></div></section>
 <section class="sheet" id="asked" hidden><h3>What viewers asked</h3><p class="small" id="askedline">Names left out</p><div class="asks" id="asks"></div></section>
 <section class="sheet" id="book" hidden><h3>Open it</h3><p class="small">As a buyer gets it</p><div class="pages" id="pages"></div>
  <div class="pager"><button class="btn" id="prev"><span data-art="glyph" data-name="back"></span>Back</button><span class="num" id="pageno"></span><button class="btn" id="next">Turn<span data-art="glyph" data-name="go"></span></button></div>
  <div class="acts"><button class="btn stop" id="wrong" data-u="u8">Something is wrong on this page</button></div>
- <div id="wrongbox" hidden><div class="reasons" id="reasons" data-pick></div><input class="field" style="margin-top:10px" id="wrongline" placeholder="Say what is wrong (optional)" aria-label="Say what is wrong" data-u="u9"><div class="acts"><button class="btn need" id="remake">Make this section again</button></div></div>
+ <div id="wrongbox" hidden><div class="reasons" id="reasons" data-pick></div><input class="field" style="margin-top:12px" id="wrongline" placeholder="Say what is wrong (optional)" aria-label="Say what is wrong" data-u="u9"><div class="acts"><button class="btn need" id="remake">Make this section again</button></div></div>
 </section>
 <section class="sheet" id="line" hidden><h3>What the film says</h3><p class="small">38 words at most</p>
- <textarea class="field" id="say" style="margin-top:14px" aria-label="What the film says" data-u="u13">Every source in this film is in a book you can hold, with the passage and its page. The link is under this film.</textarea>
+ <textarea class="field" id="say" style="margin-top:16px" aria-label="What the film says" data-u="u13">Every source in this film is in a book you can hold, with the passage and its page. The link is under this film.</textarea>
  <p class="count" id="saycount"></p></section>
 <section class="sheet" id="shoppage" hidden><h3>The shop page</h3><p class="small">Counted from the file</p>
  <div class="shop"><div class="plate empty phone"><span data-art="plate" data-state="empty"></span><span class="says"><span>Phone</span></span></div><div class="plate empty desk"><span data-art="plate" data-state="empty"></span><span class="says"><b>Not drawn yet</b><span>Desktop</span></span></div></div>
@@ -144,10 +146,10 @@ const KINDS=[['Source book','a printed book of the sources behind the films','$3
 let kind=0;
 /* each state: chest, product name, ladder step, headline (4 words at most), counted facts, the one action */
 const V={
- today:{chest:'wanted',at:1,h:'Nothing to build from',facts:[['Views','past 10,000','ok',1],['Asks','not read','wait'],['Sources','0','wait',1],['Films','0','wait',1]],go:['Make a film','cauldron.html?from=offering'],kinds:1},
+ today:{chest:'wanted',at:1,h:'Nothing to build',facts:[['Views','past 10,000','ok',1],['Asks','not read','wait'],['Sources','0','wait',1],['Films','0','wait',1]],go:['Make a film','cauldron.html?from=offering'],kinds:1},
  asleep:{chest:'asleep',at:0,h:'Nothing to sell yet',facts:[['Films','0 of 5','wait',1],['Views','0 of 10,000','wait',1],['Asks','0 of 8','wait',1]],go:['Make a film','cauldron.html?from=offering'],kinds:1},
- wanted:{chest:'wanted',at:1,name:'Source book',h:'Viewers asked',facts:[['Asks','11','ok',1],['Sources','212 pages','ok',1]],go:['Forge it'],kinds:1},
- forging:{chest:'wanted',at:1,name:'Source book',h:'Forging',facts:[],go:['Forging',null,'busy'],aside:'Safe to leave'},
+ wanted:{chest:'wanted',at:1,name:'Source book',h:'Viewers asked',facts:[['Asks','11','ok',1],['Sources','212 pages','ok',1]],go:['Make it'],kinds:1},
+ forging:{chest:'wanted',at:1,name:'Source book',h:'Forging',facts:[],go:['Making',null,'busy'],aside:'Safe to leave'},
  failed:{chest:'wanted',at:1,name:'Source book',h:'Too few sources',facts:[['Sources','41 pages','wait',1],['Needs','90 pages','wait',1]],go:['Make a film','cauldron.html?from=offering'],fail:1,kinds:1},
  ready:{chest:'ready',at:2,name:'Source book',facts:[],go:['Approve it',null,'hold']},
  clicks:{chest:'ready',at:2,name:'Source book',h:'2 clicks left',facts:[],go:['Open the next click']},
@@ -210,7 +212,7 @@ $('smaller')&&($('smaller').onclick=()=>{kind=1;Kit.toast('Wall chart picked. It
 $('notnow')&&($('notnow').onclick=()=>Kit.toast('It rests for five more films, or until the asks double'));
 
 /* forge: the real parts appear one by one */
-if(S==='wanted')go.onclick=()=>{go.classList.add('busy');go.textContent='Forging';setTimeout(()=>{location.search='?state=forging'},500)};
+if(S==='wanted')go.onclick=()=>{go.classList.add('busy');go.textContent='Making';setTimeout(()=>{location.search='?state=forging'},500)};
 if(S==='forging'){const P=[['Sections',14,14],['Pages',0,108],['Sources',0,212],['Shop page',0,1]],box=$('parts');let t=0;
  const draw=()=>{box.innerHTML=P.map(([n,a,b])=>`<div data-a="${n==='Shop page'?'a4':'a3'}"><span class="k">${Art.pip({state:a>=b?'done':a>0?'now':'none'})}${n}</span><span class="fill"></span><span class="v num" data-d>${b===1?(a?'set':'writing'):a+' of '+b}</span></div>`).join('')};
  draw();const iv=setInterval(()=>{t++;if(t<6)P[1][1]=Math.min(108,P[1][1]+22);else if(t<10)P[2][1]=Math.min(212,P[2][1]+60);else P[3][1]=1;draw();if(P.every(p=>p[1]>=p[2])){clearInterval(iv);go.classList.remove('busy');go.disabled=false;go.textContent='Look at it';go.onclick=()=>{location.search='?state=ready'};Kit.finish(go,'The source book is built and counted')}},420)}

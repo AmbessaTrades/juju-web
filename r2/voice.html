@@ -4,47 +4,53 @@
 /* voice room layout. Parts the kit lacks, kept here: .field (text box), .picker (a lit choice among a few buttons), .holdbtn (hold to confirm),
    .line (the spoken line, word by word, with its rests drawn as dotted gaps), .meter (recording level). */
 body{--focus-x:30%;--focus-y:38%}
-.field{width:100%;min-height:52px;padding:12px 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.4 "Lato",sans-serif;resize:vertical}
+.field{width:100%;min-height:52px;padding:12px 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.4 var(--word);resize:vertical}
 .field::placeholder{color:var(--smoke)} .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act)}
-.picker{display:flex;gap:6px;flex-wrap:wrap}
+.picker{display:flex;gap:8px;flex-wrap:wrap}
 .picker .btn{min-height:44px;padding:0 14px 3px}
 .picker .btn[aria-pressed=true]{color:var(--on-act);background:linear-gradient(180deg,var(--act-hi) -60%,var(--act) 60%,var(--act-lo))} .picker .btn[aria-pressed=true]::after{box-shadow:none}
 .holdbtn{overflow:hidden} .holdbtn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:color-mix(in oklab,var(--stop) 35%,transparent);pointer-events:none}
-.vo{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:34px;align-items:start}
-.who-panel{display:grid;gap:14px;justify-items:start}
+.vo{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;align-items:start}
+.who-panel{display:grid;gap:16px;justify-items:start}
 .who-panel .niche{width:100%;height:230px;--arch:120px;padding:0 24px 8px}
 .who-panel .niche .art.voice{width:min(320px,100%);height:auto}
 .who-panel .h2{overflow-wrap:anywhere}
-.who-panel .acts,.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.who-panel .acts,.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .who-panel .play .glyph{width:22px;height:22px}
 .speaks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.second{width:100%;display:grid;gap:10px;padding-top:6px}
-.right{display:grid;gap:18px;align-content:start}
-.line{font:400 30px/1.55 "Spectral",serif;color:var(--bone);display:flex;flex-wrap:wrap;column-gap:.32em;row-gap:4px;align-items:baseline}
+.second{width:100%;display:grid;gap:12px;padding-top:6px}
+.right{display:grid;gap:16px;align-content:start}
+.line{font:400 30px/1.55 var(--name);color:var(--bone);display:flex;flex-wrap:wrap;column-gap:.32em;row-gap:4px;align-items:baseline}
 .line .w{border-bottom:3px solid var(--line);transition:border-color .12s,color .12s}
 .line .w.lit{border-bottom-color:var(--act);color:var(--bone)} .line .w.now{color:var(--act-hi);border-bottom-color:var(--act)}
-.line .gap{display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1 "JetBrains Mono",monospace;color:var(--need);padding:0 2px}
+.line .gap{display:inline-flex;align-items:center;gap:4px;font:600 12.5px/1 var(--mono);color:var(--need);padding:0 2px}
 .line .gap::before,.line .gap::after{content:"";width:calc(var(--g,1)*14px);border-top:2px dotted var(--need)}
 .line .gap.turn{color:var(--ash)} .line .gap.turn::before,.line .gap.turn::after{border-color:var(--ash)}
 .line .gap.lit{color:var(--act)}
 .line.empty{font-size:20px;color:var(--smoke)}
 .from{font-size:14px;color:var(--ash)}
-.dials{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 22px;align-items:center}
+.dials{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:center}
 .dials .lab{white-space:nowrap} .dials .stepper,.dials>div{justify-self:start}
 .lists{display:grid;gap:12px}
 .empty-line{padding:14px 2px;color:var(--ash);font-size:15px}
 .row .keep{min-height:44px;padding:0 12px 3px}
 .ways .row{min-height:64px}
 .slots{display:grid;gap:8px;margin-top:12px}
-.meter{display:flex;align-items:flex-end;gap:3px;height:40px}
+.meter{display:flex;align-items:flex-end;gap:4px;height:40px}
 .meter i{width:6px;background:var(--line);height:20%}
 .meter.on i{background:var(--work)}
 @media (max-width:760px){
- .vo{grid-template-columns:1fr;gap:22px}
- .who-panel{gap:10px} .who-panel .niche{height:128px;--arch:70px} .who-panel .niche .art.voice{width:180px} .speaks{gap:4px}
+ .vo{grid-template-columns:1fr;gap:24px}
+ .who-panel{gap:12px} .who-panel .niche{height:128px;--arch:70px} .who-panel .niche .art.voice{width:180px} .speaks{gap:4px}
  .line{font-size:23px}
  .dials{grid-template-columns:1fr;gap:8px} body.tab-voices .speaks{display:none}
 }
+.rule{margin:8px 0}
+@media (max-width:760px){.deck{background:var(--void)} .rule{display:none} textarea.field{height:64px;min-height:0} .speaks{display:none}}
+/* daylight: the wells and the state word keep 4.5:1 on the light faces */
+[data-skin="daylight"] #vstate{color:#7A5200}
+[data-skin="daylight"] textarea.field,[data-skin="daylight"] .stepper,[data-skin="daylight"] .stepper output{background:var(--card)}
+[data-skin="daylight"] .tab[aria-selected="true"]{background:var(--card);color:#14161A;box-shadow:inset 0 -3px 0 var(--act)}
 </style></head>
 <body data-skin="nocturne" data-room="voice" data-door="altar" data-title="The Voice" data-channel="Library of Tehuti" data-chan-state="need" data-back="vessel.html" data-back-label="Vessel" data-tank="asleep" data-who="A">
 <script>(()=>{const q=new URLSearchParams(location.search.replace(/\.html$/,'')),st=q.get('state')||'';let f=q.get('from')||'';
@@ -86,9 +92,9 @@ body{--focus-x:30%;--focus-y:38%}
   </section>
  </div>
 </main>
-<footer class="deck"><div class="aside"><span id="statusw" hidden></span><button class="btn" id="keepch" hidden data-u="u8" aria-label="Keep the channel's voice">Keep channel voice</button></div><button class="primary" id="go" data-u="u4" disabled>Use this voice</button></footer>
+<footer class="deck"><div class="aside"><span id="statusw" hidden></span><button class="btn" id="keepch" hidden data-u="u8" aria-label="Keep the channel's voice">Keep channel voice</button></div><button class="primary" id="go" data-u="u4" disabled>Use on this film</button></footer>
 
-<section class="sheet" id="rests" hidden><h3>Rests</h3><div class="dials" style="margin-top:14px">
+<section class="sheet" id="rests" hidden><h3>Rests</h3><div class="dials" style="margin-top:16px">
      <span class="lab">After a heavy number</span><div class="picker" data-rest="heavy" data-u="u14"><button class="btn">Short</button><button class="btn" aria-pressed="true">Normal</button><button class="btn">Long</button></div>
      <span class="lab">At a turn</span><div class="picker" data-rest="turn" data-u="u15"><button class="btn">Short</button><button class="btn" aria-pressed="true">Normal</button><button class="btn">Long</button></div>
      <span class="lab">Around the product</span><div class="picker" data-rest="product" data-u="u16"><button class="btn">Short</button><button class="btn" aria-pressed="true">Normal</button><button class="btn">Long</button></div>
@@ -97,8 +103,8 @@ body{--focus-x:30%;--focus-y:38%}
 <section class="sheet" id="sayedit" hidden><h3>It should say</h3><textarea class="field" id="say2" rows="4" maxlength="300" style="margin-top:12px" aria-label="It should say"></textarea><div class="acts"><button class="btn need" id="setline2" data-close>Set the line</button></div></section>
 
 <section class="sheet" id="newvoice" hidden><h3>New voice</h3>
- <div class="tabs" data-tabs data-scroll style="margin-top:10px"><button class="tab" aria-selected="true" data-panel="w-desc" data-u="u22">Describe</button><button class="tab" data-panel="w-rec" data-u="u27">Record</button><button class="tab" data-panel="w-file" data-u="u28">Own file</button></div>
- <div id="w-desc" style="display:grid;gap:12px;margin-top:14px">
+ <div class="tabs" data-tabs data-scroll style="margin-top:12px"><button class="tab" aria-selected="true" data-panel="w-desc" data-u="u22">Describe</button><button class="tab" data-panel="w-rec" data-u="u27">Record</button><button class="tab" data-panel="w-file" data-u="u28">Own file</button></div>
+ <div id="w-desc" style="display:grid;gap:12px;margin-top:16px">
   <div class="picker" id="starts" data-u="u23"><button class="btn">Old map maker</button><button class="btn">Calm teacher</button><button class="btn">Radio reporter</button><button class="btn">Field scientist</button><button class="btn">Night storyteller</button></div>
   <textarea class="field" id="desc" rows="3" placeholder="Age, accent, tone, how it delivers a line" aria-label="Describe the voice"></textarea>
   <div class="acts"><button class="btn need" id="make3" data-u="u24">Make three</button><span class="small" id="m3say"></span><button class="btn bare" id="over" data-u="u26">Start over</button></div>
@@ -106,19 +112,19 @@ body{--focus-x:30%;--focus-y:38%}
   <button class="btn" id="retry" hidden data-u="u33">Make the missing one</button>
   <button class="btn need" id="usenew" hidden>Use this voice</button>
  </div>
- <div id="w-rec" hidden style="display:grid;gap:12px;margin-top:14px">
+ <div id="w-rec" hidden style="display:grid;gap:12px;margin-top:16px">
   <p class="from" data-d>“The first soul to choose had come down from heaven.”</p>
   <div class="acts"><button class="btn need" id="rec" style="touch-action:none">Hold to record</button><div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="num" id="clock" data-d>0:00 / 1:00</span></div>
   </div>
- <div id="w-file" hidden style="display:grid;gap:12px;margin-top:14px"><div class="acts"><button class="btn" id="pick">Pick an audio file</button><span class="small" id="fname" data-d></span></div></div>
- <div id="consent" style="display:grid;gap:10px;margin-top:16px" hidden>
+ <div id="w-file" hidden style="display:grid;gap:12px;margin-top:16px"><div class="acts"><button class="btn" id="pick">Pick an audio file</button><span class="small" id="fname" data-d></span></div></div>
+ <div id="consent" style="display:grid;gap:12px;margin-top:16px" hidden>
   <span class="lab">Whose voice</span><div class="picker" id="whose" data-u="u29"><button class="btn">Mine</button><button class="btn">A person who said yes</button></div>
   <span class="lab">Sent to the Tongue</span><button class="btn need" id="copyv" disabled data-u="u30">Copy this voice</button>
   <span class="lab">Who may use it</span><div class="picker" data-u="u31"><button class="btn" aria-pressed="true">This channel only</button><button class="btn">Our channels</button><button class="btn">Both of us</button></div>
  </div>
 </section>
 
-<section class="sheet" id="channels" hidden><h3>Channels</h3><input class="field" placeholder="Find a channel" aria-label="Find a channel" style="margin:10px 0 12px">
+<section class="sheet" id="channels" hidden><h3>Channels</h3><input class="field" placeholder="Find a channel" aria-label="Find a channel" style="margin:12px 0 12px">
  <div class="rows" data-pick><button class="row on" data-card data-close><span class="tile"><span data-art="emblem" data-name="vessel"></span></span><span><b class="name" data-d>Library of Tehuti</b></span></button><button class="row" data-card data-close><span class="tile"><span data-art="emblem" data-name="vessel"></span></span><span><b class="name" data-d>Vessel two</b></span></button><button class="row" data-card data-close><span class="tile"><span data-art="emblem" data-name="vessel"></span></span><span><b class="name" data-d>Vessel three</b></span></button></div></section>
 
 <script>
@@ -195,7 +201,7 @@ function paint(){const v=W.voice,hornSt=W.silent?'none':W.speaking?'speaking':v?
  $('#door').textContent=FROM==='conjuring'?FILM+' · III':FROM==='pact'||FROM==='cauldron'?FILM:'';$('#door').hidden=FROM==='vessel';
  $('#keepch').hidden=!(FROM==='pact'&&W.chanVoice);
  const sw=$('#statusw');sw.textContent=W.silent?'No voice, for good':!W.key?'Wake the Tongue to hear a voice':W.mode==='locked'?'Spending is locked':W.mode==='practice'?'Practice mode':W.making3?'Making three':W.copying?'Copying the voice':!v?'No voice yet':W.done?'In use':'Not in use yet';
- const lab=FROM==='pact'||FROM==='cauldron'?'Use for this film':FROM==='conjuring'?'Use and carry on':W.done||W.chanVoice===v&&v?'In use':'Use this voice';
+ const lab=FROM==='pact'||FROM==='cauldron'?'Use on this film':FROM==='conjuring'?'Use and carry on':W.done||W.chanVoice===v&&v?'In use':'Use this voice';
  go.textContent=lab;go.dataset.u=FROM==='pact'?'u5':FROM==='cauldron'?'u6':FROM==='conjuring'?'u7':'u4';
  go.disabled=!v||W.silent||(FROM==='vessel'&&W.chanVoice===v)}
 /* ---------- play ---------- */

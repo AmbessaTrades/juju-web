@@ -48,6 +48,7 @@ const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600);return (h?h+':'+Strin
  secs=t=>String(t).split(':').reduce((a,x)=>a*60+(+x||0),0);
 function here(){const t=v.currentTime+.05;let k=-1;chaps.forEach((c,i)=>{if(secs(c.at)<=t)k=i});document.querySelectorAll('.chap').forEach((b,i)=>b.setAttribute('aria-current',i===k&&(v.currentTime>0||!v.paused)))}
 async function load(){
+ if(!id){JUJU.say($('save'),'No film chosen');return}
  try{const[f,k]=await Promise.all([JUJU.get(at),JUJU.get(at+'/kit')]);JUJU.unsay($('save'));
   $('title').textContent=f.title;$('len').textContent=clock(f.seconds);document.title='Juju · '+f.title;
   if(f.still&&$('pic').getAttribute('src')!==f.still){$('pic').src=f.still;v.poster=f.still}

@@ -23,7 +23,7 @@
 .yt .bar .me{flex:none;width:30px;height:30px;border-radius:50%;background:#3b6fd8}
 .yt .bar .burger{width:20px;height:14px;background:linear-gradient(var(--yt-fg) 0 2px,transparent 2px 6px,var(--yt-fg) 6px 8px,transparent 8px 12px,var(--yt-fg) 12px 14px)}
 .feed{padding:12px 22px 28px}
-.it{position:relative;align-self:start;cursor:pointer;border:0;background:none;color:inherit;text-align:left;font:inherit;padding:0;display:block;width:100%}
+.it{position:relative;align-self:stretch;cursor:pointer;border:0;background:none;color:inherit;text-align:left;font:inherit;padding:0;display:block;width:100%}
 .it .th{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--yt-chip)}
 .it .th img{width:100%;height:100%;object-fit:cover;display:block}
 .it .len{position:absolute;right:6px;bottom:6px;width:40px;height:18px;border-radius:4px;background:rgba(0,0,0,.8)}
@@ -36,22 +36,22 @@
 .it.blank .th>*{visibility:hidden} .it.blank .row2{visibility:hidden}
 .it.blank .th{background:var(--yt-chip)}
 .it.answer .th{box-shadow:0 0 0 4px var(--need)}
-.home .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px}
-.phone .feed{max-width:400px;margin:0 auto;padding:0;display:grid;gap:22px}
+.home .feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
+.phone .feed{max-width:400px;margin:0 auto;padding:0;display:grid;gap:24px}
 .phone .it .th{border-radius:0}
 .phone .it .row2{padding:0 12px}
 .side .feed{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px}
 .side .player{aspect-ratio:16/9;border-radius:12px;background:#000;display:grid;place-items:center;color:#777}
 .side .player .glyph{width:54px;height:54px}
-.side .rail2{display:grid;gap:10px;align-content:start}
-.side .it{display:grid;grid-template-columns:168px 1fr;gap:10px}
+.side .rail2{display:grid;gap:12px;align-content:start}
+.side .it{display:grid;grid-template-columns:168px 1fr;gap:12px}
 .side .it .th{width:168px;height:94px;aspect-ratio:auto;border-radius:8px}
 .side .it .row2{grid-template-columns:1fr;margin-top:0}
 .side .it .av{display:none}
 .side .it .tt{font-size:14px;line-height:20px}
 .side .it .ch{font-size:12px}
 .tv{--yt-bg:#0f0f0f}
-.tv .feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;padding:30px 34px}
+.tv .feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;padding:30px 34px}
 .tv .it .th{border-radius:6px}
 .tv .it .len{width:54px;height:24px}
 .tv .it .row2{grid-template-columns:1fr}.tv .it .av{display:none}
@@ -60,14 +60,14 @@
 .cover .cat{width:72px;height:72px}
 .cover.ask{inset:auto 0 0 0;height:auto;padding:14px;background:color-mix(in oklab,var(--void) 88%,transparent);font-size:20px;position:sticky;bottom:0}
 /* ---- the room ---- */
-.fs-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fs-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .fs-top .tabs{flex:none}
 .fs-top .tab .dot{display:inline-block;vertical-align:middle;width:7px;height:7px;margin-left:4px;background:var(--need);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .fs-top .tools2{display:flex;gap:4px;margin-left:auto}
 .fs-top .tools2 .btn[aria-pressed=true]{color:var(--act)}
 .vsq{display:flex;gap:8px}
 .vsq button{position:relative;width:96px;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:var(--a-well);box-shadow:0 0 0 2px var(--line);overflow:hidden}
-.vsq button.on{box-shadow:0 0 0 3px var(--act),0 0 16px var(--act-glow)}
+.vsq button.on{box-shadow:0 0 0 3px var(--act)}
 .vsq button .n{position:absolute;left:4px;bottom:3px;z-index:2;font:600 13px/1 "JetBrains Mono",monospace;color:var(--bone-fixed);text-shadow:0 1px 2px #000}
 .vsq button.struck::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--stop) calc(50% - 2px),var(--stop) calc(50% + 2px),transparent calc(50% + 2px))}
 .vsq button .plate{position:absolute;inset:0;aspect-ratio:auto;min-height:0}
@@ -78,7 +78,7 @@
 .tedit input{width:100%;min-height:48px;padding:0 12px;border:0;background:var(--a-well);color:var(--bone);font:500 16px/1.3 Roboto,Arial,sans-serif;box-shadow:inset 0 0 0 2px var(--act)}
 .sheet .their{display:grid;grid-template-columns:200px 1fr;gap:16px;margin-top:12px}
 .sheet .their img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;align-content:start}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px;align-content:start}
 .sheet dt{font:600 12.5px/1.5 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke)}
 .sheet dd.num{color:var(--work)}
 .deck .under{flex:none}
@@ -92,9 +92,9 @@
   .fs-top .tabs{width:100%}
   .fs-top .tabs .tab{flex:1}
   .fs-top .tools2{margin:0;display:grid;grid-template-columns:repeat(4,1fr)}
-  .fs-top .tools2 .btn{flex-direction:column;gap:2px;padding:4px 2px 2px;min-height:52px;font-size:12.5px}
+  .fs-top .tools2 .btn{flex-direction:column;gap:4px;padding:4px 2px 2px;min-height:52px;font-size:12.5px}
   .yt{flex:none;height:max(260px,calc(100dvh - 500px));overflow:auto;box-shadow:0 0 0 1px var(--line)}
-  .vsq{gap:6px}.vsq button{width:56px;height:56px;aspect-ratio:auto}
+  .vsq{gap:8px}.vsq button{width:56px;height:56px;aspect-ratio:auto}
   .vsq button .plate .says{display:none}
   .deck .aside .btn{white-space:nowrap;font-size:14px;padding:0 8px}
   .home .feed{grid-template-columns:repeat(3,300px);width:max-content}
@@ -131,7 +131,7 @@
 
 <section class="sheet" id="compsheet" hidden>
   <h3 data-d id="cs-t"></h3>
-  <div class="their"><img id="cs-img" alt="" src="../../../../context-repo/09-assets/library/069-4_lsxy5fsac-outlier.jpg"><dl><dt>Channel</dt><dd data-d id="cs-ch"></dd><dt>Views</dt><dd class="num" data-d id="cs-v"></dd><dt>Usual</dt><dd class="num" data-d id="cs-u"></dd><dt>Read</dt><dd>undated</dd></dl></div>
+  <div class="their"><img id="cs-img" alt="" data-src="../../../../context-repo/09-assets/library/069-4_lsxy5fsac-outlier.jpg"><dl><dt>Channel</dt><dd data-d id="cs-ch"></dd><dt>Views</dt><dd class="num" data-d id="cs-v"></dd><dt>Usual</dt><dd class="num" data-d id="cs-u"></dd><dt>Read</dt><dd>undated</dd></dl></div>
   <div class="acts"><a class="btn need" id="cs-bend" href="#" data-u="u11"><span data-art="emblem" data-name="mirror-bend"></span>Bend this one</a></div>
 </section>
 
@@ -170,7 +170,7 @@ function ourThumb(k,o){const s=M.slots[k];
  if(s==='painted'||s==='checking'||s==='fix'||s==='held')return `<span class="plate"><span data-art="plate" data-state="${s==='checking'?'working':'empty'}"></span><span class="says"><b>${s==='checking'?'Checking':'Painted'}</b></span></span>`;
  return lay(k,o)}
 function itemHTML(c,i,blank){if(c==='ours'){return `<button class="it ours${M.ringOurs?' ring':''}${blank?' blank':''}" data-i="${i}" data-ours><span class="th">${ourThumb(M.v,{tag:1})}<span class="len"></span></span><span class="row2"><span class="av" data-d>L</span><span><span class="tt" data-d id="ourtitle" data-u="u9">${esc(M.title)}</span><span class="ch"><span data-d>${OURS.ch}</span><br>No views yet</span></span></span></button>`}
- return `<button class="it${blank?' blank':''}" data-i="${i}" data-n="${c.n}" data-u="u10"><span class="th"><img src="${img(c)}" alt="" loading="lazy"><span class="len"></span></span><span class="row2"><span class="av" data-d>${esc(c.ch[0])}</span><span><span class="tt" data-d>${esc(c.t)}</span><span class="ch" data-d>${esc(c.ch)}</span></span></span></button>`}
+ return `<button class="it${blank?' blank':''}" data-i="${i}" data-n="${c.n}" data-u="u10"><span class="th"><img data-src="${img(c)}" alt="" loading="lazy"><span class="len"></span></span><span class="row2"><span class="av" data-d>${esc(c.ch[0])}</span><span><span class="tt" data-d>${esc(c.t)}</span><span class="ch" data-d>${esc(c.ch)}</span></span></span></button>`}
 function feedItems(n,pos){const out=[];let k=0;for(let i=0;i<n;i++)out.push(i===pos?'ours':C[k++%C.length]);return out}
 function renderFeed(blank){const yt=$('yt');yt.className='yt '+M.view+(yt.classList.contains('light')&&M.view!=='tv'?' light':'')+(yt.classList.contains('squint')?' squint':'');
  const f=$('feed');const n=M.view==='side'?10:M.view==='tv'?8:M.view==='phone'?6:9;const items=feedItems(n,M.pos);
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(it.hasAttribute('data-ours')){if(e.target.closest('#ourtitle'))editTitle(it);return}
   openComp(it.dataset.n)});
 });
-function openComp(n){const c=C.find(x=>x.n===n);if(!c)return;$('cs-t').textContent=c.t;$('cs-img').src=img(c);$('cs-ch').textContent=c.ch;$('cs-v').textContent=kf(c.v);$('cs-u').textContent=kf(c.u);
+function openComp(n){const c=C.find(x=>x.n===n);if(!c)return;$('cs-t').textContent=c.t;$('cs-img').removeAttribute('src');$('cs-ch').textContent=c.ch;$('cs-v').textContent=kf(c.v);$('cs-u').textContent=kf(c.u);
  $('cs-bend').href=`mirror-bend.html?from=feed-sight&door=${DOOR}&donor=${c.n}`;Kit.sheet('compsheet').open()}
 function editTitle(it){if(document.querySelector('.tedit'))return;const box=document.createElement('div');box.className='tedit';box.innerHTML=`<input aria-label="Our title" value="${esc(M.title)}">`;
  const th=it.querySelector('.row2');th.style.position='relative';th.append(box);const inp=box.querySelector('input');inp.focus();inp.select();

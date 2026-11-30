@@ -1,170 +1,343 @@
 <!doctype html><html lang="en"><head><script>(function(){if(!('serviceWorker' in navigator)||navigator.serviceWorker.controller)return;window.stop();document.documentElement.style.visibility='hidden';navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(function(){return navigator.serviceWorker.ready}).then(function(){location.reload()})})()</script><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="theme-color" content="#07090C"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Juju"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Juju · New Vessel</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="art5-deck-5.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
 <style>
-/* New Vessel (APP-FLOW-3 unit 1, Ambi 26 Nov: "I don't want to log in and see pre-selected shit"). Three doors: Ready-made, Absorb, Describe.
-   Nothing is chosen until the person chooses. Juju's receipt on the right fills from what was chosen and from what Juju read; a line with no
-   program behind it says "Not built yet". Layout only; every colour is a kit token. Server: /api/tap/looks, /api/tap/channels. */
+/* New Vessel in the 0.5 look (mockups/v5/new-vessel.html, flow/rooms/new-vessel.json; contract mockups/r2/PORT.json).
+   Three big picks (From a look, From a channel, In words) are the room's three tabs; after a pick they step back and its box or its
+   looks show under them. The channel being born stands in the right pane: its face in the cradle (its YouTube picture, or its own sigil),
+   its name, the look's still, the "Juju chose" line and one Change that opens the rows in place. Nothing is chosen until the person
+   chooses (Ambi 26 Nov). Every value comes from the program (/api/tap/looks, /api/tap/channels); no v5 example ships. */
 body{--focus-x:38%;--focus-y:46%}
-.nv{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:30px;align-items:start;padding-bottom:110px}
+.nv{display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-areas:'picks pane' 'under pane';grid-template-rows:auto 1fr;gap:24px 32px;align-items:start;padding-bottom:16px}
 .nv>*{min-width:0}
-.pane{display:grid;gap:16px;margin-top:20px}
-.field{width:100%;min-height:52px;padding:12px 16px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 17px/1.4 "Lato",sans-serif}
-.field::placeholder{color:var(--smoke)} .field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act)}
-.inrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .inrow .field{flex:1 1 240px}
-.hint{color:var(--ash);font:400 15px/1.4 "Lato",sans-serif}
-#go[aria-disabled=true]{opacity:.45}
-.delch{justify-self:start;color:var(--ash);margin-top:6px}.delch:hover{color:var(--need)}
-.rc .row.okrow{grid-template-columns:24px minmax(0,1fr);cursor:pointer;font:600 15px/1.3 "Josefin Sans",sans-serif}.okrow input{width:22px;height:22px;accent-color:var(--act);flex:none}.rc .row.okrow.nudge{border-color:var(--need)}
-.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.look{display:grid;gap:10px;padding:10px;border:2px solid var(--line);background:var(--lift);color:var(--bone);text-align:left;cursor:pointer;font:inherit}
-.look.on{border-color:var(--act)} .look:disabled{opacity:.45;cursor:not-allowed}
-.look .ex{display:grid;grid-template-columns:1fr 1fr;gap:4px} .look .ex img,.look .ex .nopic{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block}
-.look b{font:600 17px/1.2 "Spectral SC",serif} .look small{color:var(--ash);font:400 12px/1.3 "Josefin Sans",sans-serif;letter-spacing:.04em}
-.vp{padding:24px 22px 22px;display:grid;gap:12px}
-.vp .jar{display:grid;place-items:center;height:170px} .vp .jar .art.jar{height:160px;width:auto}
-.rc{display:grid;gap:8px}
-.rc .row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;min-height:48px;padding:8px 12px;border:2px solid var(--line);background:var(--lift);color:var(--bone);text-align:left;font:400 15px/1.35 "Lato",sans-serif;-webkit-mask:none;mask:none}
-.rc .row>span:first-child{color:var(--ash);font:600 12px/1.2 "Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.rc .row.tap{cursor:pointer} .rc .row.tap:hover{border-color:var(--line-hi)}
-.rc .row .nb{color:var(--smoke);font-style:italic}
-.rc .row #lenrow{display:block;min-width:0} .rc .row .lenpick{margin-top:0} .rc .row .lenpick .big{font-size:26px}
-.rc .row input{width:100%;min-height:36px;padding:0 8px;background:var(--a-well);border:2px solid var(--line-hi);color:var(--bone);font:600 17px/1 "Spectral SC",serif}
-.rc .chips{display:flex;gap:6px;flex-wrap:wrap} .rc .chips .btn{min-height:36px;padding:0 10px;font-size:13px} .rc .chips .btn.on{color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
-.rc .thumbs{display:flex;gap:4px} .rc .thumbs img{width:64px;aspect-ratio:16/9;object-fit:cover}
-.rc .titles{display:grid;gap:2px;font-size:13.5px}
-.reading{display:flex;align-items:center;gap:12px;color:var(--ash)} .bar{width:120px;height:4px;background:var(--line);overflow:hidden} .bar i{display:block;height:100%;width:30%;background:var(--work);animation:go 1.4s linear infinite}
-@keyframes go{from{transform:translateX(-100%)}to{transform:translateX(340%)}} @media (prefers-reduced-motion: reduce){.bar i{animation:none;width:100%}}
-.sw{display:flex;gap:6px;flex-wrap:wrap} .sw button{width:34px;height:34px;border:2px solid var(--line-hi);cursor:pointer;padding:0}
-.sw button.changed{outline:2px solid var(--act);outline-offset:2px}
-#colpick .inks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px} #colpick .inks button{width:44px;height:44px;border:2px solid var(--line-hi);cursor:pointer}
-#colpick .any{display:flex;align-items:center;gap:12px} #colpick input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
-.refs{display:grid;gap:8px} .ref .learned{color:var(--act)} .ref{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center} .ref img{width:120px;aspect-ratio:16/9;object-fit:cover}
-.ref b{font:600 14px/1.25 "Lato",sans-serif} .ref small{color:var(--ash);font-size:12px}
-.got{display:flex;flex-wrap:wrap;align-items:center;gap:14px} .got .studying{flex-basis:100%;color:var(--act)} .got img{width:56px;height:56px;border-radius:50%} .got b{font:600 18px/1.2 "Spectral SC",serif}
-@media (max-width:760px){.tab{padding:3px 11px 0;letter-spacing:.03em;font-size:12.5px} .nv{grid-template-columns:minmax(0,1fr);gap:18px} .looks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .look b{font-size:15px}
- .vp .jar{height:110px} .vp .jar .art.jar{height:104px} .rc .row{grid-template-columns:92px minmax(0,1fr)}}
+.picks{grid-area:picks}.under{grid-area:under;display:grid;gap:16px;align-content:start}.nv>.pane{grid-area:pane}
+/* the three picks are the room's tabs (kit2 [data-tabs]); kit2's tab plate is undone here */
+.tabs.picks{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none;gap:16px;padding:0;border:0;overflow:visible}
+.picks .pick{position:relative;display:grid;grid-template-rows:auto auto;min-height:0;margin:0;padding:0;border:0;clip-path:none;border-radius:4px;cursor:pointer;color:var(--bone);text-align:left;overflow:visible;
+  text-transform:none;letter-spacing:0;font:inherit;transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.picks .pick:hover{transform:translateY(-2px);color:var(--bone)}
+.picks .pick.tab[aria-selected=true]{color:var(--bone);background:var(--l-grain) 0 0/128px,radial-gradient(120% 80% at 18% 0,rgba(255,255,255,.06),transparent 60%),linear-gradient(170deg,var(--s2a),var(--s2b));box-shadow:var(--sh2),0 0 0 2px var(--act) inset}
+.pick .art{position:relative;height:148px;overflow:hidden;display:grid;place-items:center;border-radius:4px 4px 0 0;
+  background:radial-gradient(60% 70% at 50% 100%,var(--a5-pool),transparent 70%),linear-gradient(180deg,var(--a-deep),var(--a-well))}
+.pick .art>img,.pick .art>.nopic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pick .art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -24px 32px -16px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
+.pick .face-art svg{width:104px;height:104px}
+.pick .lab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.pick .lab .ic{color:var(--act)}
+.picks.stepped .pick:not([aria-selected=true]) .art{height:96px}
+.picks.stepped .pick:not([aria-selected=true]) .face-art svg{width:72px;height:72px}
+/* the paper slip of In words: bone paper, one line in the written face */
+.slip{position:relative;width:78%;padding:16px 24px;border-radius:6px;transform:rotate(-2deg);color:var(--a5-ink);
+  background:radial-gradient(120% 80% at 20% 0%,#FFF9EA 0%,var(--a5-paper) 45%,var(--a5-paper-lo) 100%);
+  box-shadow:inset 0 0 0 1px rgba(80,60,30,.25),inset 0 -12px 20px -16px rgba(70,50,20,.5),0 14px 24px -14px rgba(0,0,0,.8)}
+.slip p{font:italic 400 var(--f3)/1.3 "Spectral",Georgia,serif;border-bottom:1px solid rgba(60,45,20,.3);padding-bottom:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.picks.stepped .pick:not([aria-selected=true]) .slip{padding:8px 16px}.picks.stepped .pick:not([aria-selected=true]) .slip p{-webkit-line-clamp:1}
+/* at rest (nothing picked, no channel): the three picks fill the room, the pane waits */
+.nv.rest{grid-template-columns:minmax(0,1fr);grid-template-areas:'picks'}.nv.rest>.pane,.nv.rest>.under{display:none}
+.nv.rest .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.nv.rest .pick .art{height:360px}.nv.rest .pick .face-art svg{width:184px;height:184px}.nv.rest .slip{width:84%}
+/* the boxes under the picks: one field, its button beside it */
+.box{display:grid;gap:12px}
+.inrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.inrow .field{flex:1 1 220px}
+.field{width:100%;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:var(--a-well);box-shadow:inset 0 0 0 1.5px var(--line-hi),inset 0 2px 4px rgba(0,0,0,.35);color:var(--bone);font:400 var(--f2)/1.3 var(--word)}
+.field::placeholder{color:var(--smoke)}.field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act),0 0 18px -8px var(--act-glow)}
+.box .cnt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.box .cnt .n{color:var(--smoke)}
+/* a job: one mark, one bar, one line */
+.job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:16px}
+.job .v{display:grid;gap:8px;min-width:0}
+.bar-p.run i{width:30%;animation:nvgo 1.4s linear infinite}
+@keyframes nvgo{from{transform:translateX(-100%)}to{transform:translateX(340%)}} @media (prefers-reduced-motion: reduce){.bar-p.run i{animation:none;width:100%}}
+/* the read channel */
+.got{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;padding:16px}.got .studying{flex-basis:100%;color:var(--act)}.got .asks{display:flex;gap:12px;flex-basis:100%}
+.got .gface svg{width:56px;height:56px}.got .v{display:grid;gap:4px;min-width:0}
+/* the looks: one carved card per look, a still of a real film in it */
+.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.look{display:grid;align-content:start;gap:8px;padding:8px;border:0;color:var(--ash);text-align:left;cursor:pointer;font:inherit}
+.look .pic{aspect-ratio:16/9}.look .pic>.nopic,.still .pic>.nopic{position:absolute;inset:0}
+.nopic{display:block;background:radial-gradient(60% 70% at 50% 100%,var(--a5-pool),transparent 70%),linear-gradient(180deg,var(--a-deep),var(--a-well))}
+.look .v{display:grid;gap:4px;padding:0 4px 4px}.look .nm{font-size:var(--f2)}.look .meta{font-weight:400}
+.look.on{box-shadow:var(--sh1),0 0 0 2px var(--act) inset}.look.on .nm{color:var(--act)}
+.look:disabled{cursor:not-allowed}.look:disabled .pic{filter:grayscale(1);opacity:.7}
+/* learn from a film: the watch as one slot, the films learned under it */
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:16px}
+.slot .v{display:grid;gap:8px;min-width:0}.slot .lj{display:grid;place-items:center;width:64px}.slot .lj .x{display:none}
+.learnjob .t{font:400 var(--f2)/1.45 var(--word);color:var(--bone)}
+.learnjob.stop .lj .w{display:none}.learnjob.stop .lj .x{display:block}.learnjob.stop .t{color:var(--stop-hi)}.learnjob.done .t{color:var(--act)}
+.refs{display:grid;gap:8px}
+.ref{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:8px}
+.ref .pic{aspect-ratio:16/9}.ref .v{display:grid;gap:4px;min-width:0}.ref b{font:700 var(--f1)/1.3 var(--word);color:var(--bone);overflow-wrap:anywhere}
+.ref small{font:400 var(--f1)/1.3 var(--word);color:var(--ash)}.ref .learned{display:block;padding:0;color:var(--act)}
+/* the right pane: the channel being born */
+.pane{display:grid;gap:24px;padding:32px;align-content:start}
+.birth{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.cradle{position:relative;width:216px;height:216px;display:grid;place-items:center;border-radius:50% 50% 12px 12px/58% 58% 12px 12px;cursor:default;
+  background:radial-gradient(60% 34% at 50% 96%,var(--a5-pool),transparent 70%),linear-gradient(180deg,var(--a-deep),var(--a-well) 70%);
+  box-shadow:inset 0 0 0 1.5px var(--line),inset 14px 18px 28px rgba(0,0,0,.6)}
+.cradle svg{width:176px;height:176px}
+.cradle.empty{opacity:.7;cursor:pointer}
+.cradle.empty::after{content:"";width:120px;height:120px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-hi),inset 0 8px 18px rgba(0,0,0,.5);background:radial-gradient(circle at 40% 34%,color-mix(in srgb,var(--line) 60%,transparent),transparent 70%)}
+.who3{display:grid;gap:8px;justify-items:start;min-width:0}
+.who3 .meta{overflow-wrap:anywhere}
+.nmin{width:100%;min-height:48px;padding:0 12px;margin-left:-12px;border:0;border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1.5px transparent;color:var(--bone);font:600 var(--f4)/1.08 var(--name);letter-spacing:.015em}
+.nmin::placeholder{color:var(--smoke)}.nmin:hover{box-shadow:inset 0 0 0 1.5px var(--line)}.nmin:focus{outline:none;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--act)}
+.nmin:placeholder-shown{box-shadow:inset 0 0 0 1.5px var(--line-hi)}
+.rc{display:grid;gap:16px}.rc:empty{display:none}
+.rows2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.still{display:grid;gap:12px;padding:12px;align-content:start;border:0;color:var(--bone);text-align:left;cursor:pointer;font:inherit}
+.still .pic{aspect-ratio:16/9}
+.still .v{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.still:hover{box-shadow:var(--sh1),0 0 0 1.5px var(--line-hi) inset}
+.chose.wide{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;gap:12px;padding:16px 24px}
+.chose.wide .wd{color:var(--bone);font-size:var(--f2)}
+/* the picker: the rows open in place under the Juju chose line */
+.picker{display:grid;gap:0;padding:8px 16px}
+.rc:not(.open) .picker{display:none}
+.prow{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow>.meta{color:var(--ash)}
+.prow .nb,.who3 .nb{color:var(--smoke);font-style:italic}
+.prow .wd{color:var(--bone)}
+.prow #lenrow{display:block;min-width:0}.prow .lenpick{margin-top:0;gap:8px}.prow .lenpick .big{font-size:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips .btn{min-width:48px;padding:0 12px 4px;font:600 var(--f2)/1 var(--mono)}.chips .btn.on{color:var(--act);box-shadow:inset 0 0 0 2px var(--act);border-color:var(--act)}
+.thumbs{display:flex;gap:4px;flex-wrap:wrap}.thumbs img{width:64px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.titles{display:grid;gap:4px}
+.swt{display:flex;gap:8px;flex-wrap:wrap}.swt button{width:32px;height:32px;border:2px solid var(--line-hi);border-radius:50%;cursor:pointer;padding:0}
+.swt button.changed{outline:2px solid var(--act);outline-offset:2px}
+.okrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;border-radius:12px;cursor:pointer;color:var(--bone);font:400 var(--f1)/1.35 var(--word);box-shadow:inset 0 0 0 1.5px var(--line)}
+.okrow input{width:22px;height:22px;accent-color:var(--act);flex:none}.okrow.nudge{box-shadow:inset 0 0 0 2px var(--need)}
+.delch{justify-self:start;color:var(--ash)}.delch:hover{color:var(--need)}
+#colpick .inks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}#colpick .inks button{width:44px;height:44px;border:2px solid var(--line-hi);border-radius:50%;cursor:pointer}
+#colpick .any{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#colpick input[type=color]{width:64px;height:44px;border:0;background:none;padding:0}
+.hint{color:var(--ash);font:400 var(--f2)/1.4 var(--word)}
+/* the status line (kit2.css gives it a 10 px gap, off the scale) */
+.status{gap:8px}
+@media (max-width:760px){
+  .nv{grid-template-columns:minmax(0,1fr);grid-template-areas:'picks' 'pane' 'under';grid-template-rows:auto;gap:16px}
+  .nv.rest .picks{grid-template-columns:minmax(0,1fr);gap:16px}.nv.rest .pick .art{height:152px}.nv.rest .pick .face-art svg{width:120px;height:120px}
+  .pick .art{height:120px}.pick .lab{padding:12px}
+  .picks.stepped{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .picks.stepped .pick .art{display:none}
+  .picks.stepped .pick{min-height:var(--tap)}
+  .picks.stepped .pick .lab{height:100%;padding:8px;justify-content:center;text-align:center}
+  .picks.stepped .pick .lab .nm{font-size:var(--f1)}
+  .picks.stepped .pick .lab .ic{display:none}
+  .pane{padding:0;gap:16px;background:none;box-shadow:none}
+  .pane>.cn{display:none}
+  .nv:not(.born)>.pane{display:none}
+  .birth{gap:16px}
+  .cradle{width:144px;height:152px}.cradle svg{width:120px;height:120px}.cradle.empty::after{width:88px;height:88px}
+  .rows2{grid-template-columns:minmax(0,1fr)}
+  .still{grid-template-columns:120px minmax(0,1fr);align-items:center}
+  .still .v{display:grid;gap:4px}
+  .prow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .looks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ref{grid-template-columns:96px minmax(0,1fr)}
+}
 </style></head>
 <body data-skin="nocturne" data-room="new-vessel" data-mark="altar" data-door="altar" data-title="New Vessel" data-back="altar.html" data-back-label="Altar">
-<main>
- <div class="nv">
-  <section>
-   <div class="tabs" data-tabs>
-    <button class="tab" data-panel="d-ready" aria-selected="false">Ready-made</button>
-    <button class="tab" data-panel="d-absorb" aria-selected="false">Absorb</button>
-    <button class="tab" data-panel="d-describe" aria-selected="false">Describe</button>
-   </div>
-   <div class="pane" id="d-none"><p class="hint">Pick a look, paste a YouTube channel, or say it in one line.</p></div>
-   <div class="pane" id="d-ready" hidden><div class="looks" id="looks" role="radiogroup" aria-label="Looks"></div></div>
-   <div class="pane" id="d-absorb" hidden>
-    <form class="inrow" id="absorb" novalidate><input class="field" id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a YouTube channel link" aria-label="Channel link"><button class="btn" id="read">Read it</button></form>
-    <div class="reading" id="reading" hidden><div class="bar"><i></i></div><span>Reading the channel</span></div>
-    <div class="got" id="got" hidden></div>
-   </div>
-   <div class="pane" id="d-describe" hidden>
-    <form class="inrow" id="describe" novalidate><input class="field" id="line" maxlength="300" autocomplete="off" placeholder="One line: what is this channel?" aria-label="The channel in one line"><button class="btn" id="say">Keep</button></form>
-   </div>
-   <div class="pane" id="learn" hidden>
+<main class="v5" id="main">
+ <div class="nv rest" id="nv">
+  <div class="tabs picks" data-tabs id="picks">
+   <button class="tab pick s2" data-panel="d-ready" aria-selected="false"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+    <span class="art" id="pkLook"></span><span class="lab"><span class="nm">From a look</span><i data-ic="next"></i></span></button>
+   <button class="tab pick s2" data-panel="d-absorb" aria-selected="false"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+    <span class="art face-art" id="pkChan"></span><span class="lab"><span class="nm">From a channel</span><i data-ic="next"></i></span></button>
+   <button class="tab pick s2" data-panel="d-describe" aria-selected="false"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+    <span class="art"><span class="slip"><p id="pkLine"></p></span></span><span class="lab"><span class="nm">In words</span><i data-ic="next"></i></span></button>
+  </div>
+  <div class="under">
+   <div class="box" id="learn" hidden>
     <form class="inrow" id="refform" novalidate><input class="field" id="ref" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Learn from a film: paste a YouTube video link" aria-label="A film to learn from"><button class="btn" id="refgo">Add</button></form>
+    <div class="slot s1 learnjob" id="learnjob" role="status" hidden><span class="lj" aria-hidden="true"><span class="w" data-a5="emblem" data-name="fm-bend" data-size="64"></span><span class="x" data-a5="seal" data-state="red" data-size="48"></span></span><div class="v"><span class="t"></span><div class="bar-p run"><i></i></div></div></div>
     <div class="refs" id="refs"></div>
    </div>
-  </section>
-  <aside class="panel focus vp" data-frame="crest" aria-label="Your vessel">
-   <div class="jar" id="jar"></div>
+   <div id="d-ready" hidden><div class="looks" id="looks" role="radiogroup" aria-label="Looks"></div></div>
+   <div class="box" id="d-absorb" hidden>
+    <form class="inrow" id="absorb" novalidate><input class="field" id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a YouTube channel link" aria-label="Channel link"><button class="btn" id="read">Read it</button></form>
+    <div class="job s1" id="reading" hidden><span data-a5="seal" data-state="drop" data-size="48"></span><div class="v"><span class="state work">Reading the channel</span><div class="bar-p run"><i></i></div></div></div>
+    <div class="got s1" id="got" hidden></div>
+   </div>
+   <div class="box" id="d-describe" hidden>
+    <div class="cnt"><span class="nm">What is this channel?</span><span class="n" id="left" aria-hidden="true">300</span></div>
+    <form class="inrow" id="describe" novalidate><input class="field" id="line" maxlength="300" autocomplete="off" placeholder="One line, in your words" aria-label="The channel in one line"><button class="btn" id="say">Keep</button></form>
+   </div>
+  </div>
+  <aside class="pane s2" id="pane" aria-label="Your vessel"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+   <div class="birth"><span class="cradle empty" id="jar"></span>
+    <div class="who3" id="who3" hidden><input class="nmin" id="name" maxlength="60" placeholder="Name it" autocomplete="off" aria-label="Name"><span class="meta" id="hdl" data-d hidden></span><span class="state bone" id="vst" hidden>New</span></div></div>
    <div class="rc" id="rc"></div>
   </aside>
  </div>
 </main>
-<footer class="deck"><div class="aside"></div><button class="primary" id="go" disabled>Open the vessel</button></footer>
+<footer class="deck"><div class="aside"></div><button class="primary" id="go" hidden>Open the vessel</button></footer>
 <section class="sheet" id="colpick" hidden aria-labelledby="cpT"><h3 id="cpT">Colour</h3><p class="hint" id="cprole"></p><div class="inks" id="inks"></div>
  <div class="any"><input type="color" id="anycol" aria-label="Any colour"><button class="btn" id="anyset">Use this colour</button><button class="btn bare" id="cpreset">As the look has it</button></div></section>
-<section class="sheet" id="lookpick" hidden aria-labelledby="lpT"><h3 id="lpT">Look</h3><div class="looks" id="looks2" role="radiogroup" aria-label="Looks"></div></section>
+<section class="sheet" id="lookpick" hidden aria-labelledby="lpT"><h3 id="lpT">Look</h3><div class="v5"><div class="looks" id="looks2" role="radiogroup" aria-label="Looks"></div></div></section>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),esc=JUJU.esc;
 let looks=[],V=null,slug=JUJU.param('v')||'',poll=null;
+/* the rows open at once when the room is opened on a channel that exists (Settings, Reshape); a new receipt shows them under Change */
+let open=!!slug;const first=!slug;
+/* a look or a line picked before the channel has a name stays here, in the page: a channel is only kept once it has a name or a link
+   (a look picked and left made a "New vessel / Not named yet" on the Altar, 28 Nov) */
+let D=null;
+const draftV=()=>{const L=looks.find(l=>l.id===D.look);return {name:null,kinds:L&&L.kind?[L.kind]:[],look_from:D.look||null,describe:D.describe||null,door:D.look?'ready-made':'describe',swatches:[],refs:[],films_week:0,minutes:null,route:D.look?{}:{say:'Pick a look'}}};
+const nameFirst=at=>{JUJU.say(at,'Name it first: a channel is kept once it has a name','need');const n=$('name');if(n&&!$('who3').hidden)n.focus()};
 const NB='<span class="nb">Not built yet</span>';
-const lookName=id=>(looks.find(l=>l.id===id)||{}).name||'';
+/* a picture the page may show: http(s), an inline image or a path of this app; anything else is left out */
+const picOk=u=>u&&/^(https?:|data:image\/|\.{0,2}\/)/.test(String(u))?String(u):'';
 /* a look with no film yet shows its own land and sea colours, never a black box (Ambi 26 Nov: "it's just black") */
 const hex=(l,r)=>{const x=((l.swatches||[]).find(s=>s.role===r)||{}).hex||'';return /^#[0-9a-f]{3,8}$/i.test(x)?x:''};
 const plate=l=>{const g=hex(l,'ground'),s=hex(l,'sea')||hex(l,'bg');return g&&s?`<span class="nopic" style="background:radial-gradient(ellipse 38% 46% at 34% 52%,${g} 0 92%,transparent 100%),radial-gradient(ellipse 26% 30% at 74% 38%,${g} 0 90%,transparent 100%),${s}"></span>`:'<span class="nopic"></span>'};
-const lookCard=l=>`<button class="look${V&&V.look_from===l.id?' on':''}" role="radio" aria-checked="${!!(V&&V.look_from===l.id)}" data-look="${esc(l.id)}"${l.locked?' disabled aria-disabled="true"':''}>
-  <span class="ex">${(l.examples.length?l.examples:[{},{}]).slice(0,2).map(x=>x.thumb?`<img src="${esc(x.thumb)}" alt="" loading="lazy">`:plate(l)).join('')}</span>
-  <b data-d>${esc(l.name)}</b><small>${l.locked?'Opens in High Juju':l.examples.length?'Examples of this look':'No example yet'}</small></button>`;
-function drawLooks(){$('looks').innerHTML=looks.map(lookCard).join('');$('looks2').innerHTML=looks.map(lookCard).join('')}
-/* the receipt: what was chosen, what Juju read, and plain "Not built yet" where no program stands behind a line */
-/* the + jar opens Absorb: paste your channel (Ambi 26 Nov: the + did nothing) */
+const still=l=>{const x=l&&(l.examples||[]).find(e=>picOk(e.thumb));return x?`<img src="${esc(x.thumb)}" alt="" loading="lazy">`:l?plate(l):'<span class="nopic"></span>'};
+const lookCard=l=>`<button class="look s1${V&&V.look_from===l.id?' on':''}" role="radio" aria-checked="${!!(V&&V.look_from===l.id)}" data-look="${esc(l.id)}"${l.locked?' disabled aria-disabled="true"':''}>
+  <span class="pic">${still(l)}</span><span class="v"><b class="nm" data-d>${esc(l.name)}</b>${l.locked?'<small class="meta">Opens in High Juju</small>':''}</span></button>`;
+/* the can-list only: a look that opens in High Juju is not drawn and none is greyed (flow/rooms/new-vessel.json: "no look outside the can-list is drawn";
+   each card carries a still of a film made in it, and a High Juju look has none). Its name stays in looks for the receipt. */
+function drawLooks(){const can=looks.filter(l=>!l.locked);$('looks').innerHTML=can.map(lookCard).join('');$('looks2').innerHTML=can.map(lookCard).join('')}
+/* the three picks wear what they hold: the look's still, the channel's face, the line in the person's words */
+const faceSvg=(o)=>window.Art5?Art5.face(o):'';
+let pkKey='';
+function drawPicks(){const L=V&&looks.find(l=>l.id===V.look_from)||looks.find(l=>!l.locked&&(l.examples||[]).some(e=>picOk(e.thumb)))||looks[0];
+ const pic=V&&V.door==='absorb'?picOk(V.avatar):'',seed=V&&V.door==='absorb'&&(V.handle||V.slug)||'@juju',line=(V&&V.describe)||(D&&D.describe)||'';
+ const k=[L&&L.id,pic,seed,line].join('|');if(k===pkKey)return;pkKey=k;
+ $('pkLook').innerHTML=still(L);$('pkChan').innerHTML=faceSvg({pic:pic||undefined,seed,state:'none',size:104});
+ const p=$('pkLine');p.textContent=line||'One line: what is this channel?';p.toggleAttribute('data-d',!!line)}
+/* the cradle: the channel's face (its YouTube picture, or its own sigil from its handle); drawn again only when that changes */
+let faceKey='';
+function drawBirth(){const j=$('jar'),w=$('who3');$('nv').classList.toggle('born',!!V);
+ if(!V){if(faceKey!=='empty'){faceKey='empty';j.className='cradle empty';j.innerHTML=''}w.hidden=true;return}
+ const pic=picOk(V.avatar),seed=V.handle||V.slug||V.name||'new',key=pic+'|'+seed;
+ if(key!==faceKey){faceKey=key;j.className='cradle';j.innerHTML=faceSvg({pic:pic||undefined,seed,state:'new',size:176})}
+ w.hidden=false;const n=$('name');if(document.activeElement!==n&&n.value!==(V.name||''))n.value=V.name||'';if(V.name)JUJU.unsay(n);
+ const h=$('hdl');h.hidden=!V.handle;h.textContent=V.handle||'';$('vst').hidden=!first;
+ if(slug){JUJU.face(V);JUJU.chan(V.handle||null)}}
+function rest(){const any=!!V||!!document.querySelector('#picks .tab[aria-selected=true]');$('nv').classList.toggle('rest',!any);$('picks').classList.toggle('stepped',any);$('main').dataset.main=V?'one':'none'}
+/* the receipt: the look's still, what Juju chose, one Change; the rows open in place; plain "Not built yet" where no program stands */
+/* the empty cradle opens From a channel: paste your channel (Ambi 26 Nov: the + did nothing) */
+/* a tab opens its panel where it can be read: the panel's first line clears the deck at the foot (journey 44, 390 px) */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tab[data-panel]');if(!b)return;setTimeout(()=>{const p=document.getElementById(b.dataset.panel);if(!p||p.hidden)return;const f=p.querySelector('.cnt .nm, h2, h3, label')||p,d=document.querySelector('footer.deck'),lim=(d?d.getBoundingClientRect().top:innerHeight)-24,r=f.getBoundingClientRect();if(r.bottom>lim)scrollBy({top:r.bottom-lim+Math.min(120,lim/4),behavior:'instant'})},0)});
 document.addEventListener('click',e=>{if(!V&&e.target.closest&&e.target.closest('#jar')){const t=document.querySelector('[data-panel="d-absorb"]');if(t)t.click();setTimeout(()=>{const i=document.querySelector('#d-absorb input');if(i)i.focus()},60)}});
-function receipt(I){const v=V;if(!v){$('rc').innerHTML='';$('jar').innerHTML=Art.jar({state:'new'});$('go').disabled=true;return}
+function receipt(I){const v=V;drawBirth();drawPicks();rest();
+ if(!v){$('rc').innerHTML='';$('go').hidden=true;return}
  const L=looks.find(l=>l.id===v.look_from),w=v.films_week||0;
- const rt=v.route||{},niche=v.niche_line?esc(v.niche_line):v.describe?esc(v.describe)+(rt.say?`<br><span class="nb">${esc(rt.say)}</span>`:rt.locked?'<br><span class="nb">Opens in High Juju</span>':''):I&&I.niche?esc(I.niche):I&&I.running?'<span class="nb">Juju is reading the channel</span>':v.door==='absorb'?'<span class="nb">Juju reads it next</span>':L?`<span data-d>Set by the ${esc(L.name)} look</span>`:'<span class="nb">Pick a look</span>';
- const titles=I&&I.titles&&I.titles.length?`<span class="titles">${I.titles.slice(0,3).map(t=>`<span data-d>${esc(t)}</span>`).join('')}</span>`:I&&I.running?'<span class="nb">Reading its titles</span>':'<span data-d>Juju writes a title with each idea</span>';
- const thumbs=L&&L.examples.some(x=>x.thumb)?`<span><span class="thumbs">${L.examples.filter(x=>x.thumb).slice(0,3).map(x=>`<img src="${esc(x.thumb)}" alt="">`).join('')}</span><span class="nb">Examples of this look</span></span>`:'<span data-d>Juju makes one for each film</span>';
- $('rc').innerHTML=`<div class="row"><span>Name</span><input id="name" maxlength="60" placeholder="Name it" value="${esc(v.name||'')}" aria-label="Name"></div>
-  <div class="row"><span>Niche</span><span data-d>${niche}</span></div>
-  <button class="row tap" data-open="lookpick"><span>Look</span><span data-d>${L?esc(L.name):'<span class="nb">Pick a look</span>'}</span></button>
-  <div class="row" id="colrow"><span>Colours</span>${v.swatches&&v.swatches.length?`<span class="sw">${v.swatches.map(x=>{const pv=(v.palette||{})[x.role],h=x.i!=null?(Array.isArray(pv)&&pv[x.i])||x.hex:(typeof pv==='string'?pv:x.hex);return `<button type="button" data-role="${x.role}"${x.i!=null?` data-i="${x.i}"`:''} title="${esc(x.name)}" aria-label="${esc(x.name)}" style="background:${esc(h)}"${(v.palette||{})[x.role]?' class="changed"':''}></button>`}).join('')}</span>`:'<span class="nb">Pick a look</span>'}</div>
-  <div class="row"><span>Titles like</span>${titles}</div>
-  <div class="row"><span>Learn from</span>${v.refs&&v.refs.length?`<span data-d>${v.lesson&&v.lesson.rules&&v.lesson.rules.length?`${v.lesson.rules.length} rules learned from ${v.refs.length} film${v.refs.length>1?'s':''}`:`${v.refs.length} film${v.refs.length>1?'s':''} kept to learn from`}</span>`:'<span class="nb">Paste a film on the left</span>'}</div>
-  <div class="row"><span>Thumbnails</span>${thumbs}</div>
-  <div class="row"><span>Sound</span><span data-d>Juju picks a music bed for each film's mood</span></div>
-  <div class="row"><span>Length</span><span id="lenrow"></span></div>
-  <div class="row"><span>A week</span><span class="chips" id="pace">${[1,3,5,7].map(x=>`<button class="btn${x===w?' on':''}" data-w="${x}" aria-pressed="${x===w}">${x} film${x>1?'s':''}</button>`).join('')}</span></div>
-  <label class="row okrow"><input type="checkbox" id="okset"${okset?' checked':''}><span>I checked the name, niche, look, length and pace above</span></label>
-  <button type="button" class="btn bare delch" id="delch">Delete this channel</button>`;
- $('jar').innerHTML=Art.jar({state:v.name&&v.kinds.length?'needs':'new',label:(v.name||'').slice(0,2).toUpperCase()||undefined});
- Flow.lenpick($('lenrow'),v.minutes,x=>JUJU.patch('/api/tap/channels/'+slug,{minutes:x}).then(load).catch(e=>JUJU.say($('lenrow'),e.say)));
+ const rt=v.route||{},niche=v.niche_line?esc(v.niche_line):v.describe?esc(v.describe)+(rt.say?`<br><span class="nb">${esc(rt.say)}</span>`:rt.locked?'<br><span class="nb">Opens in High Juju</span>':''):I&&I.niche?esc(I.niche):I&&I.running?'<span class="nb">Juju is reading the channel</span>':v.door==='absorb'?'<span class="nb">Juju reads it next</span>':L?`Set by the ${esc(L.name)} look`:'<span class="nb">Pick a look</span>';
+ const titles=I&&I.titles&&I.titles.length?`<span class="titles">${I.titles.slice(0,3).map(t=>`<span data-d>${esc(t)}</span>`).join('')}</span>`:I&&I.running?'<span class="nb">Reading its titles</span>':'<span class="wd">Juju writes a title with each idea</span>';
+ const thumbs=L&&L.examples.some(x=>picOk(x.thumb))?`<span class="thumbs">${L.examples.filter(x=>picOk(x.thumb)).slice(0,3).map(x=>`<img src="${esc(x.thumb)}" alt="">`).join('')}</span>`:'<span class="wd">Juju makes one for each film</span>';
+ const chose=[v.minutes?`${v.minutes} min`:'',w?`${w} a week`:'','Words on screen'].filter(Boolean).join(' · ');
+ $('rc').classList.toggle('open',open);
+ $('rc').innerHTML=`<div class="rows2">
+   <button type="button" class="still s1" data-open="lookpick"><span class="pic">${still(L)}</span><span class="v"><span class="meta">Look</span>${L?`<span class="nm" data-d>${esc(L.name)}</span>`:'<span class="nb">Pick a look</span>'}</span></button>
+   <div class="chose wide s1"><div class="v"><span class="meta">Juju chose</span><span class="wd" data-d>${esc(chose)}</span></div><button type="button" class="quiet${open?' is-done':''}" id="change" aria-expanded="${open}"><i data-ic="${open?'close':'pen'}"></i>${open?'Close':'Change'}</button></div></div>
+  <div class="picker s1" id="picker">
+   <div class="prow"><span class="meta">Niche</span><span class="wd" data-d>${niche}</span></div>
+   <div class="prow" id="colrow"><span class="meta">Colours</span>${v.swatches&&v.swatches.length?`<span class="swt">${v.swatches.map(x=>{const pv=(v.palette||{})[x.role],h=x.i!=null?(Array.isArray(pv)&&pv[x.i])||x.hex:(typeof pv==='string'?pv:x.hex);return `<button type="button" data-role="${x.role}"${x.i!=null?` data-i="${x.i}"`:''} title="${esc(x.name)}" aria-label="${esc(x.name)}" style="background:${esc(h)}"${(v.palette||{})[x.role]?' class="changed"':''}></button>`}).join('')}</span>`:'<span class="nb">Pick a look</span>'}</div>
+   <div class="prow"><span class="meta">Length</span><span id="lenrow"></span></div>
+   <div class="prow"><span class="meta">Films a week</span><span class="chips" id="pace">${[1,3,5,7].map(x=>`<button type="button" class="btn${x===w?' on':''}" data-w="${x}" aria-pressed="${x===w}">${x}</button>`).join('')}</span></div>
+   <div class="prow"><span class="meta">Titles like</span>${titles}</div>
+   <div class="prow"><span class="meta">Learn from</span>${v.refs&&v.refs.length?`<span class="wd" data-d>${v.lesson&&v.lesson.rules&&v.lesson.rules.length?`${v.lesson.rules.length} rules learned from ${v.refs.length} film${v.refs.length>1?'s':''}`:`${v.refs.length} film${v.refs.length>1?'s':''} kept to learn from`}</span>`:'<span class="nb">Paste a film on the left</span>'}</div>
+   <div class="prow"><span class="meta">Thumbnails</span>${thumbs}</div>
+   <div class="prow"><span class="meta">Sound</span><span class="wd">Juju picks a music bed for each film's mood</span></div>
+   ${slug?'<div class="prow"><span></span><button type="button" class="btn bare delch" id="delch">Delete this channel</button></div>':''}
+  </div>
+  <label class="okrow"><input type="checkbox" id="okset"${okset?' checked':''}><span>I checked the name, niche, look, length and pace</span></label>`;
+ Flow.lenpick($('lenrow'),v.minutes,x=>slug?JUJU.patch('/api/tap/channels/'+slug,{minutes:x}).then(load).catch(e=>JUJU.say($('lenrow'),e.say)):nameFirst($('lenrow')));
  /* Ambi 26 Nov: Open the vessel only after the box at the bottom is ticked; the grey button still answers a tap and says why */
- $('go').disabled=false;$('go').setAttribute('aria-disabled',String(!ready()));
+ $('go').hidden=false;$('go').disabled=false;$('go').setAttribute('aria-disabled',String(!ready()));
  JUJU.say($('go'),!v.kinds.length?'Pick a look':!v.name?'Name it':'', 'need');if(v.name&&v.kinds.length)JUJU.unsay($('go'))}
 let okset=false;
-document.addEventListener('click',e=>{if(e.target.id!=='delch'||!V)return;JUJU.deleteChannel(V).then(ok=>{if(ok)JUJU.go('altar.html')}).catch(x=>JUJU.say(e.target,x.say||'Not deleted'))});
+document.addEventListener('click',e=>{if(e.target.closest('#change')){open=!open;receipt(lastI);return}
+ if(e.target.id!=='delch'||!V||!slug)return;JUJU.deleteChannel(V).then(ok=>{if(ok)JUJU.go('altar.html')}).catch(x=>JUJU.say(e.target,x.say||'Not deleted'))});
 const ready=()=>!!(V&&V.name&&V.kinds.length&&okset);
 document.addEventListener('change',e=>{if(e.target.id!=='okset')return;okset=e.target.checked;$('go').setAttribute('aria-disabled',String(!ready()));if(ready())JUJU.unsay($('go'))});
-async function load(){if(!slug){receipt();return}
+let lastI=null;
+async function load(){if(!slug){if(D)V=draftV();receipt();drawLooks();return}
  V=await JUJU.get('/api/tap/channels/'+slug);let I=null;try{I=await JUJU.get('/api/tap/channels/'+slug+'/ideas')}catch(e){}
- receipt(I);drawLooks();drawRefs();if(I&&I.running)watch()}
-function drawRefs(){$('learn').hidden=!slug;const l=(V&&V.refs)||[];$('refs').innerHTML=l.map(r=>`<div class="ref"><img src="${esc(r.thumb)}" alt=""><span><b data-d>${esc(r.title||'')}</b><br><small data-d>${esc(r.channel||'')}${r.views?' · '+JUJU.count(r.views)+' views':''}</small>${r.lesson?`<br><small class="learned" data-d>${esc(r.lesson.verdict||'')}</small><br><small class="learned" data-d>Learned ${(r.lesson.rules||[]).length} rules for your films</small>`:''}</span></div>`).join('')}
+ lastI=I;receipt(I);drawLooks();drawRefs();if(I&&I.running)watch()}
+function drawRefs(){$('learn').hidden=!slug;const l=(V&&V.refs)||[];$('refs').innerHTML=l.map(r=>`<div class="ref s1"><span class="pic">${picOk(r.thumb)?`<img src="${esc(r.thumb)}" alt="">`:''}</span><span class="v"><b data-d>${esc(r.title||'')}</b><small data-d>${esc(r.channel||'')}${r.views?' · '+JUJU.count(r.views)+' views':''}</small>${r.lesson?`<small class="learned" data-d>${esc(r.lesson.verdict||'')}</small><small class="learned" data-d>Learned ${(r.lesson.rules||[]).length} rules for your films</small>`:''}</span></div>`).join('')}
+/* a watch is paid (the Door has Gemini watch the film): the price and a question first, never a second watch of one film (28 Nov) */
+const vid=s=>{const x=String(s||'').trim();if(/^[A-Za-z0-9_-]{11}$/.test(x))return x;const m=/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/.exec(x);return m?m[1]:null};
+/* learned only when the film carries its lesson: a watch that failed keeps the film in the list with no lesson, and may be tried again */
+const learned=id=>!!id&&((V&&V.refs)||[]).some(r=>r.id===id&&r.lesson);
+const price=()=>{const u=V&&typeof V.learn_usd==='number'&&isFinite(V.learn_usd)&&V.learn_usd>0?V.learn_usd:null;return u==null?'about 20 cents a film':u<1?`about ${Math.max(1,Math.round(u*100))} cents a film`:`about $${u.toFixed(2)} a film`};
+const LK=()=>'juju.learn.'+slug;
+const jobGet=()=>{try{return JSON.parse(localStorage.getItem(LK())||'null')}catch(e){return null}};
+const jobSet=v=>{try{v?localStorage.setItem(LK(),JSON.stringify(v)):localStorage.removeItem(LK())}catch(e){}};
+/* the watch, in words: working, done or failed; with THE LEARN JOB the person may leave and come back */
+function status(words,state){const s=$('learnjob');s.hidden=!words;s.classList.toggle('stop',state==='stop');s.classList.toggle('done',state==='done');s.querySelector('.bar-p').hidden=state!=='work';s.querySelector('.t').textContent=words||''}
+let lpoll=null;
+function follow(job){if(lpoll)lpoll.stop();status('Watching the film. You can leave this page: what Juju learns shows here when it is done.','work');
+ lpoll=JUJU.poll('/api/tap/learn/job/'+encodeURIComponent(job.job),a=>{
+  if(a.state==='working')return true;jobSet(null);
+  if(a.state==='done'){status('Learned from the film. Its rules now shape this channel\'s films.','done');load();return false}
+  status(a.say||'Juju could not watch this film. Nothing was charged.','stop');return false},
+  {every:4000,fail:e=>{if(lpoll)lpoll.stop();jobSet(null);status(e.status===404?'This watch is no longer running. Add the film again to try again.':(e.say||'No connection'),'stop')}})}
+/* one watch: the program answers at once with a job (THE LEARN JOB) or, as the 0.4.4 programs do, when the watch is over */
+async function learn(link){status('Watching the film. This takes a minute or two.','work');
+ let a;try{a=await JUJU.long('/api/tap/channels/'+slug+'/refs',{link,job:true},240000)}catch(e){status(e.say||'Juju could not watch this film','stop');throw Object.assign(e,{shown:true})}
+ if(a&&a.state==='working'&&a.job){jobSet({job:a.job,video:a.video||vid(link)});follow({job:a.job});return a}
+ if(a&&a.state==='failed'){status(a.say||'Juju could not watch this film. Nothing was charged.','stop');return a}
+ /* the Mac's program answers with the film it kept: no lesson there means the watch failed (its reason in learn_say) */
+ if(a&&!a.state&&!a.lesson){status(a.learn_say||'Juju could not watch this film.','stop');await load();return Object.assign(a,{state:'failed',say:a.learn_say||'Juju could not watch it'})}
+ status(a&&a.state==='done'&&a.cached?'Juju had already watched this film: its lesson is added, at no cost.':'Learned from the film. Its rules now shape this channel\'s films.','done');await load();return a}
+const ask=()=>JUJU.confirm({title:'Watch this film?',go:'Watch it',stay:'Not now',lines:[{text:'Juju watches the whole film and learns how it is made, for this channel\'s films.',cls:'t'},`It costs ${price()}, from the money set aside.`]});
 $('refform').addEventListener('submit',e=>{e.preventDefault();const link=$('ref').value.trim();if(!link){JUJU.say($('refgo'),'Paste a video link');return}
- JUJU.once($('refgo'),async()=>{$('refgo').textContent='Watching';await JUJU.long('/api/tap/channels/'+slug+'/refs',{link},240000).finally(()=>{$('refgo').textContent='Add'});$('ref').value='';await load()})});
+ const id=vid(link);if(!id){JUJU.say($('refgo'),'Paste a YouTube video link, like youtube.com/watch?v=…');return}
+ if(learned(id)){JUJU.say($('refgo'),'Juju already learned from this film. Nothing was sent.','need');$('ref').value='';return}
+ const j=jobGet();if(j&&j.video===id){JUJU.say($('refgo'),'Juju is already watching this film','need');return}
+ JUJU.once($('refgo'),async()=>{if(!(await ask()))return;$('refgo').textContent='Watching';try{await learn(link)}finally{$('refgo').textContent='Add'}$('ref').value=''},{done:e=>e.shown})});
 /* colours: a swatch opens the look's own inks first, then any colour; the vessel keeps the change */
 let role='',ri=null;
-$('rc').addEventListener('click',e=>{const b=e.target.closest('.sw button');if(!b||!V)return;e.stopPropagation();role=b.dataset.role;ri=b.dataset.i!=null?+b.dataset.i:null;const L=looks.find(l=>l.id===V.look_from)||{},sw=(V.swatches||[]).find(x=>x.role===role)||{};
+$('rc').addEventListener('click',e=>{const b=e.target.closest('.swt button');if(!b||!V)return;e.stopPropagation();role=b.dataset.role;ri=b.dataset.i!=null?+b.dataset.i:null;const L=looks.find(l=>l.id===V.look_from)||{},sw=(V.swatches||[]).find(x=>x.role===role)||{};
  $('cprole').textContent=sw.name||'';$('inks').innerHTML=(L.inks||[]).map(h=>`<button type="button" data-hex="${esc(h)}" style="background:${esc(h)}" aria-label="${esc(h)}"></button>`).join('');$('anycol').value=sw.hex||'#888888';Kit.sheet('colpick').open()});
 /* a list colour (its states, from outside) changes one place in the look's whole list */
 const listWith=h=>{const cur=(V.palette||{})[role];const base=Array.isArray(cur)?cur.slice():((V.theme_lists||{})[role]||[]).slice();base[ri]=h||((V.theme_lists||{})[role]||[])[ri];return base};
 const setCol=h=>JUJU.patch('/api/tap/channels/'+slug,{palette:{[role]:ri!=null?listWith(h):h}}).then(()=>{Kit.sheet('colpick').close();return load()}).catch(x=>JUJU.say($('anyset'),x.say));
 $('inks').addEventListener('click',e=>{const b=e.target.closest('[data-hex]');if(b)setCol(b.dataset.hex)});
 $('anyset').addEventListener('click',()=>setCol($('anycol').value));$('cpreset').addEventListener('click',()=>setCol(null));
-function watch(){if(poll)poll.stop();let n=0;poll=JUJU.poll('/api/tap/channels/'+slug+'/ideas',I=>{receipt(I);if(!I.running)JUJU.get('/api/tap/channels/'+slug).then(v=>{V=v;receipt(I)}).catch(()=>{});return I.running||(!V.niche_line&&++n<6)},{every:4000,fail:()=>{}})}
+function watch(){if(poll)poll.stop();let n=0;poll=JUJU.poll('/api/tap/channels/'+slug+'/ideas',I=>{lastI=I;receipt(I);if(!I.running)JUJU.get('/api/tap/channels/'+slug).then(v=>{V=v;receipt(I)}).catch(()=>{});return I.running||(!V.niche_line&&++n<6)},{every:4000,fail:()=>{}})}
 const setSlug=s=>{slug=s;history.replaceState(null,'','new-vessel.html?v='+s)};
 /* a look: the vessel is made with it, or takes it */
-async function pickLook(id){if(slug)await JUJU.patch('/api/tap/channels/'+slug,{look:id});else setSlug((await JUJU.post('/api/tap/channels',{look:id})).slug);await load()}
+async function pickLook(id){if(slug){await JUJU.patch('/api/tap/channels/'+slug,{look:id});await load();return}D=Object.assign({},D,{look:id});await load();nameFirst($('name'))}
+/* a look that opens in High Juju is not picked here: the card is kept (aria-disabled), and a press says why next to it */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(!b||b.disabled)return;Kit.press(b);JUJU.once(b,async()=>{await pickLook(b.dataset.look);Kit.sheet('lookpick').close()})});
 /* absorb: a channel read from YouTube; then Juju reads its titles and its niche by itself (ju ideas, about a tenth of a cent) */
 $('absorb').addEventListener('submit',e=>{e.preventDefault();const link=$('url').value.trim();if(!link){JUJU.say($('read'),'Paste a channel link');return}
  JUJU.once($('read'),async()=>{$('reading').hidden=false;$('got').hidden=true;
-  try{const r=await JUJU.long('/api/tap/channels',slug?{link,slug}:{link},90000);setSlug(r.slug);
-   $('got').innerHTML=`${r.avatar?`<img src="${esc(r.avatar)}" alt="">`:''}<span><b data-d>${esc(r.handle)}</b><br><span class="hint" data-d>${esc(r.name||'')}</span>${r.existing?'<br><span class="hint" data-d>You already have this channel: it is open below</span>':''}</span>`;$('got').hidden=false;
+  try{const r=await JUJU.long('/api/tap/channels',slug?{link,slug}:{link},90000);setSlug(r.slug);const pic=picOk(r.avatar);
+   $('got').innerHTML=`<span class="gface" data-a5="face" data-state="none" data-seed="${esc(r.handle||r.slug||'')}"${pic?` data-pic="${esc(pic)}"`:''} data-size="56"></span><span class="v"><b class="nm" data-d>${esc(r.handle)}</b><span class="meta" data-d>${esc(r.name||'')}</span>${r.existing?'<span class="hint" data-d>You already have this channel: it is open below</span>':''}</span>`;$('got').hidden=false;
    JUJU.post('/api/tap/channels/'+r.slug+'/ideas').catch(()=>{});await load();watch();
    /* studying the channel: Juju watches its best recent film and keeps the lesson (Ambi 26 Nov: "I thought it was gonna study the whole channel") */
-   if(r.best&&r.best.link&&!r.existing){const g=$('got');g.insertAdjacentHTML('beforeend',`<span class="hint studying" data-d>Juju is watching its best film: ${esc(r.best.title||'')}</span>`);
-    JUJU.long('/api/tap/channels/'+r.slug+'/refs',{link:r.best.link},240000).then(()=>{const x=g.querySelector('.studying');if(x)x.textContent='Juju learned from its best film';load()}).catch(e=>{const x=g.querySelector('.studying');if(x)x.textContent=e.say||'Juju could not watch it'})}}
+   if(r.best&&r.best.link&&!r.existing){const g=$('got');
+    if(learned(vid(r.best.link)))g.insertAdjacentHTML('beforeend','<span class="hint studying" data-d>Juju already learned from its best film</span>');
+    else{g.insertAdjacentHTML('beforeend','<span class="hint studying" data-d></span><span class="asks"><button type="button" class="btn need" data-watch>Watch it</button><button type="button" class="btn bare" data-skip>Not now</button></span>');
+     g.querySelector('.studying').textContent=`Juju can watch its best film to learn how it is made: ${r.best.title||''}. It costs ${price()}.`;
+     const end=w=>{const a=g.querySelector('.asks');if(a)a.remove();const x=g.querySelector('.studying');if(x)x.textContent=w};
+     g.querySelector('[data-skip]').addEventListener('click',()=>end('Not watched. You can add it later under Learn from a film.'));
+     g.querySelector('[data-watch]').addEventListener('click',e=>JUJU.once(e.currentTarget,async()=>{end('Juju is watching its best film: '+(r.best.title||''));const a=await learn(r.best.link).catch(()=>null);
+      const x=g.querySelector('.studying');if(x&&(!a||a.state!=='working'))x.textContent=!a||a.state==='failed'?((a&&a.say)||'Juju could not watch it'):'Juju learned from its best film'}))}}}
   finally{$('reading').hidden=true}})});
-/* describe: one line in the person's words */
+/* describe: one line in the person's words, up to 300 letters, counted down */
+$('line').addEventListener('input',()=>{$('left').textContent=String(300-$('line').value.length)});
 $('describe').addEventListener('submit',e=>{e.preventDefault();const d=$('line').value.trim();if(!d){JUJU.say($('say'),'One line, please');return}
- JUJU.once($('say'),async()=>{if(slug)await JUJU.patch('/api/tap/channels/'+slug,{describe:d});else setSlug((await JUJU.post('/api/tap/channels',{describe:d})).slug);await load();Kit.toast('Kept')})});
-$('rc').addEventListener('click',e=>{const m=null,w=e.target.closest('[data-w]');if(!w||!slug)return;const b=w;
- JUJU.once(b,async()=>{await JUJU.patch('/api/tap/channels/'+slug,m?{minutes:+m.dataset.m}:{films_week:+w.dataset.w});await load()})});
-$('rc').addEventListener('change',e=>{if(e.target.id!=='name'||!slug)return;const n=e.target.value.trim();if(!n)return;
- JUJU.patch('/api/tap/channels/'+slug,{name:n}).then(load).catch(x=>JUJU.say(e.target,x.say))});
-$('rc').addEventListener('keydown',e=>{if(e.target.id==='name'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
-document.querySelector('.tabs').addEventListener('click',()=>{$('d-none').hidden=true});
-$('go').addEventListener('click',()=>{if(!slug||!V)return;
+ JUJU.once($('say'),async()=>{if(slug){await JUJU.patch('/api/tap/channels/'+slug,{describe:d});await load();Kit.toast('Kept');return}D=Object.assign({},D,{describe:d});await load();nameFirst($('name'))})});
+$('rc').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(!w)return;if(!slug){nameFirst(w);return}
+ JUJU.once(w,async()=>{await JUJU.patch('/api/tap/channels/'+slug,{films_week:+w.dataset.w});await load()})});
+/* the name, under the face: a channel is kept once it has one */
+$('name').addEventListener('change',e=>{if(!slug&&!D)return;const n=e.target.value.trim();if(!n)return;
+ (async()=>{if(!slug){const d=D;setSlug((await JUJU.post('/api/tap/channels',d.look?{look:d.look}:{describe:d.describe})).slug);D=null;if(d.look&&d.describe)await JUJU.patch('/api/tap/channels/'+slug,{describe:d.describe})}
+  await JUJU.patch('/api/tap/channels/'+slug,{name:n});await load()})().catch(x=>JUJU.say(e.target,x.say||'Not kept'))});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('picks').addEventListener('click',()=>setTimeout(rest,0));
+$('go').addEventListener('click',()=>{if(!V)return;if(!slug){nameFirst($('go'));return}
  if(!V.kinds.length){JUJU.say($('go'),'Pick a look first','need');return}
- if(!V.name){JUJU.say($('go'),'Name it first','need');$('name')&&$('name').focus();return}
- if(!okset){JUJU.say($('go'),'Tick the box at the bottom to confirm your settings','need');const b=$('okset');if(b){b.closest('.row').scrollIntoView({behavior:'smooth',block:'center'});b.closest('.row').classList.add('nudge');setTimeout(()=>b.closest('.row').classList.remove('nudge'),1600)}return}
+ if(!V.name){JUJU.say($('go'),'Name it first','need');$('name').focus();return}
+ if(!okset){JUJU.say($('go'),'Tick the box at the bottom to confirm your settings','need');const b=$('okset');if(b){const r=b.closest('.okrow');r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('nudge');setTimeout(()=>r.classList.remove('nudge'),1600)}return}
  JUJU.go('crossroads.html?ch='+slug)});
+receipt();
 JUJU.ready(async()=>{try{looks=(await JUJU.get('/api/tap/looks')).looks;drawLooks();await load()}catch(e){JUJU.say($('go'),e.say)}
+ /* coming back to a watch that is still running */
+ if(slug){const j=jobGet();if(j){if(learned(j.video)){jobSet(null);status('Learned from the film. Its rules now shape this channel\'s films.','done')}else follow(j)}}
  if(V){const t=document.querySelector(`.tab[data-panel="d-${V.door==='ready-made'?'ready':V.door||'ready'}"]`);if(t)t.click()}});
 })();
 </script>

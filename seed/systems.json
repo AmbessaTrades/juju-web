@@ -12,6 +12,7 @@
    "green-ledger",
    "long-ice"
   ],
+  "makes": true,
   "swatches": [
    {
     "role": "bg",
@@ -133,6 +134,7 @@
    "green-ledger",
    "long-ice"
   ],
+  "makes": true,
   "swatches": [
    {
     "role": "bg",
@@ -249,6 +251,7 @@
   "themes": [
    "duppy-time-night"
   ],
+  "makes": false,
   "swatches": [
    {
     "role": "bg",
@@ -363,6 +366,7 @@
   "kind": "night",
   "locked": true,
   "themes": [],
+  "makes": false,
   "swatches": [],
   "inks": [],
   "examples": [
@@ -384,6 +388,7 @@
   "kind": null,
   "locked": true,
   "themes": [],
+  "makes": false,
   "swatches": [],
   "inks": [],
   "examples": []
@@ -401,6 +406,7 @@
    "green-ledger",
    "long-ice"
   ],
+  "makes": false,
   "swatches": [
    {
     "role": "bg",
@@ -515,6 +521,7 @@
   "kind": null,
   "locked": true,
   "themes": [],
+  "makes": false,
   "swatches": [],
   "inks": [],
   "examples": []
@@ -525,6 +532,7 @@
   "kind": null,
   "locked": true,
   "themes": [],
+  "makes": false,
   "swatches": [],
   "inks": [],
   "examples": []
@@ -535,6 +543,7 @@
   "kind": null,
   "locked": true,
   "themes": [],
+  "makes": false,
   "swatches": [],
   "inks": [],
   "examples": []
@@ -545,6 +554,7 @@
   "kind": null,
   "locked": true,
   "themes": [],
+  "makes": false,
   "swatches": [],
   "inks": [],
   "examples": []

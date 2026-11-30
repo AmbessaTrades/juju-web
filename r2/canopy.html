@@ -7,51 +7,51 @@
    .longpress  a hold-to-confirm fill on any button (Lock this winner, Go back to version)
    .figs       two hero figures side by side with their unit and source */
 body{--focus-x:36%;--focus-y:40%}
-.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 .treep{padding:14px 14px 16px}
 .treebox{position:relative;width:100%;aspect-ratio:1120/840;touch-action:pan-y;overflow:hidden}
 .phonetools{display:none}
 .treebox>.art.tree{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.spot{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;min-width:64px;padding:0;border:0;background:none;cursor:pointer;color:var(--ash);font:600 13px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.spot{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;min-width:64px;padding:0;border:0;background:none;cursor:pointer;color:var(--ash);font:600 var(--f1)/1 var(--word);letter-spacing:.12em;text-transform:uppercase}
 .spot i{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
 .spot span{padding:6px 10px 4px;background:color-mix(in oklab,var(--a-deep) 82%,transparent);box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
 .spot:hover i{box-shadow:inset 0 0 0 2px var(--line-hi)} .spot:hover{color:var(--bone)}
 .spot.on{color:var(--need)} .spot.on span{box-shadow:inset 0 0 0 1px var(--need);color:var(--need)}
-.roots{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;padding:12px 6px 0;border-top:1px solid var(--line)}
+.roots{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;padding:12px 6px 0;border-top:1px solid var(--line)}
 .roots .lab{margin-right:4px}
 .roots .chip{height:44px;gap:8px} .roots .chip .num{color:var(--work)}
-.side{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);min-width:0}
-.trunk .figs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
-.trunk .fig small{font-size:13.5px}
-.trunk .when{margin-top:12px;font-size:13.5px;color:var(--smoke)}
-.trunk .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.trunkbtn{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;min-height:44px;cursor:pointer;color:var(--smoke);font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.side{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);min-width:0}
+.trunk .figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.trunk .fig small{font-size:var(--f1)}
+.trunk .when{margin-top:12px;font-size:var(--f1);color:var(--ash)}
+.trunk .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.trunkbtn{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;min-height:44px;cursor:pointer;color:var(--ash);font:600 var(--f1)/1 var(--word);letter-spacing:.16em;text-transform:uppercase}
 .trunkbtn:hover{color:var(--bone)} .trunkbtn .glyph{width:16px;height:16px}
 .bough .pill{margin-bottom:12px}
 .deck .status .emblem{width:22px;height:22px;color:var(--need)}
-.bough .rows{margin-top:14px}
-.bough .row .val{font-family:"JetBrains Mono",monospace;color:var(--work)}
+.bough .rows{margin-top:16px}
+.bough .row .val{font-family:var(--mono);color:var(--work)}
 .bough .row.twig .val{color:var(--stop-hi)}
-.bough .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bough .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .marks5{display:none}
-.grove{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.grove{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .grove button{display:grid;justify-items:center;gap:8px;padding:10px 6px 14px;border:0;background:linear-gradient(180deg,var(--lift),var(--card));box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;color:var(--bone);font:inherit}
 .grove button:hover{box-shadow:inset 0 0 0 2px var(--line-hi)}
 .grove .art.tree{width:100%;height:auto}
-.grove b{font:600 17px/1.2 "Spectral SC",serif}
-.grove .num{font-size:13.5px;color:var(--ash)}
-.field{width:100%;min-height:48px;padding:10px 14px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.4 "Lato",sans-serif}
+.grove b{font:600 17px/1.2 var(--name)}
+.grove .num{font-size:var(--f1);color:var(--ash)}
+.field{width:100%;min-height:48px;padding:10px 14px;border:0;background:var(--a-well);box-shadow:inset 0 0 0 2px var(--line);color:var(--bone);font:400 16px/1.4 var(--word)}
 textarea.field{min-height:96px;resize:vertical}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.boxes label{display:grid;gap:6px;font-size:14px;color:var(--ash)}
-.readback{display:grid;gap:6px;margin-top:12px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.boxes label{display:grid;gap:8px;font-size:14px;color:var(--ash)}
+.readback{display:grid;gap:8px;margin-top:12px}
 .longpress{position:relative;overflow:hidden}
 .longpress .fillbar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--need);pointer-events:none}
 .longpress.holding .fillbar{width:100%;transition:width 1s linear}
-.sheetrows{display:grid;gap:8px;margin-top:14px}
+.sheetrows{display:grid;gap:8px;margin-top:16px}
 .ten{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-.ten th,.ten td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left} .ten th{font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
-.ten td.n{font-family:"JetBrains Mono",monospace;text-align:right} .ten th.n{text-align:right}
+.ten th,.ten td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left} .ten th{font:600 var(--f1)/1 var(--word);letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.ten td.n{font-family:var(--mono);text-align:right} .ten th.n{text-align:right}
 @media (max-width:760px){
   .stage{grid-template-columns:minmax(0,1fr);gap:16px}
   .treep{padding:8px 8px 12px}
@@ -60,15 +60,27 @@ textarea.field{min-height:96px;resize:vertical}
   .treep{position:relative}
   .deck .aside .status.bn{display:none}
   .marks5{display:flex;justify-content:space-between;gap:4px;margin-top:8px}
-  .marks5 button{flex:1;height:48px;border:0;background:none;color:var(--smoke);cursor:pointer;display:grid;place-items:center;position:relative}
+  .marks5 button{flex:1;height:44px;border:0;background:none;color:var(--ash);cursor:pointer;display:grid;place-items:center;position:relative}
   .marks5 button .emblem{width:24px;height:24px}
   .marks5 button[aria-current]{color:var(--need)} .marks5 button[aria-current]::after{content:"";position:absolute;bottom:2px;left:30%;right:30%;height:3px;background:var(--need)}
-  .roots{flex-wrap:nowrap;overflow-x:auto;margin:6px -8px 0;padding:12px 8px 2px}
+  .roots{flex-wrap:nowrap;overflow-x:auto;margin:8px -8px 0;padding:12px 8px 2px}
   .roots .chip{flex:none}
   .grove{grid-template-columns:1fr 1fr}
   .boxes{grid-template-columns:1fr}
   .trunk .fig{font-size:24px}
 }
+/* 0.5 fixes: the deck is solid on the phone, so the trunk cannot show through it; the phone's tools sit on a dark chip; the status row is on the scale; the bough title comes before its pill */
+@media (max-width:760px){.deck{background:var(--void);padding:8px 16px 12px} .treebox{aspect-ratio:1120/440} .roots{margin-top:0;padding:8px 6px 0} .treep{padding:8px 8px 4px} .bough .pill{margin-bottom:8px} .trunk .figs{margin-top:8px} .trunk .when{margin-top:4px} .trunk .acts{margin-top:0}.side{gap:16px} .trunk .pill{margin-top:0}}
+.phonetools .btn{background:var(--card);color:var(--bone);box-shadow:inset 0 0 0 1px var(--line)}
+.spot span{background:var(--void)}
+[data-skin="daylight"] .roots .chip .num{color:#0B5A54}
+[data-skin="daylight"] .spot.on,[data-skin="daylight"] .spot.on span{color:#7A5200}
+.status{gap:8px}
+.when{color:var(--ash)}
+#bough{display:flex;flex-direction:column;align-items:stretch}
+#bough>h2,#bough>h3{order:-1;align-self:flex-start}
+#bough>.pill{align-self:flex-start}
+.bough .row .name{line-height:1.3}
 </style></head>
 <body data-skin="nocturne" data-room="canopy" data-title="The Canopy" data-channel="Library of Tehuti" data-chan-state="" data-back="vessel.html" data-back-label="Vessel" data-tank="asleep" data-who="A">
 <main>
@@ -88,7 +100,7 @@ textarea.field{min-height:96px;resize:vertical}
 <div data-tools><button class="chip only-desk" data-open="key" data-u="u21">Key</button><button class="chip only-desk grovebtn" data-u="u22">Grove</button></div>
 <footer class="deck"><div class="aside" id="aside"></div><button class="primary" id="go">Make a film</button></footer>
 
-<section class="sheet" id="key" hidden><h3>Key</h3><div class="rows" style="margin-top:14px" id="keyrows"></div></section>
+<section class="sheet" id="key" hidden><h3>Key</h3><div class="rows" style="margin-top:16px" id="keyrows"></div></section>
 <section class="sheet" id="tensheet" hidden><h3>The last ten films</h3><p class="small" id="tenline"></p><div id="tenbody"></div><div class="acts"><button class="btn need" data-open="studio" data-u="u13">Add numbers from YouTube Studio</button></div></section>
 <section class="sheet" id="blossom" hidden><h3 id="bltitle">Blossom</h3><p class="small" id="blline"></p><div class="sheetrows" id="blrows"></div><div class="acts" id="blacts"></div></section>
 <section class="sheet" id="words" hidden><h3>The words its flops share</h3><p class="small" id="wline"></p><div class="sheetrows" id="wrows" data-u="u10"></div></section>
@@ -97,7 +109,7 @@ textarea.field{min-height:96px;resize:vertical}
 <section class="sheet" id="lesson" hidden><h3>A lesson Juju wrote</h3><p class="small"><span class="pill sample">sample</span> <span data-d>Tested on 3 unseen videos: passed</span></p><p style="margin-top:12px" data-d>Titles that name a single number beat titles that name a list, on this channel.</p><p class="small" style="margin-top:8px" data-d>From: The Pharaoh's Day, Hour by Hour; What Egypt Looks Like Without the Nile; and three more. It would deal number titles first.</p><div class="acts"><button class="btn need" id="keeplesson" data-u="u20">Keep this lesson</button><button class="btn bare" data-close>No</button></div></section>
 <section class="sheet" id="studio" hidden><h3>Numbers from YouTube Studio</h3><p class="small">Optional, any box</p>
  <div class="boxes" id="boxes"></div>
- <label class="small" style="display:grid;gap:6px;margin-top:14px">Paste what Studio shows<textarea class="field" id="paste" data-u="u14" placeholder="Paste the text or table copied from Studio"></textarea></label>
+ <label class="small" style="display:grid;gap:8px;margin-top:16px">Paste what Studio shows<textarea class="field" id="paste" data-u="u14" placeholder="Paste the text or table copied from Studio"></textarea></label>
  <div class="readback" id="readback"></div>
  <div class="acts"><button class="btn need" id="looksright" data-u="u15" data-a="a11">Looks right</button><button class="btn" id="changeit" data-u="u16">Change it</button></div></section>
 
@@ -138,7 +150,7 @@ const V={
  failed:{b:bare,pill:['dim','Waiting for film one'],go:['Make a film','cauldron.html?from=canopy','u23'],trunk:'failed'},
  offline:{b:bare,pill:['dim','Waiting for film one'],go:['Make a film','cauldron.html?from=canopy','u23'],trunk:'offline'},
  grove:{b:bare,go:['Make a film','cauldron.html?from=canopy','u23'],grove:1},
- receipt:{b:[{state:'bud'},{},{},{},{}],pill:['','Holding'],go:['Read again'],trunk:'receipt'}
+ receipt:{b:[{state:'bud'},{},{},{},{}],pill:['','Holding'],go:['Refresh'],trunk:'receipt'}
 };
 const v=V[S]||V.today;let focus=v.focus||0;
 const phone=()=>matchMedia('(max-width:760px)').matches;
@@ -182,19 +194,19 @@ function drawBough(){const el=$('bough'),bs=v.b[focus]||{},[n]=BOUGHS[focus];let
 /* the trunk: real numbers, each with its source and date */
 function drawTrunk(){const el=$('trunk'),t=v.trunk;let h=`<button class="trunkbtn" data-open="tensheet" data-u="u17">Trunk${Art.glyph('go')}</button>`;
  if(t==='none')h+=`<div class="figs"><div class="fig" data-d>0<small>uploads</small></div><div class="fig" data-d>0<small>subscribers</small></div></div>`;
- else if(t==='receipt')h+=`<div class="rows" style="margin-top:10px"><div class="row" style="cursor:default"><span class="tile">${Art.pip({state:'now'})}</span><b class="name" style="font-size:16px" data-d>${FILM}</b><span class="val num" data-d data-a="a9">film 1</span></div></div><label style="display:grid;gap:6px;margin-top:12px"><input class="field" id="views" inputmode="numeric" placeholder="Views" aria-label="Views of film 1, typed"></label>`;
+ else if(t==='receipt')h+=`<div class="rows" style="margin-top:12px"><div class="row" style="cursor:default"><span class="tile">${Art.pip({state:'now'})}</span><b class="name" style="font-size:16px" data-d>${FILM}</b><span class="val num" data-d data-a="a9">film 1</span></div></div><label style="display:grid;gap:8px;margin-top:12px"><input class="field" id="views" inputmode="numeric" placeholder="Views" aria-label="Views of film 1, typed"></label>`;
  else h+=`<div class="figs"><div class="fig" data-d>277,000<small>subscribers</small></div><div class="fig" data-d>3,700<small>median views</small></div></div><p class="when" data-d>${t==='failed'?'Last read 24 Nov, 09:40':t==='offline'?'Last read 24 Nov, 09:40':'24 Nov, from the brief'}</p>`;
  const act=[];
  if(t==='reading')act.push(`<span class="status" data-a="a1">${Art.pip({state:'now'})}Reading</span>`);
- else if(t==='failed')act.push(`<span class="pill stop">Not read</span>`,`<button class="btn" id="readagain" data-u="u18">${Art.glyph('retry')}Read again</button>`);
+ else if(t==='failed')act.push(`<span class="pill stop">Not read</span>`,`<button class="btn" id="readagain" data-u="u18">${Art.glyph('retry')}Refresh</button>`);
  else if(t==='offline')act.push(`<span class="pill dim">No network</span>`,`<button class="btn" data-open="studio" data-u="u13">Studio</button>`);
  else if(t==='studio')act.push(`<button class="btn need" data-open="studio" data-u="u13">Add from Studio</button>`);
  else if(t==='filmN')act.push(`<span class="status" data-a="a9">${Art.pip({state:'now'})}Reading film 1</span>`);
  else if(t==='receipt')act.push(`<a class="btn" id="backrcpt" href="pact.html?from=canopy" data-u="u27" aria-disabled="true">Back to the receipt</a>`);
- else if(t!=='none')act.push(`<button class="btn" id="readagain" data-u="u18">${Art.glyph('retry')}Read again</button>`);
+ else if(t!=='none')act.push(`<button class="btn" id="readagain" data-u="u18">${Art.glyph('retry')}Refresh</button>`);
  if(act.length)h+=`<div class="acts">${act.join('')}</div>`;
  el.innerHTML=h;
- const ra=$('readagain');if(ra)ra.onclick=()=>{ra.disabled=true;ra.innerHTML=Art.pip({state:'now'})+'Reading';setTimeout(()=>{ra.disabled=false;ra.innerHTML=Art.glyph('retry')+'Read again';if(t==='failed')Kit.toast('The channel page did not answer. Type the numbers instead',{state:'stop'});else Kit.toast('Read now: 3,700 median views')},1200)};
+ const ra=$('readagain');if(ra)ra.onclick=()=>{ra.disabled=true;ra.innerHTML=Art.pip({state:'now'})+'Reading';setTimeout(()=>{ra.disabled=false;ra.innerHTML=Art.glyph('retry')+'Refresh';if(t==='failed')Kit.toast('The channel page did not answer. Type the numbers instead',{state:'stop'});else Kit.toast('Read now: 3,700 median views')},1200)};
  if(t==='receipt'){const bk=$('backrcpt');bk.style.opacity=.5;bk.addEventListener('click',e=>{if(bk.getAttribute('aria-disabled')==='true'){e.preventDefault();Kit.toast('Read film 1 first, or type its views')}})}}
 
 /* the one action follows the picked bough */

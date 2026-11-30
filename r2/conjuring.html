@@ -4,132 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juju · Conjuring</title>
-<link rel="stylesheet" href="kit2.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script>
+<link rel="stylesheet" href="kit2.css"><link rel="stylesheet" href="kit5.css"><script src="kit2.js"></script><script src="light.js"></script><script src="art.js"></script><script src="phone.js"></script><script src="api.js"></script><script src="flow.js"></script>
 <style>
-/* Conjuring: one film being made. The stages are one vertical list at both sizes, minutes left on the right.
-   All state is read from GET /api/runs/{id}; closing the page loses nothing. Contract: runs/app/API.md.
-   Layout only; every colour is a kit token. */
-body{--focus-x:30%;--focus-y:46%}
-.cat{animation:none} .chip.tank{white-space:nowrap}
-.conj{flex:1;display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px 72px;align-content:center;align-items:center;width:100%}
-.pot{grid-row:1/3;display:grid;justify-items:center}
-.pot .niche{width:336px;height:408px;--arch:168px}
-.pot .niche .art.jar{height:352px;width:auto;margin-bottom:-2px}
-.pot .ledge{width:400px}
-.info{display:grid;gap:8px;align-self:end;min-width:0}
-.info .h2{overflow-wrap:anywhere}
-.big[hidden]{display:none} .big{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-.big .fig{font-size:56px;white-space:nowrap} .big .fig.warn{color:var(--need)}
-.stages{list-style:none;margin:0;padding:0;display:grid;align-self:start}
-.stg{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:0 16px;align-items:center;min-height:72px;border-top:2px solid var(--line)}
-.stg:last-child{border-bottom:2px solid var(--line)}
-.stg .art.seal{width:56px;height:56px}
-.stg b{font:600 22px/1.2 "Spectral SC",serif;letter-spacing:.015em}
-.stg .v{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:28px;color:var(--ash)}
-.stg .v .pip{width:24px;height:24px}
-.stg.now b{color:var(--work)} .stg.now .v{color:var(--bone)} .stg.next b{color:var(--smoke)} .stg.held b{color:var(--bone)} .stg.failed b{color:var(--stop-hi)} .stg.yours b{color:var(--need)}
-.why{text-wrap:balance;font:400 26px/1.35 "Spectral",serif;color:var(--bone)} .why:empty{display:none} .why.work{color:var(--work)} .why.stop{color:var(--stop-hi)} .why.need{color:var(--need)}
-.stg .bar{position:absolute;z-index:1;left:0;right:0;bottom:-2px;height:2px;background:transparent} .stg .bar i{display:block;height:2px;width:0;background:var(--work);transition:width .8s linear}
-.conj.wait .info,.conj.wait .stages{visibility:hidden}
-/* nothing to show: the sleeping jar stands alone in the middle */
-.conj.none{grid-template-columns:minmax(0,1fr);justify-items:center} .conj.none .info,.conj.none .stages{display:none}
+/* Conjuring, 0.5 (v5: mockups/v5/conjuring.html, flow/rooms/conjuring.json): one film being made, as a pot that changes.
+   Desktop: the films in the pot beside the opened one. Phone: the opened pot alone. At rest there is nothing to press.
+   Data: GET /api/runs/{id} on the Mac (runs/app/API.md); where that is not built (the phone's program, the web) the same film is read
+   from GET /api/tap/films/{id}. Every word, figure and picture comes from those answers; Art5 draws the pot, the faces and the studs' frame.
+   Not drawn, because no answer carries them yet (mockups/r2/PORT-NEEDS.md): the parts as slips, the frames, the craft cards, the words, a price. */
+.wk5{flex:1;display:grid;gap:24px;align-items:start;min-width:0;width:100%}
+@media (min-width:761px){.wk5{grid-template-columns:360px minmax(0,1fr)}.wk5.solo{grid-template-columns:minmax(0,1fr)}}
+/* the films in the pot (desktop): the opened one is marked; a row opens its film */
+.list{display:none}
+@media (min-width:761px){.list{display:grid;gap:8px;align-content:start;padding:16px;position:sticky;top:8px}.list:empty,.wk5.solo .list{display:none}}
+.row5{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;align-items:center;padding:8px;border-radius:12px;color:inherit;text-decoration:none;position:relative}
+.row5[aria-current=true]{background:linear-gradient(90deg,color-mix(in oklab,var(--act) 14%,transparent),transparent);box-shadow:inset 3px 0 0 var(--act)}
+.row5 .tile{grid-row:1/3;width:64px;height:64px;border-radius:10px;display:grid;place-items:end center;overflow:hidden;
+  background:radial-gradient(70% 50% at 50% 92%,var(--a5-pool),transparent 72%),linear-gradient(180deg,transparent,color-mix(in srgb,var(--a-deep) 35%,transparent));box-shadow:inset 0 0 0 1px var(--line)}
+.row5 .tile.need{background:radial-gradient(70% 50% at 50% 92%,color-mix(in srgb,var(--need) 26%,transparent),transparent 72%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--need) 60%,transparent)}
+.row5 .tile svg{width:48px;height:auto;margin-bottom:2px}
+.row5 .ttl{font:400 var(--f2)/1.25 var(--word);color:var(--bone);overflow-wrap:anywhere}
+.row5 .st5{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row5 .st5 .n{color:var(--ash);font-size:var(--f1)}
+.cold svg.a5-pot .a5-halo{display:none} .cold svg.a5-pot{filter:saturate(.4) brightness(.78)}
+
+/* the pot that changes */
+.scene{display:grid;gap:16px;justify-items:center;align-content:start;padding:24px 24px 32px;text-align:center;min-width:0;width:100%;justify-self:stretch}
+@media (min-width:761px){.scene{padding:32px 48px 48px;gap:24px;min-height:calc(100vh - 160px)}}
+.scene .ttl5{font:600 var(--f3)/1.2 var(--name);letter-spacing:.015em;color:var(--bone);max-width:560px;margin:0;overflow-wrap:anywhere}
+@media (min-width:761px){.scene .ttl5{font-size:var(--f4)}}
+.ttl5:empty{display:none}
+/* the plan's shape round the rim: one carved stud for each step, lit as it is done, the step in hand glowing, a broken one sealed red */
+.rim{position:relative;width:300px;height:184px;display:grid;place-items:end center}
+.rim .arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rim .arc path{fill:none;stroke:color-mix(in srgb,var(--frame) 55%,transparent);stroke-width:2;vector-effect:non-scaling-stroke}
+.rim .stud{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;z-index:2;box-shadow:inset 0 0 0 1.5px var(--line-hi);background:color-mix(in srgb,var(--a-deep) 50%,transparent)}
+.rim .stud.done{background:radial-gradient(circle at 34% 30%,var(--frame-hi),var(--metal) 48%,var(--frame-lo) 100%);box-shadow:0 2px 3px rgba(0,0,0,.6),0 0 0 1.5px color-mix(in srgb,var(--frame-lo) 70%,transparent)}
+.rim .stud.now{background:radial-gradient(circle at 34% 30%,#fff,var(--act) 55%);box-shadow:0 0 0 2px color-mix(in srgb,var(--act) 50%,transparent),0 0 12px var(--act-glow)}
+.rim .stud.failed{background:radial-gradient(circle at 35% 30%,var(--stop-hi),var(--m-wax) 60%,#4A0E14);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rim .stud.big{width:20px;height:20px;margin:-10px 0 0 -10px}
+.rim .pot5{position:relative;z-index:1;line-height:0}
+.rim .pot5 svg{width:128px;height:auto}
+.rim .fc5{position:absolute;right:28px;bottom:16px;z-index:3;line-height:0}
+.rim .fc5 svg{width:56px;height:56px}
+@media (min-width:761px){.rim{width:420px;height:244px}.rim .pot5 svg{width:172px}.rim .fc5{right:56px}}
+/* done: the film's own first picture rising out of the opened pot */
+.rise{position:absolute;left:50%;top:16px;width:132px;margin-left:-66px;z-index:2;border-radius:6px;overflow:hidden;line-height:0;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--hot) 70%,transparent),0 0 28px color-mix(in srgb,var(--hot) 45%,transparent),0 12px 20px -8px #000;animation:rise5 280ms var(--ease) both}
+.rise img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@keyframes rise5{0%{transform:translateY(48px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@media (min-width:761px){.rise{width:200px;margin-left:-100px;top:0}}
+/* the steps in words under the pot */
+.stages{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;font:700 var(--f1)/1.3 var(--word);letter-spacing:.03em;color:var(--smoke)}
+.stages:empty{display:none}
+.stg{display:inline-flex;align-items:center;gap:8px}
+.stg+.stg::before{content:"·";color:var(--smoke);margin-right:0}
+.stg.done{color:var(--ash)} .stg.now{color:var(--act)} .stg.held{color:var(--bone)} .stg.failed{color:var(--stop-hi)} .stg.yours{color:var(--need-hi)}
+.stg .pr{color:var(--ash);font-weight:400}
+.line5{margin:0;font:400 var(--f2)/1.35 var(--word);color:var(--bone);max-width:480px;text-wrap:balance}
+.line5:empty{display:none} .line5.work{color:var(--bone)} .line5.stop{color:var(--stop-hi)} .line5.need{color:var(--need-hi)}
+.big{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.big[hidden]{display:none}
+.big .fig{font:700 var(--f2)/1 var(--word);color:var(--bone);white-space:nowrap} .big .fig.warn{color:var(--need-hi)}
+.big .state.work{color:var(--act)} .big .state.stop{color:var(--stop-hi)} .big .state.need{color:var(--need-hi)}
+/* the film as it is drawn: one thin bar, the drawn seconds of the whole */
+.drawn{display:grid;gap:8px;width:100%;max-width:560px;justify-items:center}
+.drawn[hidden]{display:none}
+.drawn .bar5{width:100%;height:6px;border-radius:99px;background:color-mix(in srgb,var(--a-deep) 50%,transparent);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.drawn .bar5 i{display:block;height:100%;width:0;background:var(--act);box-shadow:0 0 8px var(--act-glow);transition:width .8s linear}
+.drawn .dn5{font:700 var(--f1)/1 var(--mono);color:var(--ash);text-align:center}
+/* Stop: a quiet text key under the pot, never green */
+.foot5{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.foot5:not(:has(:not([hidden]))){display:none}
+.stopq .ring{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-hi);display:grid;place-items:center}
+.stopq .ring i{width:8px;height:8px;border-radius:2px;background:var(--stop-hi)}
+.stopq{position:relative;touch-action:none;user-select:none}
+.stopq .ring{position:relative}
+.stopq.holding .ring::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--stop-hi);animation:ring5 1s linear forwards}
+@keyframes ring5{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.stopq[hidden]{display:none}
+/* waiting for the first answer: the pot only */
+.wk5.wait .scene>:not(.rim){visibility:hidden}
+/* nothing to show: the cold pot stands alone */
+.wk5.none .ttl5,.wk5.none .stages,.wk5.none .big,.wk5.none .drawn{display:none}
+.deck.rest{display:none}
 @media (max-width:760px){
   .main{min-height:calc(100dvh - 74px - env(safe-area-inset-bottom))}
-  .conj{grid-template-columns:120px minmax(0,1fr);gap:24px 16px;align-content:start;padding-top:16px}
-  .pot{grid-row:1} .pot .niche{width:104px;height:144px;--arch:52px} .pot .niche .art.jar{height:124px} .pot .ledge{width:120px;height:16px}
-  .info{align-self:center;gap:8px}
-  .conj.none{grid-template-columns:minmax(0,1fr);align-content:center;padding:0} .conj.none .niche{width:208px;height:264px;--arch:104px} .conj.none .niche .art.jar{height:224px} .conj.none .ledge{width:248px;height:22px}
-  .info .h2{font-size:20px}
-  .why{font-size:20px}
-  .big{gap:8px;min-height:40px} .big .fig{font-size:40px}
-  .stages{grid-column:1/-1}
-  .stg{grid-template-columns:48px minmax(0,1fr) auto;min-height:72px} .stg .art.seal{width:48px;height:48px}
-  .stg b{font-size:20px}
-  #stop{width:100%}
+  .scene{padding:24px 16px 32px}
+  .wk5.solo .rim{width:340px;height:250px} .wk5.solo .rim .pot5 svg{width:176px}
+  .rim{max-width:100%}
+  #go{width:100%}
 }
 </style>
 </head>
-<body data-skin="nocturne" data-room="conjuring" data-door="altar" data-title="Conjuring" data-channel="Library of Tehuti" data-back="altar.html" data-back-label="Altar" data-tank="ok" data-who="A">
-<main>
- <div class="conj wait" id="conj">
-  <div class="pot"><div class="niche" id="niche"></div><i class="ledge"></i></div>
-  <div class="info">
-   <h2 class="h2" id="title" data-d></h2>
-   <p class="why" id="why" data-d role="status"></p>
-   <div class="big"><span class="fig" id="left" data-d aria-live="off"></span><span class="pill" id="state" role="status" hidden></span></div>
-  </div>
-  <ol class="stages" id="stages"></ol>
+<body data-skin="nocturne" data-room="conjuring" data-door="cauldron" data-title="Conjuring" data-back="cauldron.html" data-back-label="Cauldron" data-tank="ok" data-who="A">
+<main class="v5">
+ <div class="wk5 wait solo" id="conj">
+  <div class="list s1" id="threads" role="list" aria-label="In the pot"></div>
+  <section class="scene s2" id="scene" data-part="pot" aria-live="polite"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+   <h2 class="ttl5" id="title" data-d></h2>
+   <div class="rim" id="rim"><span class="pot5" id="pot"></span></div>
+   <ol class="stages" id="stages"></ol>
+   <p class="line5" id="why" data-d role="status"></p>
+   <div class="big" hidden><span class="fig" id="left" data-d aria-live="off"></span><span class="state" id="state" role="status" hidden></span></div>
+   <div class="drawn" id="drawn" hidden><span class="bar5"><i id="drawnbar"></i></span><span class="dn5" id="drawnn" data-d></span></div>
+   <div class="foot5"><button class="quiet stopq" id="stop" aria-label="Hold 1 second to stop" hidden><span class="ring"><i></i></span>Stop</button></div>
+  </section>
  </div>
 </main>
-<footer class="deck"><div class="aside" id="aside"><button class="btn" id="stop" data-open="sh-stop" hidden>Stop</button></div><button class="primary" id="go" disabled>Leave it working</button></footer>
-<section class="sheet" id="sh-stop" hidden><h3>Stop</h3><div class="acts"><button class="btn stop" id="stopkeep">Stop it</button><button class="btn" data-close>Not now</button></div></section>
+<footer class="deck" id="deck"><div class="aside" id="aside"></div><button class="primary" id="go" disabled>Make a film</button></footer>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),go=$('#go'),esc=JUJU.esc;
-const SEAL={'Facts':'reliquary','Words':'elder','Kit':'publish-kit','Script':'elder','Pictures':'reliquary','Film':'conjuring','Your turn':'spell-strip'};
-let id=JUJU.param('run'),R=null,other=null,cut=null,none=false,off=false,poll=null,shown='';
-const at=x=>'/api/runs/'+encodeURIComponent(id)+(x?'/'+x:''),
+let id=JUJU.param('run'),R=null,other=null,cut=null,none=false,off=false,poll=null,shown='',tap=false,chan=null,rows=[];
+const at=x=>tap?'/api/tap/films/'+encodeURIComponent(id)+(x?'/'+x:''):'/api/runs/'+encodeURIComponent(id)+(x?'/'+x:''),
  clock=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},
- live=()=>!!R&&(R.state==='working'||R.state==='waiting');
+ live=()=>!!R&&(R.state==='working'||R.state==='waiting'),
+ unbuilt=e=>e&&(e.status===501||e.error==='not_built');
+
+/* a film of the phone's program (GET /api/tap/films/{id}) read as a run: its state, its own words, how far it is; it has no steps */
+const TAPSTATE={running:'working',making:'working',queued:'waiting',starting:'working',done:'done',failed:'failed',refused:'failed',stopped:'stopped',held:'hold',elsewhere:'waiting'};
+function fromTap(f){const st=TAPSTATE[f.state]||'failed',p=Math.max(0,Math.min(100,+f.pct||0));
+ return {id:f.id,film:f.id,tap:true,here:f.here!==false,channel:f.channel||'',practice:false,title:f.title||f.sentence||'',state:st,
+  say:st==='failed'||st==='hold'?(f.error||f.say||''):(f.say||''),pct:p,thumb:st==='done'&&f.thumb?f.thumb:'',left_min:null,stages:[]}}
+
+/* the pot's look for a state; the studs for the steps (a run) or for how far it is (a phone film) */
+const potOf=st=>({working:R&&R.stages.some(s=>s.name==='Film'&&s.state==='now')?'draw':'think',waiting:'think',hold:'need',failed:'failed',stopped:'think',done:'ready'})[st]||'think';
+function studs(marks){const n=marks.length;if(n<2)return '';let s='',d='';
+ const P=i=>{const a=Math.PI*(1.1+.8*i/(n-1));return [50+44*Math.cos(a),78+66*Math.sin(a)]};
+ for(let k=0;k<=40;k++){const [x,y]=P(k/40*(n-1));d+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}
+ marks.forEach((m,i)=>{const [x,y]=P(i);s+=`<i class="stud ${m}${i===0||i===n-1?' big':''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"></i>`});
+ return `<svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`+s}
+function face(c,st){if(!c||!window.Art5)return '';const pic=c.avatar&&/^(https?:|data:image\/|\.{0,2}\/)/.test(c.avatar)?c.avatar:'';
+ return `<span class="fc5" data-a5="face" data-state="${st}" ${pic?`data-pic="${esc(pic)}"`:`data-seed="${esc(c.handle||c.slug||c.name||'')}"`} data-size="56"></span>`}
 
 function stage(s){
- /* bone = done, jade = now, gold = yours, ember = failed, blank = not reached */
+ /* bone = done, jade = now, gold = yours, ember = failed, quiet = not reached */
  const held=s.name==='Film'&&R.practice&&R.state==='stopped',yours=s.name==='Your turn'&&R.state==='done'&&s.state!=='done',failed=s.state==='failed';
  const st=failed?'failed':yours?'yours':held?'held':s.state==='now'&&!live()?'next':s.state;
- const seal=Art.seal({state:{done:'pressed',now:'live',failed:'void',yours:'pressed',held:'pressed'}[st]||'blank',emblem:st==='next'?undefined:SEAL[s.name]});
- let v=st==='done'?Art.pip({state:'done'}):st==='yours'?Art.pip({state:'next'}):failed?Art.pip({state:'failed'}):
-  live()&&!off&&s.left_min!=null?`<span class="num" data-d>${JUJU.minutes(s.left_min)}</span>`:st==='now'?Art.pip({state:'now'}):'';
- if(s.name==='Script'&&R.practice)v='<span class="pill dim">Practice</span>'+v;
- const part=s.name==='Film'&&s.state!=='done'&&R.film_s&&R.drawn_s>0?Math.min(1,R.drawn_s/R.film_s):0;
- return`<li class="stg ${st}" data-stage="${esc(s.name)}">${seal}<b>${esc(s.name)}</b><span class="v">${v}</span>${part?`<span class="bar"><i style="width:${(part*100).toFixed(1)}%"></i></span>`:''}</li>`}
+ const left=live()&&!off&&st==='now'&&s.left_min!=null?` <span class="pr" data-d>${JUJU.minutes(s.left_min)}</span>`:'';
+ const pr=s.name==='Script'&&R.practice?' <span class="pr">Practice</span>':'';
+ return {html:`<li class="stg ${st}" data-stage="${esc(s.name)}">${esc(s.name)}${pr}${left}</li>`,mark:st==='done'||st==='held'?'done':st==='now'||st==='yours'?'now':st==='failed'?'failed':''}}
+
+let rimKey='';
+function rim(){const st=R&&R.state,steps=R?R.stages.filter(s=>!s.not_built).map(stage):[];
+ const marks=R&&!R.tap?steps.map(s=>s.mark):R&&R.tap?Array.from({length:6},(_,i)=>st==='done'||(i+.5)*100/6<=R.pct?'done':st==='working'&&i===Math.floor(R.pct*6/100)?'now':st==='failed'&&i===Math.floor(R.pct*6/100)?'failed':''):[];
+ const pot=R?potOf(st):'think',cold=!R||st==='stopped'||st==='failed',fs={hold:'need',done:'pot',working:'pot',waiting:'pot'}[st]||'none';
+ const pic=R&&R.state==='done'?(R.tap?R.thumb:R.film&&!R.practice?'/api/films/'+encodeURIComponent(R.film)+'/thumbnail.jpg':''):'';
+ const key=[marks.join(','),pot,cold,fs,pic,chan&&chan.slug].join('|');if(key===rimKey)return steps;rimKey=key;
+ const r=$('#rim');r.classList.toggle('cold',cold);
+ r.innerHTML=studs(marks)+`<span class="pot5" id="pot" data-a5="pot" data-state="${pot}" data-size="200"></span>`+face(chan,fs)+
+  (pic?`<span class="rise"><img src="${esc(pic)}" alt="The film's first picture" onerror="this.parentNode.remove()"></span>`:'');
+ if(window.Kit&&Kit.place)Kit.place(r);return steps}
 
 function draw(){
- const st=R&&R.state,jar={working:'working',waiting:'working',stopped:'stopped',failed:'stopped',hold:'stopped',done:'done'}[st]||'asleep',n=$('#niche'),passed=st==='done'&&R.stages.some(s=>s.name==='Your turn'&&s.state==='done');
- if(n.dataset.jar!==jar){n.dataset.jar=jar;n.className='niche '+(jar==='working'||jar==='done'?'work':'');n.innerHTML=Art.jar({state:jar,label:'LT'})}
- $('#conj').className='conj'+(R?'':cut||none?' none':' wait');
+ const st=R&&R.state,passed=st==='done'&&!R.tap&&R.stages.some(s=>s.name==='Your turn'&&s.state==='done');
+ const steps=rim();
+ $('#conj').className='wk5'+(R?'':cut||none?' none':' wait')+(rows.length>1?'':' solo');
+ $('#scene').dataset.state=st||(cut?'failed':none?'none':'wait');
  if(R){
-  $('#title').textContent=R.title;
-  const big=$('#left'),late=R.left_min!=null&&R.used_min+R.left_min>R.line_min;
-  const real=!R.practice;
-  big.textContent=live()?(off||R.practice&&st==='waiting'?'':JUJU.minutes(R.left_min)): /* how long the line is, nobody knows: no figure while waiting */
+  $('#title').textContent=R.title||'';
+  const big=$('#left'),late=R.left_min!=null&&R.used_min+R.left_min>R.line_min,real=!R.practice;
+  big.textContent=live()?(off||R.practice&&st==='waiting'?'':R.left_min!=null?'about '+JUJU.minutes(R.left_min):''): /* how long the line is, nobody knows: no figure while waiting */
    !real&&st!=='done'&&R.drawn_s>0?clock(R.drawn_s)+' / '+clock(R.film_s):'';
-  big.hidden=!big.textContent;big.classList.toggle('warn',live()&&late);
-  $('#why').textContent=real&&st!=='done'?(off?'Offline':R.say):'';$('#why').className='why '+(off||st==='failed'?'stop':live()?'work':st==='hold'?'need':'');
+  big.classList.toggle('warn',live()&&late);
+  const w=$('#why');w.textContent=real&&st!=='done'?(off?'Offline':R.say||''):'';w.className='line5 '+(off||st==='failed'?'stop':live()?'work':st==='hold'?'need':'');
   const [t,k]=real&&st!=='done'?['','']:off?['Offline','stop']:{waiting:['Waiting',''],working:['Working','work'],stopped:['Stopped','stop'],failed:[real?'Failed':R.why||'Failed','stop'],done:passed?['Sealed','work']:['Ready','need']}[st]||['',''];
-  $('.big').hidden=!big.textContent&&!t;$('#state').textContent=t;$('#state').className='pill '+k;$('#state').hidden=!t;
-  const h=R.stages.filter(s=>!s.not_built).map(stage).join('');if(h!==shown){$('#stages').innerHTML=h;shown=h}
-  JUJU.ready(()=>JUJU.chan('Library of Tehuti',{working:'work',waiting:'work',stopped:'stop',failed:'stop',hold:'need',done:passed?'':'need'}[st]))}
- $('#stop').hidden=!live();
+  $('.big').hidden=!big.textContent&&!t;$('#state').textContent=t;$('#state').className='state '+k;$('#state').hidden=!t;
+  const h=steps.map(s=>s.html).join('');if(h!==shown){$('#stages').innerHTML=h;shown=h}
+  /* the film being drawn: the drawn seconds of the whole (a run), or how far a phone film is */
+  const part=R.tap?(live()?R.pct/100:0):R.stages.some(s=>s.name==='Film'&&s.state!=='done')&&R.film_s&&R.drawn_s>0?Math.min(1,R.drawn_s/R.film_s):0;
+  $('#drawn').hidden=!part||!live();$('#drawnbar').style.width=(part*100).toFixed(1)+'%';
+  $('#drawnn').textContent=R.tap?Math.round(R.pct)+'%':R.film_s?clock(R.drawn_s)+' of '+clock(R.film_s):'';
+  if(chan)JUJU.chan(Flow.who(chan),{working:'work',waiting:'work',stopped:'stop',failed:'stop',hold:'need',done:passed?'':'need'}[st])}
+ $('#stop').hidden=!live()||(R&&R.tap&&!R.here);
  go.classList.toggle('need',st==='hold'&&!R.again||st==='done'&&!passed);
  go.disabled=!R&&!cut&&!none;
- const word=other?'Open Conjuring':R?{stopped:'Carry on',failed:'Try again',hold:R.again?'Try again':'Try another idea',done:'Watch the film'}[st]||'Leave it working':cut?'Try again':none?'Make a film':'Leave it working';
- if(go.textContent!==word)go.textContent=word}
+ const word=other?'Open Conjuring':R&&R.tap?{stopped:'Open the Cauldron',failed:'Open the Cauldron',hold:'Open the Cauldron',done:R.here?'Watch the film':'Open the Cauldron'}[st]||'':
+  R?{stopped:'Carry on',failed:'Try again',hold:R.again?'Try again':'Try another idea',done:'Watch the film'}[st]||'':cut?'Try again':none?'Make a film':'';
+ /* at rest there is nothing to press (flow/rooms/conjuring.json purpose): the deck shows only when there is something to do */
+ $('#deck').classList.toggle('rest',!word&&!document.querySelector('#aside .juju-say'));
+ if(word&&go.textContent!==word)go.textContent=word;
+ drawRows()}
 
-/* ---------- reading the run: each 2 s while it works, then no more; closing the page changes nothing ---------- */
+/* the films in the pot (desktop): the run list of this channel, or the phone's films still being made or just made */
+const ROWSTATE={working:['work','Working','think'],waiting:['work','Waiting','think'],hold:['need','Needs you','need'],failed:['stop','Stopped','failed'],stopped:['stop','Stopped','think'],done:['bone','Ready','ready']};
+let rowsShown='';
+function drawRows(){const h=rows.length>1?rows.map(x=>{const v=x.id===id&&R?R:x,[c,w,p]=ROWSTATE[v.state]||ROWSTATE.failed;
+  return `<a class="row5" role="listitem" href="${esc(JUJU.to.run(x.id))}"${x.id===id?' aria-current="true"':''}><span class="tile${v.state==='hold'?' need':''}${v.state==='failed'||v.state==='stopped'?' cold':''}"><span data-a5="pot" data-state="${p}" data-size="48"></span></span>
+  <span class="ttl" data-d>${esc(v.title||'')}</span><span class="st5"><span class="state ${c}">${w}</span>${v.state==='working'&&v.left_min!=null?`<span class="n" data-d>about ${JUJU.minutes(v.left_min)}</span>`:''}</span></a>`}).join(''):'';
+ if(h!==rowsShown){rowsShown=h;$('#threads').innerHTML=h;if(window.Kit&&Kit.place)Kit.place($('#threads'))}}
+async function list(){try{
+  if(tap){const ch=R&&R.channel;if(!ch)return;const a=await JUJU.get('/api/tap/films?channel='+encodeURIComponent(ch));
+   rows=(a.films||[]).filter(f=>f.id===id||['running','making','queued','starting','held','failed','stopped'].includes(f.state)).slice(0,12).map(fromTap)}
+  else{const d=await JUJU.get('/api/runs?vessel='+encodeURIComponent(R&&R.vessel||JUJU.vessel));rows=(d.runs||[]).slice(0,12)}
+  if(!rows.some(x=>x.id===id))rows=[];draw()}catch(e){}}
+/* the film's channel: its face on the rim and its name in the head */
+async function channel(){if(chan||!R)return;try{
+  if(R.tap&&R.channel){chan=await JUJU.get('/api/tap/channels/'+encodeURIComponent(R.channel))}
+  else{const v=R.vessel||JUJU.vessel,a=await JUJU.get('/api/tap/channels');chan=(a.channels||[]).find(c=>c.slug===v||c.vessel===v||c.id===v)||null}
+  if(chan){Flow.head(chan);draw()}}catch(e){if(e.status===404)JUJU.say($('#aside'),'That channel is not here','need')}}
+
+/* ---------- reading the film: each 2 s while it works, then no more; closing the page changes nothing ---------- */
+const take=d=>tap?fromTap(d):d;
 function watch(){
  if(!live()){if(poll){poll.stop();poll=null}return}
- if(!poll)poll=JUJU.poll(at(),d=>{off=false;R=d;draw();if(!R.practice&&R.state==='done'){JUJU.go(JUJU.to.room(R.film));return false}if(!live()){poll=null;return false}},{fail:()=>{off=true;draw()}})}
+ if(!poll)poll=JUJU.poll(at(),d=>{off=false;R=take(d);draw();if(!R.tap&&!R.practice&&R.state==='done'){JUJU.go(JUJU.to.room(R.film));return false}if(!live()){poll=null;list();return false}},{fail:()=>{off=true;draw()}})}
+async function first(){/* no film named: the newest of this channel */
+ try{const d=await JUJU.get('/api/runs?vessel='+encodeURIComponent(JUJU.vessel));tap=false;return (d.runs[0]||{}).id||null}
+ catch(e){if(!unbuilt(e))throw e}
+ const ch=Flow.ch(),a=await JUJU.get('/api/tap/films'+(ch?'?channel='+encodeURIComponent(ch):''));tap=true;
+ const f=(a.films||[]).find(f=>['running','making','queued','starting'].includes(f.state))||(a.films||[])[0];return f?f.id:null}
+async function read(){if(!tap){try{return await JUJU.get(at())}catch(e){if(!unbuilt(e))throw e;tap=true}}return fromTap(await JUJU.get(at()))}
 async function load(){
  try{
-  if(!id){const d=await JUJU.get('/api/runs?vessel='+JUJU.vessel);cut=null;
-   if(!d.runs.length){none=true;return}
-   none=false;id=d.runs[0].id;history.replaceState(null,'',JUJU.to.run(id))}
-  R=await JUJU.get(at());cut=other=null;off=false;JUJU.unsay(go)}
+  if(!id){cut=null;id=await first();
+   if(!id){none=true;return}
+   none=false;history.replaceState(null,'',JUJU.to.run(id))}
+  R=await read();cut=other=null;off=false;JUJU.unsay(go)}
  catch(e){if(R)off=true;else{cut=e;if(e.status===404){id=null;history.replaceState(null,'','conjuring.html')}if(go.dataset.sending)throw e;JUJU.say(go,e.say)}}
- finally{draw();watch()}}
+ finally{draw();watch();channel();if(R)list()}}
 
 /* a refusal means the run moved on without us: say it, then show what is true now */
 const again=e=>{if(e.error==='busy'&&e.run&&e.run!==id){other=e.run;draw();JUJU.say(go,e.say,'need');return true}
  if(e.status===409){load();return true}};
+const cauldron=()=>'cauldron.html'+(R&&R.channel?'?ch='+encodeURIComponent(R.channel):'');
 go.addEventListener('click',()=>{
  if(other){JUJU.go(JUJU.to.run(other));return}
+ if(R&&R.tap){JUJU.go(cauldron());return}
  if(R&&R.state==='done'){JUJU.go(R.practice?JUJU.to.strip(R.film):JUJU.to.room(R.film));return}
  if(R&&R.state==='hold'&&!R.again){JUJU.once(go,async()=>{await JUJU.post(at('leave'));JUJU.go('altar.html?idea=new')});return}
  if(live()){JUJU.go('altar.html');return}
  if(!R&&none&&!cut){JUJU.go('altar.html');return}
  JUJU.once(go,async()=>{if(!R)return load();R=await JUJU.post(at('resume'));off=false;draw();watch()},{done:again})});
-$('#stopkeep').addEventListener('click',()=>JUJU.once($('#stopkeep'),async()=>{R=await JUJU.post(at('stop'));draw();watch();Kit.sheet('sh-stop').close()},
- {done:e=>{if(e.status===409){Kit.sheet('sh-stop').close();load();return true}}}));
+/* Stop is a 1 s hold (flow/rooms/conjuring.json u5): a shorter press changes nothing; the ring fills while it is held */
+const stopBtn=$('#stop');let holdT=null;
+const hold=on=>{clearTimeout(holdT);stopBtn.classList.toggle('holding',on);if(!on)return;
+ holdT=setTimeout(()=>{stopBtn.classList.remove('holding');JUJU.once(stopBtn,async()=>{const r=await JUJU.post(at('stop'));R=tap?await read():r;draw();watch()},
+  {done:e=>{if(e.status===409){load();return true}}})},1000)};
+stopBtn.addEventListener('pointerdown',()=>hold(true));
+['pointerup','pointerleave','pointercancel'].forEach(ev=>stopBtn.addEventListener(ev,()=>hold(false)));
+stopBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)hold(true)});
+stopBtn.addEventListener('keyup',()=>hold(false));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&R&&!live())load()});
 addEventListener('online',load);
 draw();load();
