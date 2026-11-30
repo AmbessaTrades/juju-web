@@ -145,6 +145,19 @@ function setSound(v,release){
  if(release&&v>0&&!failSound&&window.JujuSounds&&JujuSounds.play)JujuSounds.play('card_land');
  paintFaces();paintSliders();
 }
+/* R5: a touch that starts on a slider is a page scroll unless it moves across the track. The track is pan-y (a vertical move scrolls the
+   page), and a touch sets a level only after a horizontal move past 8 px: an input or change before that puts the level back. A mouse is not held. */
+document.querySelectorAll('input[type=range]').forEach(el=>{
+ let touching=false,armed=true,x0=0,y0=0,v0=el.value;
+ el.style.touchAction='pan-y';
+ el.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t)return;touching=true;armed=false;x0=t.clientX;y0=t.clientY;v0=el.value},{passive:true});
+ el.addEventListener('touchmove',e=>{const t=e.touches[0];if(!touching||armed||!t)return;const dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))armed=true},{passive:true});
+ /* a touch that never moved across the track (a scroll, a tap) puts the thumb back where it was; the native drag is not touched during the move */
+ const done=()=>setTimeout(()=>{if(touching&&!armed)el.value=v0;touching=false;armed=true},60); /* after the trailing change, which a release may send */
+ el.addEventListener('touchend',done);el.addEventListener('touchcancel',done);
+ const hold=e=>{if(touching&&!armed)e.stopImmediatePropagation()};
+ el.addEventListener('input',hold,true);el.addEventListener('change',hold,true);
+});
 const sliders=[['sContrast',v=>{contrast=v;try{putv(KEY.contrast,v)}catch(e){}}],['sGlow',v=>{glow=v;try{putv(KEY.glow,v)}catch(e){}}]];
 sliders.forEach(([id,fn])=>{$(id).addEventListener('input',e=>{fn(+e.target.value);paintSliders()});$(id).addEventListener('change',e=>{fn(+e.target.value);paintSliders()})});
 $('sSound').addEventListener('input',e=>setSound(+e.target.value,false));

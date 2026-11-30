@@ -1,16 +1,14 @@
 {
- "version": "0.5.0",
- "apk_url": "https://github.com/AmbessaTrades/juju-web/releases/download/v0.5.0/juju-0.5.0.apk",
- "apk_sha256": "74b426d84ee166fd4bda22b641f0ecb4140e6221f7b3bdef939de3ac474e787c",
+ "version": "0.5.2",
+ "apk_url": "https://github.com/AmbessaTrades/juju-web/releases/download/v0.5.2/juju-0.5.2.apk",
+ "apk_sha256": "0e0972959d72a400b0cdd1a8cb759668a21fcb0f2381427afbdb0d4970c6f400",
  "notes": [
-  "A new look: three doors on the home screen, the Altar, the Cauldron and the Shelf; tap a channel's face to open its Crossroads.",
-  "Each button says what it does (Make a film, Use this voice, Keep this sound, Wear this look), and the rooms read clearly on the phone and the web.",
-  "The Mojo Bag: Refresh is the main button, lock and unlock are one-second holds, and a long reason wraps under its pot.",
-  "Learn from a film: paste a YouTube link and Juju learns it as a job; a film already learned is not sent again, and a paid watch shows its price first.",
-  "One film name per order (a second sentence in the same minute is no longer refused), and a card turned down at Make this film? works again.",
-  "Keys typed in the setup code stay put, Enter sends a new PIN after Offline, and the app icon is the black cat on a forest ground."
+  "Kingdoms is back on your phone and the web, beside Wealth, Depth & Scale, Forensic Ledger and New LOT Spirit.",
+  "Every film can now carry a real voice at -14 LUFS with natural breaths, or stay quiet in Silent Mode.",
+  "Thumbnails are built to 1280x720 with bold 0-3 word contrast checks and a 168x94 mobile Feed-Sight preview.",
+  "Mac, phone, web and Door now share the exact same byte-identical Seat Cards Pack and 3-layer packaging ranker."
  ],
- "min_core": "0.5.0",
- "engine": "d019fe24",
- "commit": "d3cd8dbb"
+ "min_core": "0.5.2",
+ "engine": "78b52ca9",
+ "commit": "fda27d1e"
 }

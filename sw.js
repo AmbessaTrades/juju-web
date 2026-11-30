@@ -4,11 +4,11 @@
    Until juju-core runs here as WASM (lane A), a film is not made in the browser: Make says so. */
 const BASE = new URL('./', self.location).pathname;
 /* the version of the unit this worker belongs to: stamped by web/build.py, so a tab knows when the site has moved on */
-const ABOUT = {"version": "0.5.0", "core": null, "commit": "d3cd8dbb"};            // /juju-web/ on GitHub Pages
+const ABOUT = {"version": "0.5.2", "core": null, "commit": "fda27d1e"};            // /juju-web/ on GitHub Pages
 const STORE = 'juju-state-v1';
 /* what the phone's film engine can make: makes.json (apps/juju-shell/engine_kinds.py read it from juju-core's own guard), stamped in by
    web/build.py. A kind outside it is never dealt, never offered as a look, and an order for it is refused before anything is written */
-const MAKES = {"kinds": ["kingdoms", "wealth"], "nearest": {"states": "kingdoms", "worlds": "kingdoms", "night": "kingdoms"}};
+const MAKES = {"kinds": ["kingdoms", "wealth", "depth-scale", "forensic", "lot-spirit"], "nearest": {"states": "kingdoms", "worlds": "kingdoms", "night": "kingdoms"}};
 const canMake = k => MAKES.kinds.includes(k);
 const listed = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
 const cannot = k => { const near = MAKES.nearest[k] || MAKES.kinds[0];
@@ -112,7 +112,7 @@ async function shelf() { return (await films()).concat(((await list('orders')).d
 async function ideasOf(c) {
   const kinds = (await seed('kinds')).map(k => k.id).filter(canMake), shut = (await seed('systems')).filter(s => s.locked && s.kind).map(s => s.kind);
   const all = (await list('ideas')).data || {}, mine = c.kinds || [];
-  const own = all[c.slug] && all[c.slug].length ? all[c.slug] : Object.values(all).flat(); // channels are not seeded: the looks' ideas of its kinds
+  const from = c.look_from || c.system || '', own = all[c.slug] && all[c.slug].length ? all[c.slug] : (all[from] || []); // its own ideas, else its look's seed, nothing else (P5, 0.5.1)
   const costs = await seed('costs');
   return own.filter(i => mine.includes(i.kind) && (kinds.includes(i.kind) || shut.includes(i.kind))).map(i => Object.assign({}, i, { locked: !kinds.includes(i.kind) }, priceFrom(costs, i.kind))).slice(0, 12);
 }

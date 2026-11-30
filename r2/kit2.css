@@ -298,6 +298,9 @@ button{-webkit-tap-highlight-color:transparent}
 .sheet h3{font:600 24px/1.15 "Spectral SC",serif;padding-right:56px;margin-bottom:6px}
 .sheet .x{position:absolute;right:14px;top:16px}
 .sheet .acts{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+/* 0.5.1 S8: the slab is painted by ::before, which scrolls away with the rows; the sheet keeps a floor of its own so its last screenful is
+   never see-through over the bottom bar (below the 14 px corner cut, which ::before draws) */
+.sheet{background:linear-gradient(transparent 14px,var(--s2b,var(--panel-b)) 14px)}
 @keyframes sheetup{from{transform:translate(-50%,40px);opacity:0}}
 @keyframes fadein{from{opacity:0}}
 .sheet.closing{animation:sheetdown .18s ease-in forwards} .veil.closing{animation:fadein .18s ease-in reverse forwards}

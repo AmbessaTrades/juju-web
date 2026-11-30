@@ -31,6 +31,17 @@ let leaving=false;
 const never=()=>new Promise(()=>{});
 class Refusal extends Error{constructor(status,body){super(body.error||'failed');Object.assign(this,body);this.status=status;this.error=body.error||'failed';this.say=body.say||(body.not_built?body.not_built+' is missing':'Failed')}}
 const offline=()=>new Refusal(0,{error:'offline',say:'Offline'});
+/* 0.5.1 S9: offline, the head says so and how old the copy is; the rooms keep drawing the copy they have. Back online the line goes */
+/* 0.5.1 review 2: on the phone the in-app server answers with no connection and each room is a new page load, so the line is decided by
+   navigator.onLine at load and on pageshow, a local answer never clears it while the device is offline, and the last time Juju was heard is kept */
+let heardAt=null;try{const t=localStorage.getItem('juju.heardAt');if(t)heardAt=new Date(t)}catch(e){}
+const isOff=()=>navigator.onLine===false;
+const offLine=on=>{const h=document.querySelector('.head .place')||document.querySelector('.head');let e=document.getElementById('jOffline');
+ if(!on){if(e)e.remove();return}if(!h)return;if(!e){e=document.createElement('p');e.id='jOffline';e.className='offline-line';e.setAttribute('role','status');h.append(e)}
+ const t=heardAt&&String(heardAt.getHours()).padStart(2,'0')+':'+String(heardAt.getMinutes()).padStart(2,'0');
+ e.textContent=t?`Offline. Showing what Juju had at ${t}.`:'Offline. Juju has not answered yet.'};
+const offNow=()=>{if(isOff())offLine(true)};document.readyState==='loading'?addEventListener('DOMContentLoaded',offNow):offNow();addEventListener('pageshow',offNow);
+addEventListener('offline',()=>offLine(true));addEventListener('online',()=>{offLine(false);if(!leaving&&J.money)J.money()});
 
 /* ---------- calls ---------- */
 async function call(method,path,body,ms=8000){
@@ -41,10 +52,11 @@ async function call(method,path,body,ms=8000){
  else if(body!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
  let r,text;
  try{r=await fetch(path,o);text=await r.text()}
- catch(e){throw c.signal.aborted?new Refusal(0,{error:'slow',say:'No answer'}):offline()}
+ catch(e){if(!c.signal.aborted)offLine(true);throw c.signal.aborted?new Refusal(0,{error:'slow',say:'No answer'}):offline()}
  finally{clearTimeout(t)}
  let a=null;try{a=text?JSON.parse(text):{}}catch(e){a=null}
- if(r.ok){if(a===null)throw new Refusal(r.status,{error:'unreadable',say:'Failed'});return a}
+ if(isOff())offLine(true);else{heardAt=new Date();try{localStorage.setItem('juju.heardAt',heardAt.toISOString())}catch(e){}if(document.getElementById('jOffline'))offLine(false)}
+ if(r.ok){if(a===null)throw new Refusal(r.status,{error:'unreadable',say:'Failed'});if(method!=='GET'&&!/^\/api\/(session|mode)/.test(path))J.moneySoon();return a}
  if(r.status===401&&!path.startsWith('/api/session')&&!GATE){toGate();return never()}
  throw new Refusal(r.status,a&&typeof a==='object'?a:{});
 }
@@ -125,6 +137,7 @@ css.textContent=`
 .busy{pointer-events:none}
 .btn.busy,.row.busy{opacity:.6}
 .deck .aside{flex:1} .deck .juju-say{margin-left:auto}
+.head .offline-line{flex-basis:100%;margin:2px 0 0;color:var(--need);font:600 13px/1.3 "Josefin Sans",sans-serif}
 .juju-say.stop{color:var(--stop-hi)} .juju-say.need{color:var(--need)} .juju-say.work{color:var(--work)}
 [data-skin="daylight"] .juju-say.stop{color:var(--stop)}
 #person .row{-webkit-mask:none;mask:none}
@@ -167,7 +180,7 @@ J.ready(()=>{
 /* one question before a long job (Ambi, 26 Nov: a tap on an idea started a whole film by itself). J.confirm({title, lines, go, stay}) -> true or false */
 J.confirm=({title,lines=[],go='Go',stay='Not now',type=null,danger=false})=>new Promise(res=>{let s=document.getElementById('jconfirm');
  if(!s){document.body.insertAdjacentHTML('beforeend',`<section class="sheet" id="jconfirm" hidden aria-labelledby="jcT"><h3 id="jcT"></h3><button class="x btn bare" data-close aria-label="Close">×</button><div class="jcl"></div><label class="jct" hidden><span></span><input class="field" id="jcIn" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div class="sheetfoot jcf"><button class="btn bare" id="jcStay"></button><button class="btn need" id="jcGo"></button></div></section>`);s=document.getElementById('jconfirm');
-  const st=document.createElement('style');st.textContent='#jconfirm .jcl p{margin:8px 0;color:var(--bone);font:400 16px/1.45 "Josefin Sans",sans-serif}#jconfirm .jcl p.warn{color:var(--need)}#jconfirm .jcl p.t{font-weight:600}#jconfirm .jcf{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}#jconfirm .jct{display:grid;gap:8px;margin-top:10px;color:var(--ash);font:600 13px/1.3 "Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}#jconfirm .jct input{text-transform:uppercase;letter-spacing:.12em}#jconfirm #jcGo[aria-disabled=true]{opacity:.4}#jconfirm.danger #jcGo{color:var(--need);border-color:var(--need)}';document.head.append(st)}
+  const st=document.createElement('style');st.textContent='#jconfirm .jcl p{margin:8px 0;color:var(--bone);font:400 16px/1.45 "Josefin Sans",sans-serif}#jconfirm .jcl p.warn{color:var(--need)}#jconfirm .jcl p.t{font-weight:600}#jconfirm .jcf{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}#jconfirm .jct{display:grid;gap:8px;margin-top:10px;color:var(--ash);font:600 13px/1.3 "Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}#jconfirm .jct input{text-transform:uppercase;letter-spacing:.12em}#jconfirm #jcGo[aria-disabled=true]{opacity:.4}#jconfirm.danger #jcGo{color:var(--need);border-color:var(--need)}#jconfirm:not(.closing){animation:fadein .16s ease-out}#jconfirm .sheetfoot{position:sticky;bottom:0}';document.head.append(st)}
  s.querySelector('#jcT').textContent=title;s.querySelector('.jcl').innerHTML=lines.filter(Boolean).map(l=>typeof l==='string'?`<p>${J.esc(l)}</p>`:`<p class="${l.cls||''}">${J.esc(l.text)}</p>`).join('');
  const g=s.querySelector('#jcGo'),n=s.querySelector('#jcStay'),tl=s.querySelector('.jct'),ti=s.querySelector('#jcIn');g.textContent=go;n.textContent=stay;let done=false;
  s.classList.toggle('danger',!!danger);tl.hidden=!type;ti.value='';tl.querySelector('span').textContent=type?`Type ${type} to confirm`:'';
@@ -175,7 +188,10 @@ J.confirm=({title,lines=[],go='Go',stay='Not now',type=null,danger=false})=>new 
  ti.onkeydown=e=>{if(e.key==='Enter'&&okTyped()){e.preventDefault();end(true)}};
  const end=v=>{if(done)return;done=true;ob.disconnect();Kit.sheet('jconfirm').close();res(v)};
  const ob=new MutationObserver(()=>{if(s.hidden)end(false)});ob.observe(s,{attributes:true,attributeFilter:['hidden']});
- g.onclick=()=>{if(!okTyped()){ti.focus();J.say(g,`Type ${type} first`,'need');return}end(true)};n.onclick=()=>end(false);Kit.sheet('jconfirm').open();setTimeout(()=>(type?ti:g).focus(),50)});
+ g.onclick=()=>{if(!okTyped()){ti.focus();J.say(g,`Type ${type} first`,'need');return}end(true)};n.onclick=()=>end(false);Kit.sheet('jconfirm').open();
+ /* 0.5.1 S3: the sheet fades in where it stands (no slide) and its foot is pinned, so Make it never moves under a finger; the focus waits
+    for the fade and never scrolls the sheet (before: focus at 50 ms during a 40 px slide sent the first press to the sheet body) */
+ const fo=()=>{if(!done)(type?ti:g).focus({preventScroll:true})};s.addEventListener('animationend',fo,{once:true});setTimeout(fo,260)});
 /* delete a channel: one sheet that names what goes, and the word typed (Ambi 26 Nov) */
 J.deleteChannel=async(c)=>{const name=c.handle||c.name||'this channel';
  const ok=await J.confirm({title:`Delete ${name}?`,go:'Delete',stay:'Keep it',type:'DELETE',danger:true,lines:[
@@ -189,36 +205,43 @@ const MCSS=document.createElement('style');MCSS.textContent=`.chip.mode{gap:8px}
 #mode .rows .row{display:grid;grid-template-columns:minmax(0,1fr) auto;-webkit-mask:none;mask:none;padding:8px 12px;min-height:56px;align-items:center;border:2px solid var(--line);background:var(--lift);color:var(--bone);text-align:left;font:600 16px/1.2 "Josefin Sans",sans-serif;cursor:pointer}
 #mode .rows .row.on{border-color:var(--act)}#mode .rows .row small{color:var(--ash);font-weight:400}
 #mode .ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#mode .ways .wl{flex-basis:100%;color:var(--ash);font:600 12px/1.2 "Josefin Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}#mode .ways .btn[aria-pressed=true]{color:var(--act);border-color:var(--act)}
+#mode .row .plain{display:block;margin-top:4px;color:var(--ash);font:400 14px/1.35 "Josefin Sans",sans-serif}
+#mode .ways .sw{display:inline-flex;gap:10px;align-items:center}#mode .ways .sw b{min-width:3ch;color:var(--ash)}#mode .ways .sw[aria-checked=true]{color:var(--act);border-color:var(--act)}#mode .ways .sw[aria-checked=true] b{color:var(--act)}
+#mode .wsay{flex-basis:100%;margin:4px 0 0;color:var(--ash);font:400 14px/1.35 "Josefin Sans",sans-serif}
 #mode .say{margin-top:12px;color:var(--bone);font:400 15px/1.4 "Josefin Sans",sans-serif;background:none;border:0;padding:0;min-height:0;width:auto;resize:none}#mode .say.warn{color:var(--need)}
 @media (max-width:760px){.chip.mode .tag{display:none}.head .chip.mode{display:none}}#person #personMode{display:none}@media (max-width:760px){#person #personMode{display:flex}}`;document.head.append(MCSS);
 J.mode=async()=>{const head=document.querySelector('.head');if(!head||GATE)return;
  let chip=head.querySelector('.chip.mode');
  if(!chip){chip=document.createElement('button');chip.className='chip mode';chip.dataset.open='mode';const t=head.querySelector('.chip.tank');t?t.before(chip):head.append(chip);
   document.body.insertAdjacentHTML('beforeend',`<section class="sheet" id="mode" hidden aria-labelledby="modeTitle"><h3 id="modeTitle">Thinking</h3><button class="x btn bare" data-close aria-label="Close">×</button>
-<div class="rows"><button class="row" id="mGris"><span>Gris-gris <small>· Recommended</small></span><span></span></button>
-<button class="row" id="mHigh" aria-label="Check High Juju"><span>High Juju</span><span class="btn" id="mCheck" aria-hidden="true">Check High Juju</span></button></div>
-<div class="ways"><span class="wl">When High Juju is on, it uses</span><button class="btn" id="wPlan" aria-pressed="true">Lean on the plan</button><button class="btn" id="wApi" aria-pressed="true">Lean on the API (cached)</button></div>
+<div class="rows"><button class="row" id="mGris"><span>Gris-gris <small>· Recommended</small><small class="plain">The everyday mix every film is made with.</small></span><span></span></button>
+<button class="row" id="mHigh" aria-label="Check High Juju"><span>High Juju<small class="plain">Claude thinks up the ideas and the storyboard. Use it sparingly.</small></span><span class="btn" id="mCheck" aria-hidden="true">Check High Juju</span></button></div>
+<div class="ways"><span class="wl">High Juju reaches Claude through</span><button class="btn sw" id="wPlan" role="switch" aria-checked="false"><span>Your Claude plan</span><b>Off</b></button><button class="btn sw" id="wApi" role="switch" aria-checked="false"><span>Your own Claude key</span><b>Off</b></button><p class="wsay" id="wSay" aria-live="polite"></p></div>
 <p class="say" id="mSay" aria-live="polite"></p><p class="say warn" id="mWarn" hidden></p></section>`);
   const $=id=>document.getElementById(id),put=v=>{draw(v)};
   $('mGris').addEventListener('click',()=>J.once($('mGris'),async()=>put(await J.post('/api/mode',{mode:'gris-gris'}))));
   $('mHigh').addEventListener('click',()=>{$('mSay').textContent='Checking…';J.once($('mHigh'),async()=>{const v=await J.slow('/api/mode/check');put(v);$('mSay').textContent=v.say})});
-  for(const [id,k] of [['wPlan','plan'],['wApi','api']])$(id).addEventListener('click',()=>J.once($(id),async()=>{const on=$(id).getAttribute('aria-pressed')!=='true';put(await J.post('/api/mode',{lean:{[k]:on}}))}));
+  /* 0.5.1 S4: two ways in, each open or not on its own (the answer's ways.plan.open, ways.api.open), so two switches, never a pick-one pair.
+     Neither program takes a lean setting, so a press says how that way is opened (the answer's own words) */
+  for(const [id,k] of [['wPlan','plan'],['wApi','api']])$(id).addEventListener('click',()=>{const w=(J.modeNow&&J.modeNow.ways||{})[k]||{};$('wSay').textContent=w.open?'Open now.':(w.say||'Not open yet.')});
  }
  const draw=v=>{const hi=v.mode==='high-juju',$=id=>document.getElementById(id);
   chip.className='chip mode'+(hi?' high':'');chip.innerHTML=`<span>${hi?'High Juju':'Gris-gris'}</span><span class="tag">· ${hi?'Use sparingly':'Recommended'}</span>`;chip.setAttribute('aria-label',hi?'High Juju, use sparingly':'Gris-gris, recommended');
   $('mGris').classList.toggle('on',!hi);$('mHigh').classList.toggle('on',hi);
-  $('wPlan').setAttribute('aria-pressed',String(v.lean.plan));$('wApi').setAttribute('aria-pressed',String(v.lean.api));
+  J.modeNow=v;for(const [id,k] of [['wPlan','plan'],['wApi','api']]){const on=!!(v.ways&&v.ways[k]&&v.ways[k].open);$(id).setAttribute('aria-checked',String(on));$(id).querySelector('b').textContent=on?'On':'Off'}
   /* Gris-gris is the everyday mix the films are made with; High Juju adds Claude for ideas and storyboards (Ambi 28 Nov: Gris-gris said "the Claude API is ready") */
-  $('mSay').textContent=hi?`High Juju is on: Claude (Opus 5.5) thinks up the ideas and the storyboard; the everyday mix does the rest. Use sparingly. ${v.room}.`
-   :`Gris-gris: the everyday mix. Pen of the Scribe (DeepSeek) writes, Eye of the Judges (GLM 5.3, Jev) checks, Choice of the Seer (Neon) plans.`+(v.why_not?` High Juju is not open: ${v.why_not}.`:' High Juju is ready when you want it.');
+  $('mSay').textContent=hi?`High Juju is on: Claude thinks up the ideas and the storyboard; the everyday mix does the rest. Use it sparingly.${v.room?' '+v.room+'.':''}`
+   :`Gris-gris: DeepSeek writes the script, OpenRouter checks the film, Google plans the pictures.`+(v.why_not?` High Juju is not open: ${v.why_not}.`:' High Juju is ready when you want it.');
   const w=$('mWarn'),o=(v.opens||[]);w.hidden=!hi||!o.length;
   w.textContent=hi&&o.length?`Open now: ${o.map(x=>x.name).join(', ')}. Duppy Night and Duppy Day films are posted every other day or every two days, never daily.`:''};
- try{draw(await J.get('/api/mode'))}catch(e){chip.remove()}};
+ /* 0.5.1 review 2: 0.5.0's Lean buttons left lean false in the Door (space.js mode(): High Juju opens only on a way both open and leaned on),
+    and no control sets it now, so a stored false is turned back on once: an open way is a usable way, as the switches say */
+ try{let v=await J.get('/api/mode');if(v&&v.lean&&typeof v.lean==='object'&&(v.lean.plan===false||v.lean.api===false))v=await J.post('/api/mode',{lean:{plan:true,api:true}});draw(v)}catch(e){chip.remove()}};
 /* The Mojo Bag (Ambi, 26 Nov 2026): the money left in every pot, opened from the head's money chip in every room, phone and web.
    Each pot has a Juju name that says its job, then its real service in small brackets. High Juju's row is the week's room. */
 const PCSS=document.createElement('style');PCSS.textContent=`button.chip.tank{cursor:pointer}
-#mojo .total{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:2px 0 14px}#mojo .total .cap{flex-basis:100%} #mojo #mojoAgain{margin-left:auto;min-height:36px;font-size:13px} #mojo .pot .nr{color:var(--ash);font:400 14px/1.2 "Josefin Sans",sans-serif;white-space:normal} #mojo .pot.stale .m i{color:var(--need)}#mojo .total .fig{font:600 34px/1 "Spectral SC",serif;color:var(--bone)}#mojo .total span{color:var(--ash);font:400 15px/1.2 "Josefin Sans",sans-serif}
-#mojo .pots{display:grid;gap:8px} #mojo .qbar{display:block;height:6px;margin-top:8px;background:var(--line);border-radius:3px;overflow:hidden} #mojo .qbar i{display:block;height:100%;background:var(--act)} #mojo .pot.low .qbar i{background:var(--need)}
+#mojo .total{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin:2px 0 14px}#mojo .total .cap{flex-basis:100%} #mojo .total .readat{flex-basis:100%;text-align:right;font-size:13px} #mojo #mojoAgain{margin-left:auto;min-height:36px;font-size:13px} #mojo .pot .nr{color:var(--ash);font:400 14px/1.2 "Josefin Sans",sans-serif;white-space:normal} #mojo .pot.stale .m i{color:var(--need)}#mojo .total .fig{font:600 34px/1 "Spectral SC",serif;color:var(--bone)}#mojo .total span{color:var(--ash);font:400 15px/1.2 "Josefin Sans",sans-serif}
+#mojo .pots{display:grid;gap:8px} #mojo .svcsum{margin:6px 0 0;color:var(--ash);font:400 14px/1.35 "Josefin Sans",sans-serif} #mojo .qbar{display:block;height:6px;margin-top:8px;background:var(--line);border-radius:3px;overflow:hidden} #mojo .qbar i{display:block;height:100%;background:var(--act)} #mojo .pot.low .qbar i{background:var(--need)}
 #mojo .pot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px;border:2px solid var(--line);background:var(--lift);color:var(--bone)}
 #mojo .pot b{font:600 17px/1.2 "Spectral SC",serif}#mojo .pot small{color:var(--smoke);font:400 12px/1 "Josefin Sans",sans-serif;margin-left:6px;white-space:nowrap}
 #mojo .pot .m{font:600 17px/1 "Josefin Sans",sans-serif;text-align:right;white-space:nowrap}#mojo .pot.low{border-color:var(--need)}#mojo .pot.low .m{color:var(--need)}
@@ -228,10 +251,13 @@ const usd=n=>'$'+(+n).toFixed(2),num=n=>typeof n==='number'&&isFinite(n),day=s=>
 /* one call: /api/purse here, the Door's GET /v1/purse on the phone (docs/PHONE-CORE.md section 3); the same rows either way */
 /* only a balance read from the service is money, each with the time it was read; a service with no balance to read says so.
    A tap reads them all again; the bag does it by itself when it opens with a figure older than 10 minutes. */
-const ago=t=>{if(!t)return'';const d=Math.max(0,Date.now()/1000-t);return d<90?'just now':d<3600?Math.round(d/60)+' min ago':d<86400?Math.round(d/3600)+' h ago':new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
-let mojoBusy=false;
+const hhmm=d=>(d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))(d),ago=t=>{if(!t)return'';const d=Math.max(0,Date.now()/1000-t);return d<90?'at '+hhmm(new Date(t*1000)):d<3600?Math.round(d/60)+' min ago':d<86400?Math.round(d/3600)+' h ago':new Date(t*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+let mojoBusy=false,mojoReadAt=null;
 J.mojo=async(again)=>{const body=document.getElementById('mojoPots'),top=document.getElementById('mojoTotal');if(!body)return;
- let p;try{p=again?await call('POST','/api/purse/refresh',{},20000):await J.get('/api/purse')}catch(e){top.innerHTML=`<span>${J.esc(e.say||'Not read yet')}</span>`;return}
+ J.money();
+ /* 0.5.1 S5: a read that ran says so, "Read at 14:05" by the button, and each row says when it was read; a read that got no answer says that */
+ let p;try{p=again?await call('POST','/api/purse/refresh',{},20000):await J.get('/api/purse')}catch(e){if(again){const b=document.getElementById('mojoAgain');if(b)J.say(b,'Did not answer at '+hhmm(new Date()));return}top.innerHTML=`<span>${J.esc(e.say||'Not read yet')}</span>`;return}
+ if(again)mojoReadAt=new Date();
  /* each pot as a quota card (Hermes' quota plugin): the balance or the plan's percentage, a bar for a percentage, the 7-day spend and when it was read */
  const pct=r=>r.unit==='pct_week'?Math.round(r.left):r.unit==='week'?Math.round(r.left*100):null,
   fig=r=>!num(r.left)?'<span class="nr">Not read yet</span>':pct(r)!=null?`${pct(r)}% left`:usd(r.left),
@@ -241,11 +267,19 @@ J.mojo=async(again)=>{const body=document.getElementById('mojoPots'),top=documen
      and the Door's note when there is one (High Juju: the plan's week is read on the Mac, so Read again here cannot move its time) */
   why=r=>r.reason||r.note||(r.say&&r.say!==r.week_line?r.say:''),
   under=r=>(!num(r.left)?[why(r),r.week_line||'']:[r.week_line||'',r.as_of?'read '+ago(r.as_of):'',r.note||'',r.resets_at?until(r.resets_at):'',r.runs_out&&Date.parse(r.runs_out)>Date.now()-864e5?'lasts to '+day(r.runs_out):'']).filter(Boolean).join(' · ');
- top.innerHTML=`${num(p.total)?`<b class="fig">${usd(p.total)}</b><span>${J.esc(p.total_line||'read from the services')}</span>`:'<span>Not read yet</span>'}<button class="btn bare" id="mojoAgain" type="button">${mojoBusy?'Reading':'Read again'}</button>`;
- body.innerHTML=(p.rows||[]).map(r=>`<div class="pot${r.low?' low':''}${r.stale?' stale':''}"><span><b>${J.esc(r.name)}</b><small>(${J.esc(r.service)})</small>${bar(r)}</span><span class="m">${fig(r)}${under(r)?`<i>${J.esc(under(r))}</i>`:''}</span></div>`).join('');
+ /* the big figure is Juju's own money, the pill's line (/api/money's left of its cap); the services' own balances are a small line under the pots (0.5.1 S1) */
+ top.innerHTML=`${num(p.left)?`<b class="fig">${usd(p.left)}</b><span>${num(p.cap)?`left of ${usd(p.cap)}`:'left'}</span>`:'<span>Not read yet</span>'}<button class="btn bare" id="mojoAgain" type="button">${mojoBusy?'Reading':'Read again'}</button>${mojoReadAt?`<span class="readat">Read at ${hhmm(mojoReadAt)}</span>`:''}`;
+ body.innerHTML=(p.rows||[]).map(r=>`<div class="pot${r.low?' low':''}${r.stale?' stale':''}"><span><b>${J.esc(r.name)}</b><small>(${J.esc(r.service)})</small>${bar(r)}</span><span class="m">${fig(r)}${under(r)?`<i>${J.esc(under(r))}</i>`:''}</span></div>`).join('')+(num(p.total)?`<p class="svcsum">The services hold ${usd(p.total)} in their own accounts</p>`:'');
  const b2=document.getElementById('mojoAgain');b2.onclick=()=>{if(mojoBusy)return;mojoBusy=true;b2.textContent='Reading';J.mojo(true).finally(()=>{mojoBusy=false;const x=document.getElementById('mojoAgain');if(x)x.textContent='Read again'})};
  if(!again&&p.stale&&!mojoBusy){mojoBusy=true;b2.textContent='Reading';J.mojo(true).finally(()=>{mojoBusy=false})}};
+/* the pill reads again without a relaunch (0.5.1 S2: $1.81 stood for an hour after the cap rose): on return (visibilitychange is not
+   fired reliably by the phone's WebView, so focus and pageshow too), each 60 s while seen, after any change the server took (a Make), and when the bag opens */
+let moneyT=0;J.moneySoon=()=>{clearTimeout(moneyT);moneyT=setTimeout(()=>{if(!leaving)J.money()},800)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!leaving)J.money()});
+addEventListener('focus',()=>{if(!leaving)J.money()});addEventListener('pageshow',()=>{if(!leaving)J.money()});
+setInterval(()=>{if(!document.hidden&&!leaving)J.money()},60000);
 /* a page brought back by the browser's Back holds old answers: read everything again */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 })();
+/* the how-to guide (0.5.1): tips per room and What's new, in guide.js; notes.js holds the release lines it reads */
+(function(){if(document.querySelector('script[src="guide.js"]'))return;for(const f of ['notes.js','guide.js']){const s=document.createElement('script');s.src=f;s.async=false;document.head.appendChild(s)}})();

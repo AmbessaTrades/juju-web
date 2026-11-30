@@ -61,7 +61,7 @@ body{--focus-x:50%;--focus-y:30%}
 .shempty .nm{font-size:var(--f3);color:var(--bone)}
 @media (max-width:760px){.shempty{padding:var(--sp6) var(--sp4)}}
 /* the upload kit sheet: only the parts Juju wrote for this film, each copied with one tap */
-#kit{width:min(720px,100%)} #kit .part{display:grid;gap:var(--sp2);margin-top:var(--sp4)} #kit .part .lab{display:flex;justify-content:space-between;align-items:center;gap:var(--sp2);color:var(--ash);font:600 var(--f1)/1 var(--word);letter-spacing:.06em}
+#kit{width:min(720px,100%)} #kit .away{margin:var(--sp2) 0 0;color:var(--ash);font:400 var(--f2)/1.4 var(--word)} #kit .part{display:grid;gap:var(--sp2);margin-top:var(--sp4)} #kit .part .lab{display:flex;justify-content:space-between;align-items:center;gap:var(--sp2);color:var(--ash);font:600 var(--f1)/1 var(--word);letter-spacing:.06em}
 #kit .part .txt{padding:var(--sp3);background:var(--a-well);border:2px solid var(--line);color:var(--bone);font:400 var(--f2)/1.45 var(--word);white-space:pre-wrap;max-height:34vh;overflow:auto;border-radius:var(--r-s)}
 #kit .part .txt.t{font:600 var(--f3)/1.3 var(--name)} #kit .part img{width:100%;max-width:420px;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--line)}
 </style></head>
@@ -85,7 +85,7 @@ body{--focus-x:50%;--focus-y:30%}
  </div>
 </main>
 <footer class="deck"><div class="aside"><a class="btn bare phone-off" id="pot" href="cauldron.html">Cauldron</a></div><button class="primary" id="go">Post it</button></footer>
-<section class="sheet" id="kit" hidden aria-labelledby="kitTitle"><h3 id="kitTitle">Upload kit</h3><div id="kitParts"></div></section>
+<section class="sheet" id="kit" hidden aria-labelledby="kitTitle"><h3 id="kitTitle">Upload kit</h3><p class="away where" hidden>This film plays on the phone that made it. Its title and words are here to copy.</p><div id="kitParts"></div></section>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),esc=JUJU.esc,slug=Flow.ch();
@@ -119,7 +119,7 @@ async function load(){const a=await JUJU.get('/api/tap/films?channel='+slug);fil
  $('feed').classList.remove('wait');Flow.lazy($('feed'));$('go').disabled=!films.some(f=>f.film);$('go').dataset.f=(playable()||{}).id||'';
  if(open){const again=films.find(f=>f.id===open.id);if(again){open=again;document.querySelectorAll('#feed .fi').forEach(c=>c.classList.toggle('on',c.dataset.f===open.id))}}
  renderPick()}
-$('feed').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=films.find(x=>x.id===b.dataset.f);if(f){Kit.press(b);if(!f.film){Kit.toast('This film is on your phone: open Juju there to play it');return}play(f)}});
+$('feed').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=films.find(x=>x.id===b.dataset.f);if(f){Kit.press(b);if(!f.film){kit(f,true);return}play(f)}});
 $('go').addEventListener('click',()=>{const f=playable();if(f&&f.film)postIt(f)});
 $('pickpost').addEventListener('click',()=>{const f=films.find(x=>x.id===$('pickpost').dataset.f);if(f&&f.film)postIt(f)});
 $('pickplay').addEventListener('click',()=>{const f=films.find(x=>x.id===$('pickplay').dataset.f);if(f&&f.film)play(f)});
@@ -127,9 +127,10 @@ $('postplay').addEventListener('click',()=>{const f=films.find(x=>x.id===$('post
 $('xd').addEventListener('click',shut);
 $('keep').addEventListener('click',()=>{if(!open)return;JUJU.once($('keep'),async()=>{const x=await JUJU.post('/api/tap/films/'+encodeURIComponent(open.id)+'/keep');$('keep').hidden=true;Kit.toast('Kept');await load();return x})});
 /* the upload kit: only the parts Juju wrote for this film, each copied with one tap */
-$('kitgo').addEventListener('click',async()=>{if(!open)return;const f=open;$('v').pause();const at=$('kitParts');at.innerHTML='';
+/* a film whose file is on another phone (no f.film here) opens straight to its kit: its words can be copied from any device (repair-1) */
+async function kit(f,away){const at=$('kitParts');at.innerHTML='';document.querySelector('#kit .away').hidden=!away;
  /* one sheet at a time: the film's sheet gives way to its kit */
- shut();setTimeout(()=>Kit.sheet('kit').open(),220);
+ if(away)Kit.sheet('kit').open();else{shut();setTimeout(()=>Kit.sheet('kit').open(),220)}
  try{const k=await JUJU.get('/api/tap/films/'+encodeURIComponent(f.id)+'/kit');
   const part=(lab,body,copy)=>`<div class="part"><div class="lab"><span>${lab}</span>${copy?`<button class="btn bare" data-copy="${lab}">Copy</button>`:''}</div>${body}</div>`,txt={};
   let h='';if(k.title){txt.Title=k.title;h+=part('Title',`<div class="txt t">${esc(k.title)}</div>`,1)}
@@ -137,7 +138,8 @@ $('kitgo').addEventListener('click',async()=>{if(!open)return;const f=open;$('v'
   if(k.thumb)h+=part(k.thumb_label||'Thumbnail',`<img src="${esc(k.thumb)}" alt=""><div><a class="btn bare" href="${esc(k.thumb)}" download>Save thumbnail</a></div>`);
   if(k.film)h+=part('Film',`<div><a class="btn bare" href="${esc(k.film)}" download>Save film</a></div>`);
   at.innerHTML=h;at.onclick=e=>{const b=e.target.closest('[data-copy]');if(!b)return;JUJU.copy(txt[b.dataset.copy]).then(ok=>{b.textContent=ok?'Copied':'Copy';if(ok)Kit.toast('Copied')})}}
- catch(e){at.innerHTML='';JUJU.say($('kitParts'),e.say)}});
+ catch(e){at.innerHTML='';JUJU.say($('kitParts'),e.say)}}
+$('kitgo').addEventListener('click',()=>{if(!open)return;$('v').pause();kit(open,false)});
 document.addEventListener('click',e=>{if(e.target.closest('#play [data-close]')||e.target.closest('.veil'))$('v').pause()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('v').pause()});
 JUJU.ready(async()=>{JUJU.get('/api/tap/channels/'+slug).then(c=>{Flow.head(c);Flow.switcher('shelf',slug)}).catch(()=>{});

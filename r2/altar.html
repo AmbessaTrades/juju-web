@@ -40,6 +40,37 @@ main.v5{padding-bottom:24px}
   font:700 var(--f1)/1 var(--word);letter-spacing:.02em;white-space:nowrap;border:1.5px solid var(--line-hi);color:var(--bone);background:linear-gradient(180deg,var(--btn-a,#26333F),var(--btn-b,#18222B));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 var(--lip,#030507)}
 .ln.ready{border-color:var(--act);color:var(--act)}
+.ln .n{font-size:var(--f1)}
+.ln.need{border-color:var(--need);color:var(--need-hi);background:linear-gradient(180deg,color-mix(in oklab,var(--need) 22%,var(--btn-b,#1E2630)),var(--btn-b,#18202A))}
+[data-skin="daylight"] .ln.need{background:linear-gradient(180deg,#FFF7E2,#F4E4BE);color:var(--need-lo)}
+a.nmline{text-decoration:none;color:inherit;cursor:pointer}
+/* Outliers this week (v5 u20): the rival films Juju learned from in the last 7 days, from each channel's refs; none: its honest empty line */
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 16px 12px 12px;border:0;border-radius:12px;cursor:pointer;text-align:left;color:var(--bone);font:inherit}
+.strip .th{display:flex}
+.strip .th img,.strip .th i.ph0{width:56px;height:40px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1.5px var(--ink),0 4px 8px -4px #000;background:var(--a-well,#11161C)}
+.strip .th>*+*{margin-left:-24px}
+.strip .wd2{font:700 var(--f2)/1.2 var(--word);color:var(--bone)}
+.strip .cnt{display:inline-flex;align-items:center;gap:8px;font:600 var(--f2)/1 var(--mono);color:var(--need-hi)}
+.strip .cnt .ic{color:var(--ash)}
+.strip.empty{cursor:default;grid-template-columns:minmax(0,1fr) auto}
+[data-skin="daylight"] .strip .cnt{color:var(--need)}
+.feed-pane{display:none}
+/* phone: the strip stands at the foot of the screen, above the tab bar, as the phone sheet draws it */
+@media (max-width:760px){.shelf{display:flex;flex-direction:column;min-height:calc(100dvh - 200px)}.shelf>.seg{align-self:flex-start}.shelf>.strip{margin-top:auto}}
+.feed{display:grid;gap:16px;align-content:start}
+.ocard{display:grid;gap:12px;padding:12px 12px 16px;border-radius:12px}
+.ocard .pic{aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--a-well,#11161C)}
+.ocard .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ocard .ttl{font:700 var(--f2)/1.3 var(--word);color:var(--bone);margin:0}
+.ocard .rv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.ocard .rv .stamp{transform:rotate(-2deg)}
+.ocard .rv .rch{font:700 var(--f1)/1.3 var(--word);color:var(--bone)}
+.ocard .for{display:flex;align-items:center;gap:8px;min-width:0;font:600 var(--f1)/1.2 var(--word);color:var(--ash)}
+.ocard .for .who4{font-weight:700}
+.ocard .age{margin-left:auto;white-space:nowrap}
+.ocard .go .btn{width:100%;justify-content:center}
+.feedempty{display:grid;justify-items:center;gap:16px;padding:32px 16px;text-align:center}
+#osheet .feed{padding-top:8px}
 .ln.setup{border-style:dashed;border-color:var(--need);color:var(--need-hi);background:none;box-shadow:none}
 .ln:active{transform:translateY(2px)}
 [data-skin="daylight"] .ln.setup{color:var(--need-lo)}
@@ -78,6 +109,9 @@ main.v5{padding-bottom:24px}
  .pane{display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;padding:24px;border-radius:12px;min-height:calc(100vh - 160px);align-content:start}
  .pane>.ph{display:flex;align-items:center;gap:12px;min-height:44px}
  .pane>.ph .nm{margin-right:auto}
+ main.v5.cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+ .feed-pane{display:grid}
+ .shelf>.strip{display:none}
  .ledges{--ah:136px;--fw:100px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));column-gap:16px;row-gap:16px}
  .ledges.dense{--ah:100px;--fw:72px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));column-gap:12px;row-gap:12px}
  .alc{border-radius:50% 50% 6px 6px/72px 72px 6px 6px}
@@ -90,22 +124,25 @@ main.v5{padding-bottom:24px}
 @media (max-width:760px){.ledges.dense{--ah:100px;--fw:68px}}
 </style></head>
 <body data-skin="nocturne" data-room="altar" data-title="Altar">
-<main class="v5" data-main="pick">
+<main class="v5 cols" data-main="pick">
  <section class="pane s1">
   <div class="ph"><span class="nm">Channels</span><div class="seg" id="whose" role="tablist" aria-label="Whose channels" hidden><button type="button" id="mine" role="tab" aria-selected="false">Mine</button><button type="button" id="both" role="tab" aria-selected="true"></button></div></div>
   <div class="shelf">
    <div id="note"></div>
    <div class="facebar" id="find" hidden><label class="search"><i data-ic="search"></i><input type="search" id="q" placeholder="Find a channel" aria-label="Find a channel" autocomplete="off"><button type="button" class="x" id="clear" aria-label="Clear" hidden><i data-ic="close"></i></button></label></div>
    <div class="ledges chans wait" id="chans" role="list" aria-label="Channels"></div>
+   <div id="strip" class="strip s1 empty" hidden></div>
   </div>
  </section>
+ <section class="pane s1 feed-pane" id="feedpane" aria-label="Outliers this week"><div class="ph"><span class="nm">Outliers this week</span><span class="n f1 meta" id="ocount"></span></div><div class="feed" id="feed"></div></section>
 </main>
+<section class="sheet v5" id="osheet" hidden aria-label="Outliers this week"><button class="x btn bare" data-close aria-label="Close">×</button><div class="ph"><span class="nm">Outliers this week</span></div><div class="feed" id="ofeed"></div></section>
 <section class="sheet v5" id="fcard" hidden aria-label="Channel"><button class="x btn bare" data-close aria-label="Close">×</button><div class="fcard" id="fbody"></div></section>
 
 <script>
 (()=>{
 const $=id=>document.getElementById(id),esc=JUJU.esc,A=()=>window.Art5;
-let chans=[],me='',mine=false,failed=false,lifted=null;
+let chans=[],films=[],me='',other='',mine=false,failed=false,lifted=null;
 try{mine=localStorage.getItem('juju.mine')==='1'}catch(e){}
 const desk=()=>innerWidth>760;
 const ic=n=>`<i data-ic="${n}"></i>`;
@@ -115,20 +152,25 @@ const picOf=c=>c.avatar&&/^(https?:|data:image\/|\.{0,2}\/)/.test(c.avatar)?Stri
 const unfinished=c=>!c.kinds.length||(!c.name&&!c.handle);
 const nameOf=c=>c.name||c.handle||'New vessel';
 /* one true state from what the list says: making a film, films ready, closed look, or no state yet (no badge) */
-const stOf=c=>unfinished(c)?'none':c.locked?'asleep':c.making?'pot':c.ready?'live':'none';
-const wordOf=c=>unfinished(c)?'Not set up':c.locked?'Look closed':c.making?'Drawing':c.ready?(c.ready+' ready'):'';
+const stOf=c=>{if(unfinished(c))return 'none';if(c.locked)return 'asleep';const k=countOf(c);return k.need?'need':k.making?'pot':k.ready?'live':'none'};
+const wordOf=c=>{if(unfinished(c))return 'Not set up';if(c.locked)return 'Look closed';const k=countOf(c);return k.need?'Needs you':k.making?'Drawing':k.ready?(k.ready+' ready'):''};
 const faceTag=(c,size,st)=>{const p=picOf(c);return `<span data-a5="face" data-state="${st}" ${p?`data-pic="${esc(p)}"`:`data-seed="${esc(c.handle||c.slug||c.name||'')}"`} data-size="${size}"></span>`};
-const line=c=>{const s=esc(c.slug);
+/* the face's status tag, as the sheets draw it: N need(s) you, then N drawing, then N ready; nothing when nothing is there */
+const line=c=>{const s=esc(c.slug),k=countOf(c);
  if(unfinished(c))return `<button type="button" class="ln setup" data-set="${s}" data-cue="room door">${ic('wand')}Set up</button>`;
- if(c.making)return `<span class="lntext state work">${c.making} drawing</span>`;
- if(c.ready)return `<button type="button" class="ln ready" data-shelf="${s}" data-cue="room door">${c.ready} ready</button>`;
+ if(k.need)return `<button type="button" class="ln need tag" data-pot="${s}" data-cue="room door"><span><span class="n">${k.need}</span> ${k.need===1?'needs you':'need you'}</span></button>`;
+ if(k.making)return `<span class="lntext state work tag">${k.making} drawing</span>`;
+ if(k.ready)return `<button type="button" class="ln ready tag" data-shelf="${s}" data-cue="room door"><span><span class="n">${k.ready}</span> ready</span></button>`;
  return ''};
+/* what each channel's films say (GET /api/tap/films, the Cauldron's own words): needs you = failed, stopped, refused or held back */
+const NEED=['failed','stopped','refused','held'];
+const countOf=c=>{const m=films.filter(f=>f.channel===c.slug);return {need:m.filter(f=>NEED.includes(f.state)).length,making:Math.max(c.making||0,m.filter(f=>f.state==='running').length),ready:c.ready||0}};
 const fw=()=>desk()?(chans.length>16?72:100):(chans.length>16?68:84);
 function tile(c){const st=stOf(c),n=esc(nameOf(c));
  return `<div class="tile ch${unfinished(c)?' unf':''}${c.locked?' locked':''}" role="listitem" data-ch="${esc(c.slug)}" data-st="${st}" data-h="${esc(c.handle||'')}">
   <div class="alc niche ${st}"><a class="fbtn" href="crossroads.html?ch=${esc(c.slug)}" aria-label="${n}: ideas" data-cue="room door">${faceTag(c,fw(),st)}</a></div>
   <button type="button" class="more" data-more="${esc(c.slug)}" aria-label="${n}: its card"><span>${ic('dots')}</span></button>
-  <div class="nmline"><span class="cn-name" data-d>${n}</span></div>
+  <a class="nmline" href="crossroads.html?ch=${esc(c.slug)}" tabindex="-1" data-cue="room door"><span class="cn-name" data-d>${n}</span></a>
   <div class="slot">${line(c)}</div></div>`}
 const plusTile=()=>`<div class="tile new"><div class="alc niche"><button type="button" class="fbtn blank" id="new" aria-label="New vessel" data-cue="room door"><span data-a5="face" data-state="asleep" data-pic="${EMPTY}" data-size="${fw()}"></span><span class="plus">${ic('plus')}</span></button></div><div class="nmline"><span class="cn-name">New vessel</span></div><div class="slot"></div></div>`;
 const big=()=>desk()?176:160;
@@ -137,8 +179,29 @@ const FIRST=()=>`<div class="ch first" role="listitem"><div class="alc niche fir
 /* no saved list and the read failed (state failed-empty, u12) */
 const OFF=()=>`<div class="first offline" role="listitem"><div class="alc niche firstalc"><div class="fbtn blank" aria-hidden="true"><span data-a5="face" data-state="asleep" data-pic="${EMPTY}" data-size="${big()}"></span></div></div><p class="wd">No connection. Your channels show when Juju reaches the internet.</p><button type="button" class="primary" data-again data-cue="read again"><span class="lbl">${ic('refresh')}Try again</span></button></div>`;
 /* needs-you first (a10): unfinished, then drawing, then ready, then the rest, then closed looks */
-const RK=c=>unfinished(c)?0:c.locked?4:c.making?1:c.ready?2:3;
-function draw(){const box=$('chans'),q=($('q').value||'').trim().toLowerCase();
+const RK=c=>{if(unfinished(c))return 0;if(c.locked)return 4;const k=countOf(c);return k.need?0:k.making?1:k.ready?2:3};
+/* Outliers this week: every channel's rival films (refs) added in the last 7 days, newest first, one per film */
+const WEEK=7*864e5;
+function outliers(){const seen=new Set(),out=[];
+ for(const c of chans)for(const r of (c.refs||[])){if(!r||!r.title||!r.added)continue;const t=Date.parse(r.added);if(!(Date.now()-t<WEEK))continue;
+  const k=r.id||r.link||r.title;if(seen.has(k))continue;seen.add(k);out.push(Object.assign({},r,{t,forc:c}))}
+ return out.sort((a,b)=>b.t-a.t)}
+const ageOf=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<1?'today':d===1?'1 day':d+' days'};
+const thumbOk=u=>u&&/^(https?:|data:image\/|\.{0,2}\/)/.test(u)?String(u).replace(/["<>&]/g,''):'';
+const ocard=o=>{const th=thumbOk(o.thumb),c=o.forc;return `<article class="ocard s1">${th?`<div class="pic"><img src="${th}" alt=""></div>`:''}
+  <p class="ttl" data-d>${esc(o.title)}</p>
+  ${o.channel?`<div class="rv"><span class="stamp">Rival</span><span class="rch" data-d>${esc(o.channel)}</span></div>`:''}
+  <div class="for"><span>for</span><span class="who4" data-d>${esc(nameOf(c))}</span><span class="meta age">${ageOf(o.t)}</span></div>
+  <div class="go"><a class="btn" href="crossroads.html?ch=${esc(c.slug)}" data-cue="room door">${ic('next')}See ideas</a></div></article>`};
+function drawOut(){const O=outliers(),st=$('strip');
+ $('ocount').textContent=O.length?String(O.length):'';
+ $('feed').innerHTML=O.length?O.map(ocard).join(''):`<div class="feedempty"><p class="wd">No outliers this week.</p></div>`;
+ st.hidden=!chans.length;st.classList.toggle('empty',!O.length);
+ if(O.length){st.setAttribute('role','button');st.tabIndex=0;st.setAttribute('data-cue','outlier');
+  st.innerHTML=`<span class="th">${O.slice(0,3).map(o=>thumbOk(o.thumb)?`<img src="${thumbOk(o.thumb)}" alt="">`:'<i class="ph0"></i>').join('')}</span><span class="wd2">Outliers this week</span><span class="cnt"><span>${O.length}</span>${ic('next')}</span>`;
+  $('ofeed').innerHTML=O.map(ocard).join('')}
+ else{st.removeAttribute('role');st.removeAttribute('tabindex');st.innerHTML=`<span class="wd2">Outliers this week</span><span class="cnt meta">None yet</span>`}}
+function draw(){drawOut();const box=$('chans'),q=($('q').value||'').trim().toLowerCase();
  $('note').innerHTML=failed&&chans.length?`<div class="notice s1"><span class="wd">Showing what this phone has</span><button type="button" class="btn" data-again data-cue="read again">${ic('refresh')}Try again</button></div>`:'';
  $('find').hidden=chans.length<=8;$('clear').hidden=!q;
  if(!chans.length){box.classList.remove('dense');box.innerHTML=failed?OFF():FIRST();box.classList.remove('wait');return}
@@ -148,10 +211,11 @@ function draw(){const box=$('chans'),q=($('q').value||'').trim().toLowerCase();
  box.classList.remove('wait')}
 async function load(){let a;try{a=await JUJU.get('/api/tap/channels'+(mine?'?mine=1':''));failed=false}catch(e){failed=true;draw();throw e}
  chans=a.channels||[];me=a.me||JUJU.who||'';
- /* the list does not say who is signed in on the web or the phone: ask the session once, so the other person's name is right */
- if(!me)try{me=(await JUJU.get('/api/session')).who||''}catch(e){}
- const other=chans.map(c=>c.owner).find(o=>o&&o!==me);
- $('whose').hidden=!other&&!mine;$('both').textContent=other?(other[0].toUpperCase()+other.slice(1)+' too'):'Both';
+ try{films=(await JUJU.get('/api/tap/films')).films||[]}catch(e){films=[]}
+ /* the tab's one name (H2): the other person from the session's people, the same whichever tab is chosen; never a second name */
+ if(!other)try{const s=await JUJU.get('/api/session');if(!me)me=s.who||'';const p=(s.people||[]).find(x=>x&&x.id&&x.id!==me);other=p?(p.name||p.id):''}catch(e){}
+ const theirs=chans.some(c=>c.owner&&c.owner!==me);
+ $('whose').hidden=!other||(!theirs&&!mine);$('both').textContent=other?(other[0].toUpperCase()+other.slice(1)+' too'):'';
  $('mine').setAttribute('aria-selected',String(mine));$('both').setAttribute('aria-selected',String(!mine));
  if(!desk()&&!$('whose').hidden&&$('whose').parentNode.classList.contains('ph'))$('note').before($('whose'));
  draw()}
@@ -168,6 +232,7 @@ function onAct(e){
  const m=e.target.closest('[data-more]');if(m){e.preventDefault();const c=find(m.dataset.more);if(c)openCard(c);return true}
  const d=e.target.closest('[data-del]');if(d){e.preventDefault();e.stopPropagation();const c=find(d.dataset.del);if(!c)return true;
   if(!$('fcard').hidden)Kit.sheet('fcard').close();JUJU.deleteChannel(c).then(ok=>{if(ok)load()}).catch(x=>Kit.toast(x.say||'Not deleted'));return true}
+ const pt=e.target.closest('[data-pot]');if(pt){e.preventDefault();JUJU.go('cauldron.html');return true}
  const s=e.target.closest('[data-shelf]');if(s){e.preventDefault();JUJU.go('shelf.html?ch='+s.dataset.shelf);return true}
  /* Settings or Set up: the New Vessel menu again; a channel that already made films is warned first */
  const st=e.target.closest('[data-set]');if(st){e.preventDefault();const c=find(st.dataset.set);if(!c)return true;
@@ -184,7 +249,9 @@ $('chans').addEventListener('pointerdown',e=>{const t=e.target.closest('.tile[da
 $('chans').addEventListener('contextmenu',e=>{const t=e.target.closest('.tile[data-ch]');if(t){e.preventDefault();lift(t);swallow=true}});
 $('chans').addEventListener('click',e=>{if(swallow&&!e.target.closest('.more')){e.preventDefault();e.stopPropagation();swallow=false;return}swallow=false;
  if(lifted&&!e.target.closest('.tile.lifted'))lift(null);onAct(e)},true);
-$('note').addEventListener('click',onAct);$('fcard').addEventListener('click',onAct);
+$('note').addEventListener('click',onAct);
+const openOut=e=>{if($('strip').classList.contains('empty'))return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();Kit.sheet('osheet').open()};
+$('strip').addEventListener('click',openOut);$('strip').addEventListener('keydown',openOut);$('fcard').addEventListener('click',onAct);
 document.addEventListener('pointerdown',e=>{if(lifted&&!e.target.closest('.tile.lifted'))lift(null)});
 /* Find a channel (u18) and Clear (u19): the faces narrow as she types; no network call */
 $('q').addEventListener('input',draw);

@@ -28,6 +28,9 @@ window.JujuCat=CAT;
    A door carries the channel last opened (?ch=), so Cauldron and Shelf open on it. The Shelf mark is kit5's (mockups/v5/kit5.js). */
 const DOORS=[['altar','Altar'],['cauldron','Cauldron'],['shelf','Shelf']];
 const UNDER={crossroads:'altar'};
+/* 0.5.1 S7: a room under no door of its own lights the door it was opened from (Cauldron > More ideas > Crossroads lights Cauldron;
+   a channel on the Altar still lights the Altar); UNDER is the door when the room was opened first, with no door before it */
+const lastDoor=()=>{try{const k=sessionStorage.getItem('juju.door');return DOORS.some(([x])=>x===k)?k:''}catch(e){return''}};
 const SHELF='<svg viewBox="0 0 48 48" class="emblem art" aria-hidden="true"><g fill="currentColor"><path d="M4 40h40v4H4z"/><path d="M8 14h9v26H8zM19 9h9v31h-9zM31 18l8-2 5 23-8 2z" opacity=".9"/></g><circle cx="23.5" cy="29" r="3.2" fill="var(--void)"/></svg>';
 /* reads only: flow.js keeps a ?ch= once the Door knows it (an unknown slug is never stored) */
 const chNow=()=>{let c=new URLSearchParams(location.search).get('ch');try{if(!(c&&/^[a-z0-9-]{1,47}$/.test(c)))c=localStorage.getItem('juju.ch')}catch(e){}return c&&/^[a-z0-9-]{1,47}$/.test(c)?c:''};
@@ -42,7 +45,7 @@ const gl=n=>window.Art?Art.glyph(n):'';
 function shell(){const b=document.body,d=b.dataset;if(d.skin&&!document.documentElement.dataset.skin)document.documentElement.dataset.skin=d.skin;
  if(document.documentElement.dataset.skin)b.dataset.skin=document.documentElement.dataset.skin;
  if(!d.room||document.querySelector('.room'))return;
- const main=b.querySelector(':scope>main'),deck=b.querySelector(':scope>footer.deck'),tools=b.querySelector(':scope>[data-tools]'),here=DOORS.some(([k])=>k===d.room)?d.room:d.door||UNDER[d.room]||d.room;
+ const main=b.querySelector(':scope>main'),deck=b.querySelector(':scope>footer.deck'),tools=b.querySelector(':scope>[data-tools]'),isDoor=DOORS.some(([k])=>k===d.room),here=isDoor?d.room:d.door||(UNDER[d.room]&&lastDoor())||UNDER[d.room]||d.room;if(isDoor)try{sessionStorage.setItem('juju.door',d.room)}catch(e){}
  const room=document.createElement('div');room.className='room';
  const A5=window.Art5,cat=A5?A5.cat():CAT;
  const rail=`<nav class="rail" aria-label="Rooms"><span class="mark cat" role="img" aria-label="Juju">${cat}</span>`+DOORS.map(([k,l,e])=>`<a class="door" data-door="${k}" href="${k}.html${k!=='altar'&&chNow()?'?ch='+chNow():''}"${k===here?' aria-current="page"':''}>${k==='shelf'?SHELF:em(e||k)}<span>${l}</span></a>`).join('')+`<button class="who" aria-label="Who is here">${A5?A5.face({seed:'@home',state:'none',size:48}):(d.who||'A')}</button></nav>`;
@@ -74,7 +77,7 @@ Kit.toast=(text,o={})=>{let t=document.querySelector('.toasts');if(!t){t=documen
 /* sheets: Kit.sheet('id').open() / .close(); any [data-open="id"] opens it, [data-close] or the veil closes it */
 Kit.sheet=id=>{const s=document.getElementById(id);return{open(){if(!s)return;let v=document.querySelector('.veil');if(!v){v=document.createElement('div');v.className='veil';v.addEventListener('click',()=>Kit.sheet(document.querySelector('.sheet:not([hidden])')?.id).close());document.body.append(v)}
   v.hidden=false;v.classList.remove('closing');s.hidden=false;s.classList.remove('closing');s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');if(!s.querySelector('.crest'))s.insertAdjacentHTML('afterbegin','<i class="crest"></i>');
-  if(!s.querySelector('.x'))s.insertAdjacentHTML('beforeend',`<button class="btn bare icon x" data-close aria-label="Close">${gl('close')}</button>`);s.tabIndex=-1;s.focus()},
+  if(!s.querySelector('.x'))s.insertAdjacentHTML('beforeend',`<button class="btn bare icon x" data-close aria-label="Close">${gl('close')}</button>`);s.tabIndex=-1;s.focus({preventScroll:true})},
  close(){if(!s)return;const v=document.querySelector('.veil');s.classList.add('closing');v&&v.classList.add('closing');setTimeout(()=>{s.hidden=true;s.classList.remove('closing');if(v){v.hidden=true;v.classList.remove('closing')}},reduce?0:180)}}};
 /* seal: a wax seal thuds onto a slot (receipt, copy row), with a ring of light */
 Kit.seal=(slot,state='live',o={})=>{if(!slot)return;slot.innerHTML=Art.seal({state,emblem:o.emblem});slot.classList.add('slotbox');slot.classList.remove('thud');void slot.offsetWidth;slot.classList.add('thud');slot.style.setProperty('--sc',state==='void'?'rgba(225,75,90,.5)':'var(--act-glow)');replay(slot,'shock')};

@@ -54,7 +54,9 @@ button.brow:hover{background:rgba(255,255,255,.04)}
 .idea .tline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp2);align-items:start}
 .idea .ti{margin:0;font:700 var(--f3)/1.3 var(--word);letter-spacing:0;font-variant:normal;text-transform:none;color:var(--bone);overflow-wrap:anywhere}
 .idea .ti{cursor:text}
-.idea .tedit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp2);align-items:center}
+.idea .tedit-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp2)}
+.idea .tedit-acts{display:flex;gap:var(--sp2);justify-content:flex-end;align-items:center}
+.idea .tedit-acts .tcancel{min-height:48px;padding:0 var(--sp4)}
 .idea .tedit-row .tedit{margin-top:0}
 .idea .tedit-row .tgo{min-height:48px;padding:0 var(--sp4);min-width:0;width:auto;white-space:nowrap}
 .idea .tline .quiet.sq{width:44px;min-height:44px}
@@ -76,6 +78,14 @@ button.brow:hover{background:rgba(255,255,255,.04)}
 .idea.going{opacity:.6;pointer-events:none}
 .idea.shut{cursor:not-allowed;opacity:.55;filter:grayscale(1)}
 .idea .shutw{display:flex;align-items:center;gap:var(--sp2);min-height:56px;color:var(--ash);font:400 var(--f2)/1.2 var(--word)} .idea .shutw .lock{width:16px;height:16px}
+/* R1: a film link to learn from, the same learn job the Vessel runs (empty Crossroads and the Your own sheet) */
+.learnform{display:grid;gap:var(--sp2);width:100%;max-width:440px;margin:0 auto;text-align:left}
+.learnform .field{display:flex;align-items:center;gap:var(--sp2);min-height:48px;padding:0 var(--sp3);border-radius:12px;background:var(--well,var(--a-well));box-shadow:inset 0 0 0 1.5px var(--line-hi);color:var(--ash)}
+.learnform .field:focus-within{box-shadow:inset 0 0 0 2px var(--act)}
+.learnform .field input{flex:1;min-width:0;min-height:44px;border:0;background:none;color:var(--bone);font:400 17px/1.2 "Spectral",serif;outline:none}
+.learnform .field input::placeholder{color:var(--ash);opacity:1}
+.learnform .btn{min-height:48px}
+#roots .root{cursor:pointer}
 /* empty, working, failed */
 .empty5{grid-column:1/-1;display:grid;justify-items:center;gap:var(--sp5);padding:var(--sp6) 0;max-width:560px;margin:0 auto;text-align:center}
 .empty5 .cat{width:160px;height:160px;color:var(--cat)} .empty5 .cat svg{width:100%;height:100%}
@@ -223,7 +233,9 @@ function emptyBlock(){
   <div class="budrow"><div class="budleaf"><span data-a5="leaf" data-state="bud" data-size="56"></span></div><div class="budleaf"><span data-a5="leaf" data-state="bud" data-size="56"></span></div></div>
   <span class="state work">Finding ideas</span></div>`;
  const bad=failed?`<div class="banner s1"><span class="sealsm" data-a5="seal" data-state="red" data-size="48"></span><div class="v"><span class="nm" style="font-size:var(--f2)">No new ideas came back.</span></div><button class="btn" id="find" type="button"><i data-ic="refresh"></i>Try again</button></div>`:'';
- return `<div class="empty5">${cat()}<h2 class="rm">No ideas yet</h2>${bad||'<div class="acts5"><button class="btn" id="find" type="button"><i data-ic="refresh"></i>Find ideas</button></div>'}</div>`}
+ return `<div class="empty5">${cat()}<h2 class="rm">No ideas yet</h2>${bad||'<div class="acts5"><button class="btn" id="find" type="button"><i data-ic="refresh"></i>Find ideas</button></div>'}${learnForm()}</div>`}
+/* a channel whose kind no open look makes (read from GET /api/tap/looks, which offers only kinds the engine takes) */
+const paused=()=>{const k=(ch.kinds||[])[0];return !!k&&!ch.locked&&looks.some(x=>!x.locked&&x.kind)&&!looks.some(x=>!x.locked&&x.kind===k)};
 let goTo=null; /* what #go does when it is not on a leaf */
 function draw(){
  {const o=ownPrice(),b=$('makeown');if(b)b.textContent=o?'Make my idea · '+usd(most(o)):'Make my idea'} /* crossroads.json u14 */
@@ -232,6 +244,11 @@ function draw(){
  drawRoots();drawBranches(B,ob);goTo=null;$('foot').querySelector('#go')?.remove();
  const goAt=l.find(n=>!(ch.ideas[n].locked||ch.locked));
  if(ch.locked&&!l.length){h.innerHTML=`<div class="empty5">${Flow.lock}<h2 class="rm" data-d>${esc(ch.look||'')}</h2><span class="hint">Opens in High Juju</span><button class="primary" id="go">Shelf</button></div>`;goTo='shelf';$('own').hidden=true}
+ else if(!l.length&&paused()){
+  /* P1 (0.5.1): the channel's kind is one the engine does not make now (kingdoms since juju-core 9c58f493): no Make, no Find ideas,
+     no Your own; one plain line why and the look picker, never a dead button */
+  const k=ch.kinds[0],open=[...new Set(looks.filter(x=>!x.locked&&x.kind).map(x=>x.name))];
+  h.innerHTML=`<div class="empty5" id="paused">${cat()}<h2 class="rm" data-d>${esc(k[0].toUpperCase()+k.slice(1))} films are paused for now</h2><span class="hint">Juju makes ${esc(open.join(' and '))} films today. Pick the ${esc(open[0])} look to make one on this channel.</span><button class="primary" id="go">Pick a look</button></div>`;goTo='look';$('own').hidden=true}
  else if(!l.length){
   /* a vessel with no look yet and no ideas: Find ideas, or pick a look; with a look: Find ideas, or the person writes their own */
   h.innerHTML=emptyBlock();const noLook=!ch.kinds.length;
@@ -297,8 +314,12 @@ $('hand').addEventListener('click',e=>{const wy=e.target.closest('[data-why]');i
 function editTitle(card){if(!card||card.classList.contains('shut')||card.querySelector('.tedit'))return;const i=+card.dataset.i,x=ch.ideas[i],h=card.querySelector('.tline');if(!x||!h)return;
  const box=document.createElement('input');box.className='steer tedit';box.maxLength=200;box.autocomplete='off';box.value=x.title||'';box.setAttribute('aria-label','Title');
  const go=document.createElement('button');go.type='button';go.className='primary tgo';go.innerHTML=`<span class="lbl">${most(x)!=null?'Go · '+usd(most(x)):'Go'}</span>`; /* u5/u6: Go · <price>, the same most as the leaf's Make */
- const row=document.createElement('div');row.className='tedit-row';row.append(box,go);h.replaceWith(row);box.focus();box.select(); /* the whole title line becomes the box, so it has the card's width */
+ /* R3: Cancel sits beside Go and puts the old title back; nothing is saved until Go, so Cancel only closes the box (back) */
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='quiet tcancel';cancel.innerHTML='<span class="lbl">Cancel</span>';
+ const acts=document.createElement('div');acts.className='tedit-acts';acts.append(cancel,go);
+ const row=document.createElement('div');row.className='tedit-row';row.append(box,acts);h.replaceWith(row);box.focus();box.select(); /* the whole title line becomes the box, so it has the card's width */
  const back=()=>{if(row.isConnected)row.replaceWith(h)};
+ cancel.addEventListener('click',e=>{e.stopPropagation();back()});
  box.addEventListener('keydown',k=>{if(k.key==='Escape'){k.preventDefault();back()}if(k.key==='Enter'){k.preventDefault();go.click()}});
  go.addEventListener('click',()=>{const s=box.value.trim();if(s.length<3){JUJU.say(go,'One sentence');box.focus();return}makeIdea(i,card,undefined,go,s)})}
 $('blist').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;Kit.press&&Kit.press(b);branch=b.dataset.br;page=0;draw()});
@@ -316,6 +337,30 @@ $('sizes').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(
  JUJU.once(b,async()=>{await JUJU.patch('/api/tap/channels/'+slug,{export:+b.dataset.h});await load()})});
 $('makeown').addEventListener('click',()=>{const s=$('say').value.trim();if(s.length<3){JUJU.say($('makeown'),'One sentence');$('say').focus();return}
  JUJU.once($('makeown'),()=>make({sentence:s,steer:$('ownsteer').value.trim()||undefined},ownPrice()))});
+/* R1: a film link to learn from, the same learn job the Vessel runs (POST refs with job, then the job is watched until its lesson is in).
+   One question first (the price), as the Vessel asks it. The form is in the empty Crossroads and on the Your own sheet. */
+const learnForm=()=>`<form class="learnform" novalidate><label class="field"><i data-ic="film"></i><input type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a film link" aria-label="A film to learn from"></label><button class="btn" type="submit"><span class="lbl">Learn from a film</span></button></form>`;
+const vidOf=s=>{const x=String(s||'').trim();if(/^[A-Za-z0-9_-]{11}$/.test(x))return x;const m=/(?:v=|youtu\.be\/|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/.exec(x);return m?m[1]:null};
+const learnPrice=()=>{const u=ch&&typeof ch.learn_usd==='number'&&isFinite(ch.learn_usd)&&ch.learn_usd>0?ch.learn_usd:null;return u==null?'about 20 cents a film':u<1?`about ${Math.max(1,Math.round(u*100))} cents a film`:`about $${u.toFixed(2)} a film`};
+function watchLearn(job){JUJU.poll('/api/tap/learn/job/'+encodeURIComponent(job),a=>{if(a.state==='working')return true;
+ if(a.state==='done'){Kit.toast('Learned from the film. Its rules now shape this channel\'s films.');load();return false}
+ Kit.toast(a.say||'Juju could not watch this film. Nothing was charged.');return false},{every:4000,fail:e=>{Kit.toast(e.say||'No connection')}})}
+async function learnFrom(form){const box=form.querySelector('input'),btn=form.querySelector('button'),link=box.value.trim();
+ if(!link){JUJU.say(btn,'Paste a film link','need');box.focus();return}
+ if(!vidOf(link)){JUJU.say(btn,'Paste a YouTube video link, like youtube.com/watch?v=…','need');return}
+ JUJU.once(btn,async()=>{
+  const ok=await JUJU.confirm({title:'Watch this film?',go:'Watch it',stay:'Not now',lines:[{text:'Juju watches the whole film and learns how it is made, for this channel\'s films.',cls:'t'},`It costs ${learnPrice()}, from the money set aside.`]});
+  if(!ok)return;
+  let a;try{a=await JUJU.long('/api/tap/channels/'+encodeURIComponent(slug)+'/refs',{link,job:true},240000)}catch(e){JUJU.say(btn,e.say||'Juju could not watch this film.','stop');return}
+  box.value='';
+  if(a&&a.state==='working'&&a.job){Kit.toast('Watching the film. This takes a minute or two.');watchLearn(a.job);return}
+  if(a&&a.state==='failed'){Kit.toast(a.say||'Juju could not watch this film. Nothing was charged.');return}
+  Kit.toast(a&&a.state==='done'&&a.cached?'Juju had already watched this film: its lesson is added, at no cost.':'Learned from the film. Its rules now shape this channel\'s films.');load()});
+}
+$('lens2').insertAdjacentHTML('afterend',learnForm());
+document.addEventListener('submit',e=>{const f=e.target;if(!(f instanceof HTMLFormElement)||!f.classList.contains('learnform'))return;e.preventDefault();learnFrom(f)});
+/* R1: the Rival root (or the channel itself, before any film) opens its Vessel: the channel's films, its lessons, the Learn box */
+$('roots').addEventListener('click',e=>{if(e.target.closest('.root'))JUJU.go('vessel.html?ch='+encodeURIComponent(slug))});
 JUJU.ready(()=>{load().catch(e=>{$('tree').classList.remove('wait');JUJU.say($('own'),e.say)});JUJU.money&&JUJU.money()});
 })();
 </script>
